@@ -1,14 +1,14 @@
 /*
- *  Verifies the results of the counter, exits with a 0 on success.
+ *  Verifies the results of the extender, exits with a 0 on success.
  */
 
-#include "counter_tb.h"
+#include "extend_tb.h"
 
 Vdut *top;
 VerilatedVcdC *tfp;
 unsigned int ticks = 0;
 
-class counterTestbench : public BaseTestbench
+class extendTestbench : public BaseTestbench
 {
 protected:
     void initializeInputs() override
@@ -20,12 +20,12 @@ protected:
     }
 };
 
-TEST_F(MuxTestbench, Mux0WorksTest)
+TEST_F(ExtendTestbench, ExtendItypeWorksTest)
 {
-    top->sel = 0;
-    top->in0 = 1;
-    top->in1 = 0;
-
+    top->imm_src = 3'b0;
+    top->imm_op = 1;
+    top-> imm_ext = 0;
+//CONT
     top->eval();
 
     EXPECT_EQ(top->out, 1);
