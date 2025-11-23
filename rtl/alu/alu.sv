@@ -20,3 +20,5 @@ module alu#(
         endcase
         EQ = (ALUop1 == ALUop2);
     end
+
+    
