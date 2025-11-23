@@ -3,7 +3,7 @@ module pc #(
 ) (
     input logic clk,
     input logic rst,  // asynchronous reset
-    input logic PCSrc,  //MUX entry
+    input logic PCsrc,  //MUX entry
     input logic [DATA_WIDTH - 1:0] ImmOp,  //externally computed immediate
     output logic [DATA_WIDTH - 1:0] PC  //current program counter
 );
@@ -19,7 +19,7 @@ assign branch_PC = PC + ImmOp;
 assign inc_PC = PC + 32'd4;
 
 //MUX selection
-assign next_PC = PCSrc ? branch_PC : inc_PC;
+assign next_PC = PCsrc ? branch_PC : inc_PC;
 
 //PC Register
 always_ff @(posedge clk or posedge rst) begin
