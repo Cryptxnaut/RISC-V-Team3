@@ -7,7 +7,7 @@ module alu#(
     input logic [CONTROL_WIDTH-1:0] ALUctrl,
     output logic [DATA_WIDTH-1:0] ALUout,
     output logic EQ
-)
+);
 
     always_comb begin
         case(ALUctrl)
