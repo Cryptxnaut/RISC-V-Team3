@@ -21,8 +21,7 @@ protected:
 };
 
 TEST_F(ExtendTestbench, ExtendItypeWorksTest)
-{
-    top->imm_src = 3'b0;
+{ top->imm_src = 3'b0;
     top->imm_op = 1;
     top-> imm_ext = 0;
 //CONT
