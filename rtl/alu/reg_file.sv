@@ -11,7 +11,7 @@ module reg_file #(
     output logic [DATA_WIDTH-1:0] RD1,
     output logic [DATA_WIDTH-1:0] RD2,
     output logic [DATA_WIDTH-1:0] a0
-)
+);
 
     logic [DATA_WIDTH-1:0] regFile [2**ADDRESS_WIDTH-1:0];
 
