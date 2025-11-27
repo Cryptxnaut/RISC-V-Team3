@@ -1,5 +1,5 @@
 module sign_extend (
-    input  logic [31:0] instr,git 
+    input  logic [31:0] instr,
     input  logic [1:0]  ImmSrc,  // selects which immediate format to use
     output logic [31:0] ImmOp    // sign-extended 32-bit immediate
 );
