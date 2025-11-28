@@ -4,7 +4,7 @@
 class SignExtendTestbench : public BaseTestbench {
 public:
     void initializeInputs() override {
-        top->ImmSrc_i = 0;
+        top->instr = 0;
         top->ImmSrc = 0;
     }
 
@@ -19,9 +19,9 @@ public:
 
     // Helper function to test one case
     void testImmediate(uint32_t instr_val, uint8_t imm_src, uint32_t expected) {
-        top->ImmSrc_i = instr_val;
+        top->instr = instr_val;
         top->ImmSrc = imm_src;
         evaluate();
-        EXPECT_EQ(top->ImmSrc_o, expected);
+        EXPECT_EQ(top->ImmOp, expected);
     }
 };
