@@ -1,67 +1,78 @@
 module top #(
     parameter ADDRESS_WIDTH = 5,
-    parameter DATA_WIDTH = 32,
-    parameter CONTROL_WIDTH = 3,
+    parameter DATA_WIDTH    = 32,
+    parameter CONTROL_WIDTH = 3
 )(
-    input logic clk,
-    input logic rst,
-    output logic [DATA_WIDTH-1:0] a0,
+    input  logic clk,
+    input  logic rst,
+    output logic [DATA_WIDTH-1:0] a0
 );
 
-    logic PCsrc,
     logic [DATA_WIDTH-1:0] PC;
-    logic [DATA_WIDTH-1:0] ImmOp;
     logic [DATA_WIDTH-1:0] instr;
-    logic [1:0] ImmSrc;
-    logic EQ;
+    logic [DATA_WIDTH-1:0] ImmOp;
+
     logic RegWrite;
-    logic ALUsrc;
+    logic ALUSrc;
+    logic [1:0] ImmSrc;
+    logic PCSrc;
     logic [CONTROL_WIDTH-1:0] ALUctrl;
+
     logic [ADDRESS_WIDTH-1:0] rs1;
     logic [ADDRESS_WIDTH-1:0] rs2;
     logic [ADDRESS_WIDTH-1:0] rd;
+
     logic [DATA_WIDTH-1:0] ALUop1;
     logic [DATA_WIDTH-1:0] regOp2;
     logic [DATA_WIDTH-1:0] ALUop2;
-    logic ALUout;
+    logic [DATA_WIDTH-1:0] ALUout;
+    logic EQ;
+
+    assign rs1 = instr[19:15];
+    assign rs2 = instr[24:20];
+    assign rd  = instr[11:7];
 
     pc #(
         .DATA_WIDTH(DATA_WIDTH)
     ) pc_inst (
         .clk(clk),
         .rst(rst),
-        .PCsrc(PCsrc),
+        .PCsrc(PCSrc),
         .ImmOp(ImmOp),
         .PC(PC)
-    )
+    );
 
-    instr_mem (
+
+    instr_mem instr_mem_inst (
         .A(PC),
         .RD(instr)
-    )
+    );
 
-    sign_extend (
-        .instr(instr),
-        .ImmSrc(ImmSrc),
-        .ImmOp(ImmOp)
-    )
-
-    control_unit (
+    control_unit CU (
         .opcode(instr[6:0]),
         .funct3(instr[14:12]),
         .funct7(instr[31:25]),
         .EQ(EQ),
+
         .RegWrite(RegWrite),
-        .ALUSrc(ALUsrc),
+        .ALUSrc(ALUSrc),
         .ImmSrc(ImmSrc),
-        .PCSrc(PCsrc),
+        .PCSrc(PCSrc),
         .ALUctrl(ALUctrl)
-    )
+    );
+
+
+    sign_extend SE (
+        .instr(instr),
+        .ImmSrc(ImmSrc),
+        .ImmOp(ImmOp)
+    );
+
 
     reg_file #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH(DATA_WIDTH)
-    ) reg_file_inst (
+    ) rf_inst (
         .clk(clk),
         .WE3(RegWrite),
         .AD1(rs1),
@@ -73,12 +84,10 @@ module top #(
         .a0(a0)
     );
 
-    alusrc #(
-        .DATA_WIDTH(DATA_WIDTH)
-    ) alusrc_inst (
+    alusrc alusrc_inst (
         .regOp2(regOp2),
         .ImmOp(ImmOp),
-        .ALUsrc(ALUsrc),
+        .ALUsrc(ALUSrc),
         .ALUop2(ALUop2)
     );
 
@@ -94,4 +103,3 @@ module top #(
     );
 
 endmodule
-
