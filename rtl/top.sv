@@ -10,7 +10,7 @@ module top #(
 
     logic [DATA_WIDTH-1:0] PC;
     logic [DATA_WIDTH-1:0] instr;
-    logic [DATA_WIDTH-1:0] ImmOp;
+    logic [DATA_WIDTH-1:0] ImmExt;
 
     logic RegWrite;
     logic ALUSrc;
@@ -38,7 +38,7 @@ module top #(
         .clk(clk),
         .rst(rst),
         .PCsrc(PCSrc),
-        .ImmOp(ImmOp),
+        .ImmExt(ImmExt),
         .PC(PC)
     );
 
@@ -65,7 +65,7 @@ module top #(
     sign_extend SE (
         .instr(instr),
         .ImmSrc(ImmSrc),
-        .ImmOp(ImmOp)
+        .ImmOp(ImmExt)
     );
 
 
@@ -86,7 +86,7 @@ module top #(
 
     alusrc alusrc_inst (
         .regOp2(regOp2),
-        .ImmOp(ImmOp),
+        .ImmOp(ImmExt),
         .ALUsrc(ALUSrc),
         .ALUop2(ALUop2)
     );
