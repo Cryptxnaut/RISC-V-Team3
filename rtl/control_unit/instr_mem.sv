@@ -4,15 +4,18 @@ module instr_mem (
 );
 
     // 256-word x 32-bit words ROM
-    logic [31:0] ROM [0:255];
+    logic [31:0] ROM [255:0];
 
     // Load the machine-code program into ROM
     initial begin
         $display("Loading program.hex into instruction memory...");
-        $readmemh("program.hex", ROM);
+        $readmemh("../rtl/control_unit/program.mem", ROM); // very careful with this path here!!!
+
     end
 
-    // Asynchronous read
-    assign RD = ROM[A[31:2]];
+    // Asynchronous read. If adress is gone past ROM size, print 0
+    assign RD = (A[31:2] <= 255) ? ROM[A[31:2]] : 32'h0;
+
 
 endmodule
+
