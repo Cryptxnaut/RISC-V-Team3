@@ -1,0 +1,37 @@
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <vector>
+#include <iomanip>
+#include <iostream>
+
+class InstrMemTestbench {
+public:
+
+    std::vector<uint32_t> ROM;
+    // Load "program.mem" into ROM array
+    InstrMemTestbench() {
+        std::ifstream infile("../../rtl/control_unit/program.mem");
+
+        std::string line;
+        while (std::getline(infile, line)) {
+            if (line.empty()) continue;
+            uint32_t val = std::stoul(line, nullptr, 16);
+            std::cout << std::hex << val << std::endl; // optional, print in hex
+            ROM.push_back(val);
+        }
+        // pad to 255 entries if file is too short
+        while (ROM.size() < 255)
+            ROM.push_back(0);
+    }
+};
+
+
+int main() {
+    InstrMemTestbench tb; // constructor reads program.mem
+    std::cout << "ROM size: " << tb.ROM.size() << std::endl;
+    std::cout << "First instruction: 0x" << std::hex << tb.ROM[0] << std::endl;
+    std::cout << "Last instruction: 0x" << std::hex << tb.ROM[254] << std::endl;
+    return 0;
+}
+

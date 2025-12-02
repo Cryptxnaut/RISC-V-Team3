@@ -7,7 +7,7 @@ public:
         top->clk = 0;
         top->rst = 0;
         top->PCsrc = 0;
-        top->ImmOp = 0;
+        top->ImmExt = 0;
         top->PC = 0;
 
     }
@@ -23,16 +23,18 @@ public:
 
     // Clock simulator - generates one clock cycle, analyzes PGT
     void clock() {
-    // dump variables into VCD file and toggle clock
-        for (tick=0; tick<2; tick++) {
-        // no trace needed . tfp->dump (2*simcyc+tick);
-        top->clk = !top->clk;
+        // falling edge
+        top->clk = 0;
         evaluate();
-        }
-    }
+
+        // rising edge
+        top->clk = 1;
+        evaluate();
+    }   
+
 
     // Multiple clock cycles
-    void simcyles(int n) {
+    void simcycles(int n) {
         for (int i = 0; i < n; i++) {
             clock();
         }
@@ -41,21 +43,17 @@ public:
     // Reset helper
     void reset() {
         top->rst = 1;
-        clock();  // Apply reset for one clock cycle
+        evaluate();     // asynchronous reset works instantly
         top->rst = 0;
     }
+
 
     // Helper function to test one case
     void test_ResetAndCorrectIncOfPC() {
         // Initialize all inputs to known state
         initializeInputs();
-    
-        // Step 2: Get PC to some non-zero value first
-        top->PCsrc = 0;  // Sequential mode (PC+4)
-        top->ImmOp = 0;
-    
         // clock_cycles(3) means: execute 3 clock cycles (of 4 bytes so PC = 12 at the end)
-        clock_cycles(3);
+        simcycles(3);
         EXPECT_NE(top->PC, 0);
         EXPECT_EQ(top->PC, 12);  // Should be 12 after 3 cycles
         //Trigger reset on posedge clk
@@ -69,32 +67,50 @@ public:
         EXPECT_EQ(top->PC, 4);
     }
 
-
-    void testResetAtPosedge() {
-    initializeInputs();
-    
-    // Debug: Check initial state
-    std::cout << "Initial PC: " << top->PC << std::endl;
-    
-    // Step 1: Try to advance PC
-    top->PCsrc = 0;  // Sequential mode
-    top->ImmOp = 0;
-    
-    std::cout << "Before first clock - PC: " << top->PC << std::endl;
-    clock();
-    std::cout << "After first clock - PC: " << top->PC << std::endl;
-    
-    // If PC is still 0, the issue is in the PC module
-    if (top->PC == 0) {
-        std::cout << "ERROR: PC not incrementing!" << std::endl;
-        // Let's check what's happening inside
-        std::cout << "PCsrc: " << (int)top->PCsrc << std::endl;
-        std::cout << "ImmOp: " << top->ImmOp << std::endl;
-        std::cout << "rst: " << (int)top->rst << std::endl;
-        std::cout << "clk: " << (int)top->clk << std::endl;
+    void test_CorrectIncof4PC() {
+        initializeInputs();
+        for (int simcycle=0; simcycle<3; simcycle++){
+            clock();
+            int curr_expected_pc = (simcycle+1)*4;
+            EXPECT_EQ(top->PC, curr_expected_pc);
+        }
+        clock();
+        EXPECT_EQ(top->PC, 16);
     }
-    
-    // ... rest of test
+
+    void test_Branch_PCsourceBehaviour(){
+        initializeInputs();
+        top->ImmExt = 16;
+        clock();
+        EXPECT_EQ(top->PC, 4);
+        top->PCsrc = 1; //toggle branching
+        clock();
+        EXPECT_EQ(top->PC, 20); //since 16 offset + 4 base adress
+    }
+
+    void test_PCSourceDynamicSwitch(){
+        initializeInputs();
+        top->ImmExt = 8;
+        clock();
+        EXPECT_EQ(top->PC, 4);
+        top->PCsrc = 1; //toggle branching
+        clock();
+        EXPECT_EQ(top->PC, 12); //since 16 offset + 4 base adress
+        top->PCsrc = 0;
+        clock();
+        EXPECT_EQ(top->PC, 16);
+    }
+
+    void test_resetOverride(){
+        initializeInputs();
+        clock();
+        EXPECT_EQ(top->PC, 4);
+        top->rst = 1;
+        clock();
+        EXPECT_EQ(top->PC, 0);
+        top->rst = 0;
+        clock();
+        EXPECT_EQ(top->PC, 4);
     }
 };
 
