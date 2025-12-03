@@ -1,10 +1,10 @@
-module E_M (
+module E_M #(
     parameter ADDRESS_WIDTH = 32,
     parameter DATA_WIDTH = 32
 )(
     input logic clk,
     input logic rst,
-    
+
     input logic RegWriteE,
     input logic MemtoRegE,
     input logic MemWriteE,
