@@ -3,8 +3,10 @@
 unsigned int ticks = 0;
 
 /*
-Verifies:
-
+Verifies: functionality for the whole ALU block, ie:
+- Register file write/readback
+- ALUsrc operand mux (register vs immediate)
+- ALU operations (ADD, SUB, AND, OR)
 */
 
 TEST_F(AluTopTestbench, WriteToRegReadBack){
@@ -20,5 +22,5 @@ TEST_F(AluTopTestbench, ALUOperations){
 }
 
 TEST_F(AluTopTestbench, WritetoMultipleRegsRead){
-    WritetoMultipleRegsRead();
+    WriteMultipleRegs();
 }

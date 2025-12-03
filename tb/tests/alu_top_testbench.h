@@ -1,39 +1,36 @@
 #pragma once
 #include "base_testbench.h"
+#include <fstream>
+#include <vector>
+#include <string>
+
 
 class AluTopTestbench : public BaseTestbench {
 public:
+    // Registers from reg_file.mem
+    std::vector<uint32_t> initial_regs;
 
-
-    std::vector<uint32_t> registers;
-
-    // Load "program.mem" into ROM array
-    InstrMemTestbench() {
-        std::ifstream infile("../rtl/alu/reg_file.mem");  //careful w the path here!!!
-        std::string line;
+    AluTopTestbench() {
+        std::ifstream infile("../rtl/alu/reg_file.mem");  // careful here!!
         while (std::getline(infile, line)) {
             if (line.empty()) continue;
             uint32_t val = std::stoul(line, nullptr, 16);
-            //std::cout << std::hex << val << std::endl; // optional, print in hex
-            registers.push_back(val);
+            initial_regs.push_back(val);
         }
-        // go up to 260 entries for failsafe of out of bound, which should NEVER happen.
-        while (registers.size() < 260)
-            registers.push_back(0);
+        while (initial_regs.size() < 32) initial_regs.push_back(0);
     }
 
-    void initializeInputs() override {
-        top->clk = 0;
+    void initializeInputs() {
+        top->clk      = 0;
         top->RegWrite = 0;
-        top->ALUsrc = 0;
-        top->rs1 = 0;
-        top->rs2 = 0;
-        top->rd = 0;
-        top->ImmOp = 0;
-        top->ALuctrl = 0;
+        top->ALUsrc   = 0;
+        top->rs1      = 0;
+        top->rs2      = 0;
+        top->rd       = 0;
+        top->ImmOp    = 0;
+        top->ALUctrl  = 0;
     }
 
-    // Evaluate the module and optionally dump waveform
     void evaluate() {
         top->eval();
 #ifndef __APPLE__
@@ -42,89 +39,129 @@ public:
         ticks++;
     }
 
-
-        // Clock simulator - generates one clock cycle, analyzes PGT
     void clock() {
-        // falling edge
         top->clk = 0;
         evaluate();
-
-        // rising edge
         top->clk = 1;
         evaluate();
-    }   
+    }
 
-
-    // Multiple clock cycles
     void simcycles(int n) {
-        for (int i = 0; i < n; i++) {
-            clock();
-        }
+        for (int i = 0; i < n; i++) clock();
     }
 
 
     void WriteToRegReadBack() {
         initializeInputs();
-        top->rd1 = 1;
+        top->rd       = 1;
         top->RegWrite = 1;
-        top-> ALUsrc = 1;
-        top->rs1 = 1;
-        top->rs2 = 1;
-        top-> ALUctrl = ADD;
-        top->ImmOp = 42;
+        top->ALUsrc   = 1;  // use immediate
+        top->ALUctrl  = 0;  // ADD
+        top->ImmOp    = 42;
+
         clock();
-        EXPECT_EQ(top->ALUout, 42);
-        EXPECT_EQ(top->registers[1], 42);
+        EXPECT_EQ(top->ALUout, 42); // output should match immediate
     }
 
     void ALUSourceMux() {
         initializeInputs();
-        top->rs2 = 2;
-        top->ImmOp = 0b100;
-        top-> ALUsrc = 0;
-        EXPECT_EQ(top->ALUop2, register[2]);
+        top->rs2    = 2;
+        top->ImmOp  = 0xF;
+
+        // Using register value
+        top->ALUsrc = 0;
+        clock();
+        EXPECT_EQ(top->ALUout, initial_regs[2]); // ALU adds rs1 + rs2 = 0 + 2
+
+        // Using immediate
         top->ALUsrc = 1;
-        EXPECT_EQ(top->ALUop2, 0b100);
+        clock();
+        EXPECT_EQ(top->ALUout, 0xF); // ALU adds rs1 + ImmOp = 0 + 0xF
     }
 
-    void ALUOperations(){
+    void ALUOperations() {
         initializeInputs();
-        top->ALUop1 = 6;
-        top->ALUOp2 = 54;
 
-        top->ALUctrl = ADD;
+        // write values into registers 
+        // Write 6 to register 1
+        top->rd       = 1;
+        top->RegWrite = 1;
+        top->ALUsrc   = 1;   // write immediate
+        top->ImmOp    = 6;
+        clock();
+
+        // Write 54 to register 2
+        top->rd       = 2;
+        top->ImmOp    = 54;
+        clock();
+
+        // Now read from registers: rs1=1, rs2=2
+        top->rs1      = 1;
+        top->rs2      = 2;
+        top->ALUsrc   = 0;   // use register value
+        top->RegWrite = 0;   // no write
+
+        // ADD
+        top->ALUctrl = 0; // ADD
         clock();
         EXPECT_EQ(top->ALUout, 60);
 
-        top->ALUctrl = SUB;
+        // SUB
+        top->ALUctrl = 1; // SUB
         clock();
-        EXPECT_EQ(top->ALUout, 48);
+        EXPECT_EQ(top->ALUout, -48); // 6 - 54
 
-        top->ALUctrl = AND;
+        // AND
+        top->ALUctrl = 2; // AND
         clock();
-        EXPECT_EQ(top->ALUout, 0);
-        
-        top->ALUctrl = OR;
-        clock();
-        EXPECT_EQ(top->ALUout, 0);
+        EXPECT_EQ(top->ALUout, 6 & 54);
 
-        top->ALUop1 = 54;
-        top->ALUOp2 = 54;
+        // OR
+        top->ALUctrl = 3; // OR
+        clock();
+        EXPECT_EQ(top->ALUout, 6 | 54);
+
+        // EQ flag: write same value to registers 3 and 4
+        // Write 42 to reg3
+        top->rd       = 3;
+        top->RegWrite = 1;
+        top->ALUsrc   = 1;
+        top->ImmOp    = 42;
+        clock();
+
+        // Write 42 to reg4
+        top->rd       = 4;
+        top->ImmOp    = 42;
+        clock();
+
+        // Compare reg3 and reg4
+        top->rs1      = 3;
+        top->rs2      = 4;
+        top->ALUsrc   = 0;
+        top->RegWrite = 0;
+        top->ALUctrl  = 1; // SUB for EQ
         clock();
         EXPECT_EQ(top->EQ, 1);
     }
 
-    void WritetoMultipleRegsRead(){
 
-        //write values to reg 1,2
-
+    void WriteMultipleRegs() {
+        // Example: write multiple values sequentially
         initializeInputs();
 
-        EXPECT_EQ(top->ALUout, 48);
-        EXPECT_EQ(top->EQ, 1);
-        //correct reg file update
-        
+        // Write 1 to rd=1
+        top->rd       = 1;
+        top->RegWrite = 1;
+        top->ALUsrc   = 1;
+        top->ALUctrl  = 0;
+        top->ImmOp    = 123;
+        clock();
+        EXPECT_EQ(top->ALUout, 123);
+
+        // Write 2 to rd=2
+        top->rd       = 2;
+        top->ImmOp    = 456;
+        clock();
+        EXPECT_EQ(top->ALUout, 456);
     }
 };
-
-
