@@ -1,0 +1,25 @@
+module F_D #(
+    ADDRESS_WIDTH = 32,
+    DATA_WIDTH = 32
+) (
+    input logic clk,
+    input logic rst,
+
+    input logic [ADDRESS_WIDTH - 1:0] InstrF,
+    input logic [DATA_WIDTH - 1:0] PCPlus4F,
+    output logic [ADDRESS_WIDTH - 1:0] InstrD,
+    output logic [DATA_WIDTH - 1:0] PCPlus4D
+);
+
+    always_ff @(posedge clk or posedge rst) begin
+        if (rst) begin
+            InstrD <= 32'h00000013;  // ADDI x0, x0, 0
+            PCPlus4D <= 32'b0;
+        end
+        else begin
+            InstrD <= InstrF;
+            PCPlus4D <= PCPlus4F;
+        end
+    end
+endmodule
+
