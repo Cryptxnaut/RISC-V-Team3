@@ -8,9 +8,12 @@ module reg_file #(
     input logic [ADDRESS_WIDTH-1:0] AD2,
     input logic [ADDRESS_WIDTH-1:0] AD3,
     input logic [DATA_WIDTH-1:0] WD3,
+    
     output logic [DATA_WIDTH-1:0] RD1,
     output logic [DATA_WIDTH-1:0] RD2,
-    output logic [DATA_WIDTH-1:0] a0
+    output logic [DATA_WIDTH-1:0] a0,
+    output logic [DATA_WIDTH-1:0] a1,
+    output logic [DATA_WIDTH-1:0] t1
 );
 
     logic [DATA_WIDTH-1:0] regFile [2**ADDRESS_WIDTH-1:0];
@@ -30,6 +33,8 @@ module reg_file #(
         RD1 = regFile[AD1];
         RD2 = regFile[AD2];
         a0 = regFile[10];
+        a1 = regFile[11];
+        t1 = regFile[6];
     end
 
 endmodule
