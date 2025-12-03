@@ -14,7 +14,7 @@ module F_D #(
     always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
             InstrD <= 32'h00000013;  // ADDI x0, x0, 0
-            PCPlus4D <= 32'd0;
+            PCPlus4D <= 32'b0;
         end
         else begin
             InstrD <= InstrF;
