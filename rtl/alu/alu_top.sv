@@ -57,6 +57,29 @@ module alu_top #(
         .EQ(EQ)
     );
 
+    data_mem #(
+        .DATA_WIDTH(DATA_WIDTH),
+        .ADDRESS_WIDTH(32),
+        .MEMORY_SIZE(1024),
+        .BASE_ADDRESS(32'h0001_FFFF)
+    ) data_mem_inst (
+        .clk(clk),
+        .WE(ALUout),
+        .ALUResult(ALUout),
+        .WD(regOp2),
+        .RD(ReadData)
+    );
+
+    res_mux #(
+        .ADDRESS_WIDTH(ADDRESS_WIDTH),
+        .DATA_WIDTH(DATA_WIDTH)
+    ) res_mux_inst (
+        .RD(ReadData),
+        .ALUResult(ALUout),
+        .ALUsrc(ALUsrc),
+        .Result(ALUout)
+    );
+
 endmodule
 
 
