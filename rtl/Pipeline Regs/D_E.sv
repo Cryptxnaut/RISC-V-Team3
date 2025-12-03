@@ -36,7 +36,7 @@ module D_E #(
     output logic RegDstE
 )
 
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
             SrcAE <= 32'b0;
             WriteDataE <= 32'b0;
