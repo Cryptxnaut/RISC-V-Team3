@@ -8,6 +8,7 @@ module reg_file #(
     input logic [ADDRESS_WIDTH-1:0] AD2,
     input logic [ADDRESS_WIDTH-1:0] AD3,
     input logic [DATA_WIDTH-1:0] WD3,
+    
     output logic [DATA_WIDTH-1:0] RD1,
     output logic [DATA_WIDTH-1:0] RD2,
     output logic [DATA_WIDTH-1:0] a0,

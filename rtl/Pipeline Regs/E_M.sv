@@ -26,7 +26,7 @@ module E_M #(
     output logic [DATA_WIDTH-1:0] PCBranchM
 )
 
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or posedge rst) begin
         if(rst) begin
             RegWriteM <= 1'b0;
             MemtoRegM <= 1'b0;

@@ -19,7 +19,7 @@ module M_W #(
     output logic [WRITE_WIDTH-1:0] WriteRegW
 )
 
-    always_ff @(posedge clk) begin
+    always_ff @(posedge clk or posedge rst) begin
         if(rst) begin
             RegWriteW <= 1'b0;
             MemtoRegW <= 1'b0;
