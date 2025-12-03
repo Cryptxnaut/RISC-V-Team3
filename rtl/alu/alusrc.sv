@@ -10,3 +10,4 @@ module alusrc #(
     assign ALUop2 = ALUsrc ? ImmOp : regOp2;
 
 endmodule
+

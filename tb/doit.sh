@@ -1,85 +1,90 @@
 #!/bin/bash
 
-# This script runs the testbench
-# Usage: ./doit.sh <file1.cpp> <file2.cpp>
+# =============================================================================
+# Script to run Verilator testbenches with GoogleTest
+# =============================================================================
 
-# Constants
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
 TEST_FOLDER=$(realpath "$SCRIPT_DIR/tests")
 RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl")
+
 GREEN=$(tput setaf 2)
 RED=$(tput setaf 1)
 RESET=$(tput sgr0)
 
-# Variables
 passes=0
 fails=0
 
-# Handle terminal arguments
+# Determine test files to run
 if [[ $# -eq 0 ]]; then
-    # If no arguments provided, run all tests
     files=(${TEST_FOLDER}/*.cpp)
 else
-    # If arguments provided, use them as input files
     files=("$@")
 fi
 
 # Cleanup
 rm -rf obj_dir
 
-cd $SCRIPT_DIR
+cd "$SCRIPT_DIR" || exit 1
 
-# Iterate through files
+# Find GoogleTest
+GTEST_BASE=$(brew --prefix googletest 2>/dev/null)
+if [ -z "$GTEST_BASE" ]; then
+    echo "${RED}Error: GoogleTest not found via Homebrew.${RESET}"
+    exit 1
+fi
+GTEST_INCLUDE="$GTEST_BASE/include"
+GTEST_LIB="$GTEST_BASE/lib"
+
+# Collect all RTL SystemVerilog files recursively
+RTL_SOURCES=$(find "$RTL_FOLDER" -type f -name "*.sv")
+
+# Test loop
 for file in "${files[@]}"; do
-    name=$(basename "$file" _tb.cpp | cut -f1 -d\-)
-    
-    # If verify.cpp -> we are testing the top module
-    if [ $name == "verify.cpp" ]; then
-        name="top"
+    test_name=$(basename "$file" _tb.cpp | cut -f1 -d-)
+
+    # Special handling for verify.cpp
+    if [ "$test_name" == "verify.cpp" ]; then
+        test_name="top"
     fi
 
-    # Automatically detect latest GoogleTest installation under Homebrew
-    GTEST_BASE=$(brew --prefix googletest 2>/dev/null)
-    if [ -z "$GTEST_BASE" ]; then
-        echo "${RED}Error: GoogleTest not found via Homebrew.${RESET}"
-        exit 1
-    fi
-    
-    # Construct include and lib paths dynamically
-    GTEST_INCLUDE="$GTEST_BASE/include"
-    GTEST_LIB="$GTEST_BASE/lib"
+    echo "==== Running test: $file ===="
 
-    # Translate Verilog -> C++ including testbench
-    verilator   -Wall --trace \
-                -cc ${RTL_FOLDER}/${name}.sv \
-                --exe ${file} \
-                -y ${RTL_FOLDER} \
-                --prefix "Vdut" \
-                -o Vdut \
-                -CFLAGS "-std=c++17 -isystem ${GTEST_INCLUDE}" \
-                -LDFLAGS "-L${GTEST_LIB} -lgtest -lgtest_main -lpthread"
+    # Run Verilator
+    verilator -Wall --trace \
+        -cc $RTL_SOURCES \
+        --exe "$file" \
+        --top-module "$test_name" \
+        -y "$RTL_FOLDER" \
+        --prefix "Vdut" \
+        -CFLAGS "-std=c++17 -isystem ${GTEST_INCLUDE}" \
+        -LDFLAGS "-L${GTEST_LIB} -lgtest -lgtest_main -lpthread" \
+        -o Vdut
 
-    # Build C++ project with automatically generated Makefile
-    make -j -C obj_dir/ -f Vdut.mk
-    
-    # Run executable simulation file
+    # Build
+    make -j -C obj_dir -f Vdut.mk || {
+        echo "${RED}Build failed for $file${RESET}"
+        ((fails++))
+        continue
+    }
+
+    # Run
     ./obj_dir/Vdut
-    
-    # Check if the test succeeded or not
     if [ $? -eq 0 ]; then
+        echo "${GREEN}PASS: $file${RESET}"
         ((passes++))
     else
+        echo "${RED}FAIL: $file${RESET}"
         ((fails++))
     fi
-    
+
 done
 
-# Exit as a pass or fail (for CI purposes)
+total=$((passes + fails))
 if [ $fails -eq 0 ]; then
-    echo "${GREEN}Success! All ${passes} test(s) passed!"
+    echo "${GREEN}Success! All ${passes}/${total} test(s) passed!${RESET}"
     exit 0
 else
-    total=$((passes + fails))
-    echo "${RED}Failure! Only ${passes} test(s) passed out of ${total}."
+    echo "${RED}Failure! Only ${passes}/${total} test(s) passed.${RESET}"
     exit 1
 fi

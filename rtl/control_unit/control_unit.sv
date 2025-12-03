@@ -8,7 +8,9 @@ module control_unit (
     output logic       ALUSrc,
     output logic [1:0] ImmSrc,
     output logic       PCSrc,
-    output logic [2:0] ALUctrl
+    output logic [2:0] ALUctrl,
+    output logic       ResultSrc,
+    output logic       MemWrite
 );
 
     localparam OPCODE_OPIMM  = 7'b0010011;  // addi
@@ -22,6 +24,8 @@ module control_unit (
         ImmSrc   = 2'b00;
         PCSrc    = 1'b0;
         ALUctrl  = 3'b000;
+        ResultSrc = 1'b0;
+        MemWrite = 1'b0;
 
         unique case (opcode)
 
@@ -31,6 +35,8 @@ module control_unit (
                 ALUSrc   = 1'b1;
                 ImmSrc   = 2'b00;
                 PCSrc    = 1'b0;
+                ResultSrc = 1'b0;
+                MemWrite = 1'b0;
 
                 // addi
                 unique case (funct3)
@@ -46,6 +52,8 @@ module control_unit (
                 ImmSrc   = 2'b01;
                 PCSrc    = 1'b0;
                 ALUctrl  = 3'b000;    // ADD for address calculation
+                ResultSrc = 1'b0;
+                MemWrite = 1'b1;
             end
 
             // B-type: beq, bne
@@ -54,6 +62,8 @@ module control_unit (
                 ALUSrc   = 1'b0;
                 ImmSrc   = 2'b10;
                 ALUctrl  = 3'b001;   // SUB for comparison
+                ResultSrc = 1'b0;
+                MemWrite = 1'b0;
 
                 // Branch  depends on beq vs bne and EQ flag
                 unique case (funct3)

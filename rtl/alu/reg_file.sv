@@ -15,8 +15,13 @@ module reg_file #(
 
     logic [DATA_WIDTH-1:0] regFile [2**ADDRESS_WIDTH-1:0];
 
+    initial begin
+        $display("Loading reg_file.mem into regfile ...");
+        $readmemh("../rtl/alu/reg_file.mem", regFile); // very careful with this path here!!!
+    end
+
     always_ff @(posedge clk) begin
-        if(WE3 && (AD3 != 0)) begin //prevents writing to x0
+        if ((WE3 && AD3) != 0) begin //prevents writing to x0
             regFile[AD3] <= WD3;
         end
     end
@@ -26,7 +31,5 @@ module reg_file #(
         RD2 = regFile[AD2];
         a0 = regFile[10];
     end
-    
 
 endmodule
-

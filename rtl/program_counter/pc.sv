@@ -16,10 +16,10 @@ module pc #(
 assign branch_PC = PC + ImmExt;
 
 //PC + 4
-assign inc_PC = PC + 32'd4;
+assign inc_pc = PC + 32'd4;
 
 //MUX selection
-assign PCNext = PCsrc ? branch_PC : inc_PC;
+assign PCNext = PCsrc ? branch_PC : inc_pc;
 
 //PC Register
 always_ff @(posedge clk or posedge rst) begin

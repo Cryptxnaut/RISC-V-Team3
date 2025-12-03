@@ -3,6 +3,8 @@ module alu_top #(
     parameter DATA_WIDTH = 32,
     parameter CONTROL_WIDTH = 3
 )(
+    //recall rs1, rs2 are the adresses of registers, with value 
+    //ALUop1, ALUop2
     input logic clk,
     input logic RegWrite,
     input logic ALUsrc,

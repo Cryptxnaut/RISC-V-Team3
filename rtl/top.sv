@@ -1,3 +1,24 @@
+/*
+Top module has:
+
+Program Counter (PC) – points to the current instruction.
+
+Instruction memory (instr_mem) – stores instructions.
+
+Control unit (CU) – decodes instructions.
+
+Sign extend (SE) – generates immediate values.
+
+Register file (reg_file) – stores the CPU registers.
+
+ALU – performs arithmetic/logical operations.
+
+ALUsrc – chooses ALU second operand (register or immediate).
+
+So can execute instructions that only read/write registers or use immediate values.
+But cannot load from or store to memory, because there’s no data memory.
+*/
+
 module top #(
     parameter ADDRESS_WIDTH = 5,
     parameter DATA_WIDTH    = 32,
@@ -5,7 +26,10 @@ module top #(
 )(
     input  logic clk,
     input  logic rst,
-    output logic [DATA_WIDTH-1:0] a0
+    output logic [DATA_WIDTH-1:0] a0,
+
+    output logic [31:0] pc_out,
+    output logic [31:0] reg6  // for testing purposes
 );
 
     logic [DATA_WIDTH-1:0] PC;
@@ -31,6 +55,10 @@ module top #(
     assign rs1 = instr[19:15];
     assign rs2 = instr[24:20];
     assign rd  = instr[11:7];
+
+    assign pc_out = PC;
+    assign reg6 = rf_inst.regFile[6]; 
+
 
     pc #(
         .DATA_WIDTH(DATA_WIDTH)
