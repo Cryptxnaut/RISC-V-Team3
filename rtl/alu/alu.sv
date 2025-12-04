@@ -15,7 +15,7 @@ module alu#(
             3'b001: ALUout = ALUop1 - ALUop2;
             3'b010: ALUout = ALUop1 & ALUop2;
             3'b011: ALUout = ALUop1 | ALUop2;
-            3'b100: ALUout = ALUop1 < ALUop2 ? 1 : 0;
+            3'b100: ALUout = ($signed(ALUop1) < $signed(ALUop2)) ? 32'd1 : 32'd0;
             default: ALUout = 0;
         endcase
         EQ = (ALUop1 == ALUop2);
