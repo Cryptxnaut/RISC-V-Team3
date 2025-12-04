@@ -6,7 +6,7 @@ module PCTarget #(
     output logic [DATA_WIDTH - 1:0] PCBranch
 );
     always_comb begin
-        PCBranch = PCPlus4 + (SignImm << 1);
+        PCBranch = PCPlus4 + SignImm;
     end
 
 endmodule
