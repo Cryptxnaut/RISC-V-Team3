@@ -12,8 +12,8 @@ module data_mem #(
 )
     //internal memory, word array 
     logic [DATA_WIDTH-1:0] mem [0:MEMORY_SIZE-1];
-    //local var number of bits to index memword entries
-    localparam MEM_ADDR_WIDTH = $clog2(MEMORY_SIZE);
+    //local var number of bits to index memword entries. Ceiling of log2
+    localparam MEM_ADDR_WIDTH = $clog2(MEMORY_SIZE); 
     //wire for memory index
     wire [ADDRESS_WIDTH-1:0] offset = ALUResult - BASE_ADDRESS;
     wire [MEM_ADDR_WIDTH-1:0] mem_index = offset[MEM_ADDR_WIDTH+1:2]; //word aligned

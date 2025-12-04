@@ -28,14 +28,18 @@ module top #(
     input  logic rst,
     output logic [DATA_WIDTH-1:0] a0,
 
+    //outputs below are for testing purposes, to open these buses to verilator
+    //note a0= reg10, defined as IO in whole CPU
     output logic [31:0] pc_out,
-    output logic [31:0] reg6  // for testing purposes
+    output logic [31:0] reg6,
+    output logic [31:0] reg11,
+    output logic [31:0] PCSrc_testing,
 );
 
     logic [DATA_WIDTH-1:0] PC;
     logic [DATA_WIDTH-1:0] instr;
     logic [DATA_WIDTH-1:0] ImmExt;
-
+ 
     logic RegWrite;
     logic ALUSrc;
     logic [1:0] ImmSrc;
@@ -57,7 +61,10 @@ module top #(
     assign rd  = instr[11:7];
 
     assign pc_out = PC;
+    assign PCSrc_testing = PCSrc;
     assign reg6 = rf_inst.regFile[6]; 
+    assign reg11 = rf_inst.regFile[11];
+
 
 
     pc #(
@@ -71,11 +78,12 @@ module top #(
     );
 
 
-    instr_mem instr_mem_inst (
+    instr_mem #(
+        .INIT_FILE("../rtl/IntegrationProgram.mem")
+    ) instr_mem_inst (
         .A(PC),
         .RD(instr)
     );
-
     control_unit CU (
         .opcode(instr[6:0]),
         .funct3(instr[14:12]),
