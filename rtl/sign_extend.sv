@@ -1,37 +1,50 @@
 module sign_extend (
     input  logic [31:0] instr,
-    input  logic [2:0]  ImmSrc,  // selects which immediate format to use
-    output logic [31:0] ImmOp    // sign-extended 32-bit immediate
+    input  logic [1:0]  ImmSrc,
+    output logic [31:0] ImmOp
 );
+
+    logic [6:0] opcode;
+    assign opcode = instr[6:0];
 
     always_comb begin
         case (ImmSrc)
-            // I-type
-            // imm[11:0] = instr[31:20]
-            3'b000: ImmOp = {{21{instr[31]}}, instr[30:20]};
 
-            // S-type
-            // imm[11:5] = instr[31:25], imm[4:0] = instr[11:7]
-            3'b001: ImmOp = {{20{instr[31]}}, instr[31:25], instr[11:7]};
+            // I-type: imm[11:0] = instr[31:20]
+            2'b00:  ImmOp = {{20{instr[31]}}, instr[31:20]};
 
+            // S-type: imm[11:5]=instr[31:25], imm[4:0]=instr[11:7]
+            2'b01:  ImmOp = {{20{instr[31]}}, instr[31:25], instr[11:7]};
 
-            // B-type
-            // imm[12|10:5|4:1|11|0] = {instr[31], instr[30:25], instr[11:8], instr[7], 1'b0}
-            3'b010: ImmOp = {{20{instr[31]}},
+            // B-type: imm = {instr[31], instr[7], instr[30:25], instr[11:8], 0}
+            2'b10:  ImmOp = {{20{instr[31]}},
                              instr[7],
                              instr[30:25],
                              instr[11:8],
                              1'b0};
 
-            //U-type, eg lui (fill the 12 lower bits by 0s)
-            //imm[31:12] = instr[31:12] , imm[11:0]  = 0
-            3'b011: ImmOp = {instr[31:12], {12{1'b0}}};
+            // U-type OR J-type depending on opcode
+            2'b11: begin
+                case (opcode)
+                    7'b0110111,   // LUI
+                    7'b0010111:   // AUIPC
+                        ImmOp = { instr[31:12], 12'b0 };  // U-type
 
-            //J-type eg jal (don't test yet)
-            3'b100: ImmOp = {{12{instr[31]}}, instr[19:12], instr[20], instr[30:21], 1'b0};
+                    7'b1101111:   // JAL
+                        ImmOp = {{12{instr[31]}},        // J-type
+                                 instr[19:12],
+                                 instr[20],
+                                 instr[30:21],
+                                 1'b0};
+
+                    default:
+                        ImmOp = 32'b0;
+                endcase
+            end
 
             default: ImmOp = 32'b0;
         endcase
     end
 
 endmodule
+
