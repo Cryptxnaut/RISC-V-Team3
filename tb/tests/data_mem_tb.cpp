@@ -4,41 +4,38 @@ unsigned int ticks = 0;
 
 /*
 Verifies:
--Correct adding
--Correct substracting
--Correct bitwise and
--Correct bitwise or
--Correct Comparison
--Default failsafe
+-Correct read
+-Correct write
+-Correct read after write
+-Correct multiple writes and reads
+-Correct word alignment
+-Correct out of bounds write and read behaviour
 */
 
-TEST_F(DataMemTestbench, ALU_Addition){
-    ALU_Addition();
+TEST_F(DataMemTestbench, Read_Mem){
+    Read_Mem();
 }
 
-TEST_F(AluTestbench, ALU_Substraction){
-    ALU_Substraction();
+TEST_F(DataMemTestbench, Write_Operation){
+    Write_Operation();
 }
 
-TEST_F(AluTestbench, ALU_ANDOROperations){
-    ALU_ANDOROperations();
+TEST_F(DataMemTestbench, Read_after_Write){
+    Read_after_Write();
 }
 
-TEST_F(AluTestbench, ALU_Comparison){
-    ALU_Comparison();
+TEST_F(DataMemTestbench, Multiple_Writes_Reads){
+    Multiple_Writes_Reads();
 }
 
-TEST_F(AluTestbench, ALU_EQFlag){
-    ALU_EQFlag();
+TEST_F(DataMemTestbench, Words_Alignment){
+    Words_Alignment();
 }
 
-TEST_F(AluTestbench, ALU_Default){
-    ALU_Default();
+TEST_F(DataMemTestbench, Out_of_Bounds_Read){
+    Out_of_Bounds_Read();
 }
 
-
-
-
-
-
-
+TEST_F(DataMemTestbench, Out_of_Bounds_Write){
+    Out_of_Bounds_Write();
+}
