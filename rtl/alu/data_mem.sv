@@ -9,7 +9,7 @@ module data_mem #(
     input logic [ADDRESS_WIDTH-1:0] ALUResult,
     input logic [DATA_WIDTH-1:0] WD,
     output logic [DATA_WIDTH-1:0] RD
-)
+);
     //internal memory, word array 
     logic [DATA_WIDTH-1:0] mem [0:MEMORY_SIZE-1];
     //local var number of bits to index memword entries
