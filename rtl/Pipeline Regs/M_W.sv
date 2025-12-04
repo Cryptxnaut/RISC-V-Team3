@@ -8,14 +8,14 @@ module M_W #(
 
     input logic RegWriteM,
     input logic [1:0] ResultSrcM,
-    input logic [ADDRESS_WIDTH-1:0] ALUResultM,
+    input logic [DATA_WIDTH-1:0] ALUResultM,
     input logic [DATA_WIDTH-1:0] ReadDataM,
     input logic [WRITE_WIDTH-1:0] RdM,
     input logic [DATA_WIDTH-1:0] PCPlus4M,
 
     output logic RegWriteW,
-    output logic [1:0] MemtoRegW,
-    output logic [ADDRESS_WIDTH-1:0] ALUResultW,
+    output logic [1:0] ResultSrcW,
+    output logic [DATA_WIDTH-1:0] ALUResultW,
     output logic [DATA_WIDTH-1:0] ReadDataW,
     output logic [WRITE_WIDTH-1:0] RdW,
     output logic [DATA_WIDTH-1:0] PCPlus4W
@@ -28,6 +28,7 @@ module M_W #(
             ALUResultW <= '0;
             ReadDataW <= '0;
             RdW <= '0;
+            PCPlus4W <= '0;
         end 
         else begin
             RegWriteW <= RegWriteM;
