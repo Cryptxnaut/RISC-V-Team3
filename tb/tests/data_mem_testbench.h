@@ -1,8 +1,15 @@
 #pragma once
 #include "base_testbench.h"
 
+//recall byte adressing for a CPU RISCV.
+//so if data mem goes from 32 bit words 0 to 1024, thats 0x1FFFF bytes of adressing
+//hence to access a 32-bit word, use the address of its first byte (lowest memory address for that word) because memory is little-endian.
 class DataMemTestbench : public BaseTestbench {
 public:
+    int expected_mem_index;
+    int BASE_ADDRESS = 0x0001FFFF;
+    std::vector<int>SampleAdresses;
+    std::vector<int>Range;
     void initializeInputs() override {
         top->clk = 0;
         top->WE = 0;
@@ -19,52 +26,90 @@ public:
         ticks++;
     }
 
-    void ALU_Addition() {
-        initializeInputs();
-        top->ALUop1 = 10;
-        top->ALUop2 = 5;
-        top-> ALUctrl = 0b000;
+    void clock() {
+        // falling edge
+        top->clk = 0;
         evaluate();
-        EXPECT_EQ(top->ALUout, 15);
-        EXPECT_EQ(top->EQ, 0);
+
+        // rising edge
+        top->clk = 1;
+        evaluate();
+    }   
+
+
+    // Multiple clock cycles
+    void simcycles(int n) {
+        for (int i = 0; i < n; i++) {
+            clock();
+        }
     }
 
-    void ALU_Substraction() {
-        initializeInputs();
-        top->ALUop1 = 10;
-        top->ALUop2 = 5;
-        top-> ALUctrl = 0b001;
-        evaluate();
-        EXPECT_EQ(top->ALUout, 5);
-        EXPECT_EQ(top->EQ, 0);
+    // Reset helper
+    void reset() {
+        top->rst = 1;
+        evaluate();     // asynchronous reset works instantly
+        top->rst = 0;
     }
 
-    void ALU_ANDOROperations(){
+
+
+    void Read_Mem() {
         initializeInputs();
-        top->ALUop1 = 0b1100;
-        top->ALUop2 = 0b1010;
-        top-> ALUctrl = 0b010;
+        SampleAdresses = {
+            6, 10, 22, 27, 1024, 995, 853
+        }
+        
+        expected_mem_index = (top->ALUResult)-BASE_ADDRESS;
         evaluate();
-        EXPECT_EQ(top->ALUout, 0b1000);
-        top->ALUctrl = 0b011;
-        evaluate();
-        EXPECT_EQ(top->ALUout, 0b1110);
+        EXPECT_EQ(top->RB, memory[mem_index]);
     }
 
-    void ALU_Comparison(){
+    void Write_Operation() {
         initializeInputs();
-        top->ALUop1 = 5;
-        top->ALUop2 = 10;
-        top-> ALUctrl = 0b100;
-        evaluate();
-        EXPECT_EQ(top->ALUout, 1);
-        top->ALUop1 = 10;
-        top->ALUop2 = 5;
-        evaluate();
-        EXPECT_EQ(top->ALUout, 0);
+        range.pushback(BASE_ADDRESS);
+        range.pushback(BASE_ADDRESS+8);
+        int A = range[0] + rand() % (range[1] - range[0] + 1);
+        int mem_index = ( A - BASE_ADDRESS ) >> 2;
+        top->ALUResult = A;
+        top->WD = 0xDEADBEEF; //random number
+        top->WE;
+        clock();
+        //extra logic needed to write to file etc
+        EXPECT_EQ(mem[mem_index], top->WD);
     }
 
-    void ALU_EQFlag(){
+    void Read_after_Write(){
+        initializeInputs();
+        top->WE = 0;
+        top->ALUResult = A;
+        evaluate();
+        EXPECT_EQ(top->RD, top->WD);
+        //same value as written above. Read after write follows from write
+    }
+
+    void Multiple_Writes_Reads(){
+        std::vector<int>SampleAdresses = {9, 45, 34, 100, 104, 999};
+        std::vector<int>SampleValues = {0FEAC, 00300, 0004, 0FFFF0, 0EEE0, 555};
+        initializeInputs();
+        for (int i; i<SampleAdresses.size(); i++){
+            top->WD = SampleValues[i];
+            top->A = SampleAdresses[i];
+            clock();
+        }
+        //logic to change mem file
+        for (int i; i<SampleAdresses.size(); i++){
+            int A = top->ALUResult
+            clock();
+            EXPECT_EQ(top->RD, SampleValues[i]);
+        }
+    }
+
+    void Words_Alignment(){
+        A = BASE_ADDRESS + 6;
+        EXPECT_EQ(top->RD, mem[(A-BASE_ADDRESS)>>2]);
+        top->ALUResult = BASE_ADDRESS + 6;
+        top->WD = 
+
         initializeInputs();
         top->ALUop1 = 7;
         top->ALUop2 = 7;
@@ -75,7 +120,14 @@ public:
         EXPECT_EQ(top->EQ, 0);
     }
     
-    void ALU_Default(){
+    void Out_of_Bounds_Read(){
+        initializeInputs();
+        top-> ALUctrl = 0b111;
+        evaluate();
+        EXPECT_EQ(top->ALUout, 0);
+    }
+
+    void Out_of_Bounds_Write(){
         initializeInputs();
         top-> ALUctrl = 0b111;
         evaluate();
