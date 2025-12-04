@@ -5,9 +5,23 @@ module hazard #(
 )(
     input logic [WRITE_WIDTH-1:0] Rs1E,
     input logic [WRITE_WIDTH-1:0] Rs2E,
+    input logic [WRITE_WIDTH-1:0] RdM,
+    input logic [WRITE_WIDTH-1:0] RdW,
+    input logic RegWriteM,
+    input logic RegWriteW,
+    input logic [WRITE_WIDTH-1:0] Rs1D,
+    input logic [WRITE_WIDTH-1:0] Rs2D,
+    input logic [WRITE_WIDTH-1:0] RdE,
+    input logic PCSrcE,
 
     output logic [1:0] ForwardAE,
-    output logic [1:0] ForwardBE
+    output logic [1:0] ForwardBE,
+    output logic StallF,
+    output logic StallD,
+    output logic FlushE,
+    output logic FlushD,
+    output logic ResultSrcE,
+
 );
 
     // ForwardA
@@ -35,4 +49,15 @@ module hazard #(
             ForwardBE = 2'b00;
         end
     end
+
+    //stall when load hazard occurs
+    assign lwStall = ResultSrcE && ((RdE == Rs1D) || (RdE == Rs2D));
+    assign StallF = lwStall;
+    assign StallD = lwStall;
+    assign FlushE = lwStall;
+
+    //flush when a branch is taken or load creates a bubble
+    assign FlushD = PCSrcE;
+    assign FlushE = lwStall || PCSrcE;
+    
 endmodule
