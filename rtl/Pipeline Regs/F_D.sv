@@ -6,8 +6,10 @@ module F_D #(
     input logic rst,
 
     input logic [ADDRESS_WIDTH - 1:0] InstrF,
+    input logic [DATA_WIDTH - 1:0] PCF,
     input logic [DATA_WIDTH - 1:0] PCPlus4F,
     output logic [ADDRESS_WIDTH - 1:0] InstrD,
+    output logic [DATA_WIDTH - 1:0] PCD,
     output logic [DATA_WIDTH - 1:0] PCPlus4D
 );
 
@@ -18,6 +20,7 @@ module F_D #(
         end
         else begin
             InstrD <= InstrF;
+            PCD <= PCF;
             PCPlus4D <= PCPlus4F;
         end
     end
