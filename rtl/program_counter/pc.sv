@@ -4,19 +4,22 @@ module pc #(
     input logic clk,
     input logic rst,  // asynchronous reset
     input logic PCsrc,  //MUX entry
-    input logic [DATA_WIDTH - 1:0] PCBranch,  //externally computed immediate
-    output logic [DATA_WIDTH - 1:0] PCPlus4,  //program counter increment
+    input logic [DATA_WIDTH - 1:0] ImmExt,  //externally computed immediate
     output logic [DATA_WIDTH - 1:0] PC  //current program counter
 );
 
     logic [DATA_WIDTH - 1:0] PCNext;
+    logic [DATA_WIDTH - 1:0] branch_PC;
     logic [DATA_WIDTH - 1:0] inc_pc;
 
+//PC + ImmExt
+assign branch_PC = PC + ImmExt;
+
 //PC + 4
-assign PCPlus4 = PC + 32'd4;
+assign inc_pc = PC + 32'd4;
 
 //MUX selection
-assign PCNext = PCsrc ? PCBranch : PCPlus4;
+assign PCNext = PCsrc ? branch_PC : inc_pc;
 
 //PC Register
 always_ff @(posedge clk or posedge rst) begin

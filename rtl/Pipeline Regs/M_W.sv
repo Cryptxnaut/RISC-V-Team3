@@ -7,36 +7,32 @@ module M_W #(
     input logic rst,
 
     input logic RegWriteM,
-    input logic [1:0] ResultSrcM,
-    input logic [DATA_WIDTH-1:0] ALUResultM,
+    input logic MemtoRegM,
+    input logic [ADDRESS_WIDTH-1:0] ALUOutM,
     input logic [DATA_WIDTH-1:0] ReadDataM,
-    input logic [WRITE_WIDTH-1:0] RdM,
-    input logic [DATA_WIDTH-1:0] PCPlus4M,
+    input logic [WRITE_WIDTH-1:0] WriteRegM,
 
     output logic RegWriteW,
-    output logic [1:0] ResultSrcW,
-    output logic [DATA_WIDTH-1:0] ALUResultW,
+    output logic MemtoRegW,
+    output logic [ADDRESS_WIDTH-1:0] ALUOutW,
     output logic [DATA_WIDTH-1:0] ReadDataW,
-    output logic [WRITE_WIDTH-1:0] RdW,
-    output logic [DATA_WIDTH-1:0] PCPlus4W
-);
+    output logic [WRITE_WIDTH-1:0] WriteRegW
+)
 
-    always_ff @(posedge clk or posedge rst) begin
+    always_ff @(posedge clk) begin
         if(rst) begin
             RegWriteW <= 1'b0;
-            ResultSrcW <= 2'b00;
-            ALUResultW <= '0;
+            MemtoRegW <= 1'b0;
+            ALUOutW <= '0;
             ReadDataW <= '0;
-            RdW <= '0;
-            PCPlus4W <= '0;
+            WriteRegW <= '0;
         end 
         else begin
             RegWriteW <= RegWriteM;
-            ResultSrcW <= ResultSrcM;
-            ALUResultW <= ALUResultM;
+            MemtoRegW <= MemtoRegM;
+            ALUOutW <= ALUOutM;
             ReadDataW <= ReadDataM;
-            RdW <= RdM;
-            PCPlus4W <= PCPlus4M;
+            WriteRegW <= WriteRegM;
         end
 
     end
