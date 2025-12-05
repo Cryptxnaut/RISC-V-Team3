@@ -15,7 +15,7 @@ unsigned int ticks = 0;
 
 TEST_F(SignExtendTestbench, ITypeImmediatePositive) {
     // ADDI example see above: ADDI x11, x10, 10
-    testImmediate(0x00A50593, 0b000, 0x0A);
+    testImmediate(0x00A50593, 0b00, 0x0A);
 }
 
 TEST_F(SignExtendTestbench, ITypeImmediateNegative) {
@@ -23,29 +23,55 @@ TEST_F(SignExtendTestbench, ITypeImmediateNegative) {
     // ImmSrc_i = bits [31:7] = 0x7F8302A
     // ImmSrc = 0b000 (I-type)
     // Expected output: -10 = 0xFFFFFFF6
-    testImmediate(0xFF652593, 0b000, 0xFFFFFFF6);
+    testImmediate(0xFF652593, 0b00, 0xFFFFFFF6);
 }
 
 
 TEST_F(SignExtendTestbench, STypeImmediatePositive) {
     //sw t0, 5(t6)
-    testImmediate(0x005FA2A3, 0b001, 0x05); // match module output
+    testImmediate(0x005FA2A3, 0b01, 0x05); // match module output
 }
 
 
 TEST_F(SignExtendTestbench, STypeImmediateNegative) {
     // SW x13, -12(x14) or similar
-    testImmediate(0xFED72A23, 0b001, 0xFFFFFFF4); // pass full instr
+    testImmediate(0xFED72A23, 0b01, 0xFFFFFFF4); // pass full instr
 }
 
 
 TEST_F(SignExtendTestbench, BTypeImmediatePositive) {
     // BEQ x1, x2, 16
-    testImmediate(0x00208863, 0b010, 0x00000010); // +16
+    testImmediate(0x00208863, 0b10, 0x00000010); // +16
 }
 
 TEST_F(SignExtendTestbench, BTypeImmediateNegative) {
     // BEQ x1, x2, offset -16 
     //note FFE0 instead of FFF0 to compensate for the shifting in the sv module. (adding 1'b0 at the end)
-    testImmediate(0xFE2080E3, 0b010, 0xFFFFFFE0); 
+    testImmediate(0xFE2080E3, 0b10, 0xFFFFFFE0); 
 }
+
+TEST_F(SignExtendTestbench, UTypeImmediatePositive) {
+    // LUI x5, 0x12345
+    testImmediate(0x123452B7, 0b11, 0x12345000);
+}
+
+TEST_F(SignExtendTestbench, UTypeImmediateNegative) {
+    // LUI x5, 0xF2345   (negative imm)
+    testImmediate(0xF23452B7, 0b11, 0xF2345000);
+}
+
+TEST_F(SignExtendTestbench, JTypeImmediatePositive) {
+    // JAL x1, +0x123456
+    //sign extend
+    testImmediate(0x123450EF, 0b11, 0x00045922);
+}
+
+TEST_F(SignExtendTestbench, JTypeImmediateNegative) {
+    // JAL x1, -0x123456
+        //sign extend
+    testImmediate(0xEDCBA0EF, 0b11, 0xFFFBA6DC);
+}
+
+
+
+

@@ -26,40 +26,6 @@ rd = x6
 -->x11 += 1
 -->x11 = 1
 
-fe659ce3: (This is a branch BNE)
-Opcode: 1100011 (branch)
-funct3: 000 → BEQ
-rs1: x11
-rs2: x6
-imm: -28 (0xFE6 → sign-extended)
--->BNE x11, x6, PC += (−28)
-Since x11 = 1 and x6 = 255 → not equal, so branch NOT taken.
-
-fe0318e3: (BEQ)
-rs1: x6
-rs2: x0
-imm: -24
--->BEQ x6, x0, PC += (−24)
-x6 = 255, x0 = 0 → not equal, so NOT taken.
-
-Summary:
-Initial values
-x6 = 255
-x10 = 0
-x11 = 0
-
-Then
-
-x10 = x11 (still 0)
-x11 = x11 + 1 → x11 = 1
-
-Then
-
-Two branches check:
-BEQ x11, x6 → 1 == 255? → no
-BEQ x6, x0 → 255 == 0? → no
-
-So the PC just moves forward normally and ends.
 This program requires us to keep track of register t0= x6, a0= x10, a1= x11
 */
 class TopTestbench : public BaseTestbench {
@@ -85,8 +51,8 @@ public:
     {11, 0x0, false, 12},  // ADDI x11,x0,0
     {10, 0x0, false, 16},  // ADDI x10,x11,0
     {11, 0x1, false, 20},  // ADDI x11,x11,1
-    {0, 0x0, true, 12},    // BEQ x11,x6,-28 not taken // BNE x11, x6, -8
-    {0, 0x0, true, 16}     // BEQ x6,x0,-24 not taken // BNE x6, x0, -8
+    {0, 0x0, true, 12},    // BNE x11, x6, -8
+    {0, 0x0, true, 16}     // BNE x6, x0, -8
 };
 
 

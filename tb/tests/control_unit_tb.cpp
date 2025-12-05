@@ -10,6 +10,7 @@ That, for I type instruction:
 - Uses the extended immediate and not the register, as this is an imm add
 - Doesn't do twos complement
 - Doesn't write to memory.
+- Can preform Load Word
 
 For S type:
 - Doesn't write to register, instead writes to memory.
@@ -18,13 +19,16 @@ For S type:
 For B type:
 - Subs for comparison
 
+For Loads:
+
+
 With all exceptions.
 */
 
-
+//add R4
 
 TEST_F(ControlUnitTestbench, ItypeInstruction){
-    test_ItypeInstruction();
+    test_ItypeInstruction(); //is imm add
 }
 
 TEST_F(ControlUnitTestbench, StypeInstruction){
@@ -35,8 +39,31 @@ TEST_F(ControlUnitTestbench, BtypeInstruction){
     test_BtypeInstruction();
 }
 
-//add R, J, R4 etc later...
-TEST_F(ControlUnitTestbench, Default_UninitOpcode){
+TEST_F(ControlUnitTestbench, LWInstruction){
+    test_LWInstruction();
+}
+
+TEST_F(ControlUnitTestbench, RtypeInstruction){
+    test_RtypeInstruction();
+}
+
+TEST_F(ControlUnitTestbench, LUIInstruction){
+    test_LUIInstruction();
+}
+
+TEST_F(ControlUnitTestbench, AUIPCInstruction){
+    test_AUIPCInstruction();
+}
+
+TEST_F(ControlUnitTestbench, JALInstruction){
+    test_JALInstruction();
+}
+
+TEST_F(ControlUnitTestbench, JALRInstruction){
+    test_JALRInstruction();
+}
+
+TEST_F(ControlUnitTestbench, IllegalOpcode){
     test_IllegalOpcode();
 }
 
