@@ -5,7 +5,7 @@ module pc #(
     input logic rst,  // asynchronous reset
     input logic PCsrc,  //MUX entry
     input logic [DATA_WIDTH - 1:0] PCBranch,  //externally computed immediate
-    output logic [DATA_WIDTH - 1:0] PCPlus4,
+    output logic [DATA_WIDTH - 1:0] PCPlus4,  //program counter increment
     output logic [DATA_WIDTH - 1:0] PC  //current program counter
 );
 
