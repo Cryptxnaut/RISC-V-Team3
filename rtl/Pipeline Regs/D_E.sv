@@ -15,7 +15,7 @@ module D_E #(
     input logic [DATA_WIDTH-1:0] PCPlus4D,
 
     input logic RegWriteD,
-    input logic ResultSrcD,
+    input logic [1:0] ResultSrcD,  //changed bit length
     input logic MemWriteD,
     input logic JumpD,
     input logic BranchD,
@@ -32,13 +32,13 @@ module D_E #(
     output logic [DATA_WIDTH-1:0] PCPlus4E,
 
     output logic RegWriteE,
-    output logic ResultSrcE,
+    output logic [1:0] ResultSrcE,  //changed bit length
     output logic MemWriteE,
     output logic JumpE,
     output logic BranchE,
     output logic [2:0] ALUControlE,
     output logic ALUSrcE,
-)
+);
 
     always_ff @(posedge clk or posedge clr) begin
         if (clr) begin
@@ -52,7 +52,7 @@ module D_E #(
             PCPlus4E <= 32'b0;
 
             RegWriteE <= 1'b0;
-            ResultSrcE <= 1'b0;
+            ResultSrcE <= 2'b00;  //changed bit length
             MemWriteE <= 1'b0;
             JumpE <= 1'b0;
             BranchE <= 1'b0;

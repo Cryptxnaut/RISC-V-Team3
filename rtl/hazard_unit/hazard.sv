@@ -13,7 +13,7 @@ module hazard #(
     input logic [WRITE_WIDTH-1:0] Rs2D,
     input logic [WRITE_WIDTH-1:0] RdE,
     input logic PCSrcE,
-    input logic ResultSrcE,
+    input logic ResultSrcE_isLoad,  //edited name
 
 
     output logic [1:0] ForwardAE,
@@ -52,7 +52,7 @@ module hazard #(
 
     logic lwStall;
     //stall when load hazard occurs
-    assign lwStall = ResultSrcE && ((RdE == Rs1D) || (RdE == Rs2D));
+    assign lwStall = ResultSrcE_isLoad && ((RdE == Rs1D) || (RdE == Rs2D));
 
     assign StallF = lwStall;
     assign StallD = lwStall;

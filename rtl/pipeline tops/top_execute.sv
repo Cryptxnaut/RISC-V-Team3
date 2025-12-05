@@ -17,27 +17,29 @@ module top_execute #(
     input logic [DATA_WIDTH-1:0] PCE,
     input logic [4:0] Rs1E,
     input logic [4:0] Rs2E,
-    input logic [4:0] RDE,
+    input logic [4:0] RdE,  //fixed name typo
     input logic [DATA_WIDTH-1:0] ImmExtE,
     input logic [DATA_WIDTH-1:0] PCPlus4E,
 
     input logic [1:0] ForwardAE,
     input logic [1:0] ForwardBE,
-    input logic [1:0] ResultW,
-    input logic [1:0] ALUResultM_E,
+    input logic [DATA_WIDTH-1:0] ResultW, //changed bit length
+    input logic [ADDRESS_WIDTH-1:0] ALUResultM_E, //changed bit length
 
     output logic [4:0] Rs1E_hu,
     output logic [4:0] Rs2E_hu,
+    output logic [4:0] RdE_hu,  //added missing output
 
     output logic RegWriteM,
     output logic [1:0] ResultSrcM,
     output logic MemWriteM,
-    output logic [DATA_WIDTH-1:0] ALUResultM_M,
+    output logic [ADDRESS_WIDTH-1:0] ALUResultM_M,  //changed bit length
     output logic [DATA_WIDTH-1:0] WriteDataM,
     output logic [WRITE_WIDTH-1:0] RdM,
     output logic [DATA_WIDTH-1:0] PCPlus4M,
     output logic [DATA_WIDTH-1:0] PCTargetE,
-    output logic ZeroE
+    output logic ResultSrcE_isLoad;  //added in as input to hazard unit
+    output logic PCSrcE  //changed from ZeroE
 
 );
     logic [DATA_WIDTH-1:0] SrcAE;
@@ -118,5 +120,9 @@ module top_execute #(
 
     assign Rs1E_hu = Rs1E;
     assign Rs2E_hu = Rs2E;
+    assign ResultSrcE_isLoad = ResultSrcE[0];  //added this in
+
+    //PCSrcE logic
+    assign PCSrcE = JumpE || (ZeroE && BranchE);
 
 endmodule
