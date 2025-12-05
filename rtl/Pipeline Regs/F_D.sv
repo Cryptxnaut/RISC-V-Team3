@@ -3,7 +3,8 @@ module F_D #(
     parameter DATA_WIDTH = 32
 ) (
     input logic clk,
-    input logic rst,
+    input logic clr,
+    input logic en,
 
     input logic [ADDRESS_WIDTH - 1:0] InstrF,
     input logic [DATA_WIDTH - 1:0] PCF,
@@ -13,8 +14,8 @@ module F_D #(
     output logic [DATA_WIDTH - 1:0] PCPlus4D
 );
 
-    always_ff @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always_ff @(posedge clk or posedge clr) begin
+        if (clr) begin
             InstrD <= 32'h00000013;  // ADDI x0, x0, 0
             PCPlus4D <= 32'b0;
         end
