@@ -85,8 +85,8 @@ public:
     {11, 0x0, false, 12},  // ADDI x11,x0,0
     {10, 0x0, false, 16},  // ADDI x10,x11,0
     {11, 0x1, false, 20},  // ADDI x11,x11,1
-    {0, 0x0, true, 24},    // BEQ x11,x6,-28 not taken
-    {0, 0x0, true, 28}     // BEQ x6,x0,-24 not taken
+    {0, 0x0, true, 12},    // BEQ x11,x6,-28 not taken // BNE x11, x6, -8
+    {0, 0x0, true, 16}     // BEQ x6,x0,-24 not taken // BNE x6, x0, -8
 };
 
 
@@ -134,7 +134,7 @@ public:
 
 
             if (expected[i].is_branch) {
-                //EXPECT_EQ(top->pc_out, expected[i].expected_pc);
+                EXPECT_EQ(top->pc_out, expected[i].expected_pc);
             } else {
                 switch (expected[i].rd) {
                                        
