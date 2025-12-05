@@ -33,7 +33,7 @@ module top #(
     output logic [31:0] pc_out,
     output logic [31:0] reg6,
     output logic [31:0] reg11,
-    output logic [31:0] PCSrc_testing,
+    output logic [31:0] PCSrc_testing
 );
 
     logic [DATA_WIDTH-1:0] PC;
@@ -62,10 +62,10 @@ module top #(
 
     assign pc_out = PC;
     assign PCSrc_testing = PCSrc;
-    assign reg6 = rf_inst.regFile[6]; 
-    assign reg11 = rf_inst.regFile[11];
-
-
+        // assign reg6 = rf_inst.regFile[6]; 
+        // assign reg11 = rf_inst.regFile[11];
+    assign reg6 = rf_inst.t1;
+    assign reg11 = rf_inst.a1;
 
     pc #(
         .DATA_WIDTH(DATA_WIDTH)
