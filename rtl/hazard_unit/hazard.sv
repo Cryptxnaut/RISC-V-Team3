@@ -1,0 +1,63 @@
+module hazard #(
+    parameter DATA_WIDTH = 32,
+    parameter ADDRESS_WIDTH = 32,
+    parameter WRITE_WIDTH = 5
+)(
+    input logic [WRITE_WIDTH-1:0] Rs1E,
+    input logic [WRITE_WIDTH-1:0] Rs2E,
+    input logic [WRITE_WIDTH-1:0] RdM,
+    input logic [WRITE_WIDTH-1:0] RdW,
+    input logic RegWriteM,
+    input logic RegWriteW,
+    input logic [WRITE_WIDTH-1:0] Rs1D,
+    input logic [WRITE_WIDTH-1:0] Rs2D,
+    input logic [WRITE_WIDTH-1:0] RdE,
+    input logic PCSrcE,
+
+    output logic [1:0] ForwardAE,
+    output logic [1:0] ForwardBE,
+    output logic StallF,
+    output logic StallD,
+    output logic FlushE,
+    output logic FlushD,
+    output logic ResultSrcE,
+
+);
+
+    // ForwardA
+    always_comb begin
+        if(((Rs1E == RdM) && RegWriteM) && (Rs1E != 0)) begin
+            ForwardAE = 2'b10;
+        end
+        else if(((Rs1E == RdW) && RegWriteW) && (Rs1E != 0)) begin
+            ForwardAE = 2'b01;
+        end
+        else begin
+            ForwardAE = 2'b00;
+        end
+    end
+
+    // ForwardB
+    always_comb begin
+        if(((Rs2E == RdM) && RegWriteM) && (Rs2E != 0)) begin
+            ForwardBE = 2'b10;
+        end
+        else if(((Rs2E == RdW) && RegWriteW) && (Rs2E != 0)) begin
+            ForwardBE = 2'b01;
+        end
+        else begin
+            ForwardBE = 2'b00;
+        end
+    end
+
+    //stall when load hazard occurs
+    assign lwStall = ResultSrcE && ((RdE == Rs1D) || (RdE == Rs2D));
+    assign StallF = lwStall;
+    assign StallD = lwStall;
+    assign FlushE = lwStall;
+
+    //flush when a branch is taken or load creates a bubble
+    assign FlushD = PCSrcE;
+    assign FlushE = lwStall || PCSrcE;
+    
+endmodule
