@@ -23,8 +23,8 @@ module reg_file #(
         $readmemh("../rtl/alu/reg_file.mem", regFile); // very careful with this path here!!!
     end
 
-    always_ff @(posedge clk) begin
-        if ((WE3 && AD3) != 0) begin //prevents writing to x0
+    always_ff @(negedge clk) begin
+        if ((WE3 && (AD3 != 0))) begin //prevents writing to x0 ((WE3 && AD3) != 0
             regFile[AD3] <= WD3;
         end
     end
