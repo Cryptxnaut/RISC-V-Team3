@@ -3,8 +3,10 @@ module D_E #(
     parameter DATA_WIDTH = 32
 ) (
     input logic clk,
-    input logic rst,
+    input logic clr,
 
+    input logic [4:0] Rs1D,
+    input logic [4:0] Rs2D,
     input logic [DATA_WIDTH-1:0] RD1D,
     input logic [DATA_WIDTH-1:0] RD2D,
     input logic [DATA_WIDTH-1:0] PCD,
@@ -20,6 +22,8 @@ module D_E #(
     input logic [2:0] ALUControlD,
     input logic ALUSrcD,
 
+    output logic [4:0] Rs1E,
+    output logic [4:0] Rs2E,
     output logic [DATA_WIDTH-1:0] RD1E,
     output logic [DATA_WIDTH-1:0] RD2E,
     output logic [DATA_WIDTH-1:0] PCE,
@@ -36,8 +40,10 @@ module D_E #(
     output logic ALUSrcE,
 )
 
-    always_ff @(posedge clk or posedge rst) begin
-        if (rst) begin
+    always_ff @(posedge clk or posedge clr) begin
+        if (clr) begin
+            Rs1E <= 5'b0;
+            Rs2E <= 5'b0;
             RD1E <= 32'b0;
             RD2E <= 32'b0;
             PCE <= 32'b0;
@@ -54,6 +60,8 @@ module D_E #(
             ALUSrcE <= 1'b0;
         end
         else begin
+            Rs1E <= Rs1D;
+            Rs2E <= Rs2D;
             RD1E <= RD1D;
             RD2E <= RD2D;
             PCE <= PCD;
