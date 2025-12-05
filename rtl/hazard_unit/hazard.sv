@@ -61,3 +61,4 @@ module hazard #(
     assign FlushE = lwStall || PCSrcE;
     
 endmodule
+endmodule
