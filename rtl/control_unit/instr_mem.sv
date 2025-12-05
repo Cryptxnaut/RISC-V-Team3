@@ -1,4 +1,6 @@
-module instr_mem (
+module instr_mem #(
+    parameter INIT_FILE  = "../rtl/control_unit/program.mem" // very careful with this path here!!!
+) (
     input  logic [31:0] A,     // PC address from the Program Counter
     output logic [31:0] RD     // 32-bit instruction output
 );
@@ -8,8 +10,8 @@ module instr_mem (
 
     // Load the machine-code program into ROM
     initial begin
-        $display("Loading program.hex into instruction memory...");
-        $readmemh("../rtl/control_unit/program.mem", ROM); // very careful with this path here!!!
+        $display("Loading the .mem program into instruction memory...");
+        $readmemh(INIT_FILE, ROM); 
 
     end
 

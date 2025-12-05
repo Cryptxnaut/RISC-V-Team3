@@ -21,10 +21,12 @@ assign PCNext = PCsrc ? PCBranch : PCPlus4;
 
 //PC Register
 always_ff @(posedge clk or posedge rst) begin
-    if (rst)
+    if (rst) begin
         PC <= {DATA_WIDTH{1'b0}};  //asynchronous reset
-    else
+    end
+    else if (en) begin
         PC <= PCNext;
+    end
 end
 
 endmodule

@@ -17,10 +17,24 @@ fails=0
 
 # Determine test files to run
 if [[ $# -eq 0 ]]; then
-    files=(${TEST_FOLDER}/*.cpp)
+    # No arguments → run every test in tests/
+    files=("$TEST_FOLDER"/*.cpp)
 else
-    files=("$@")
+    # One argument → run only that test
+    arg="$1"
+
+    # If user passed full path
+    if [[ -f "$arg" ]]; then
+        files=("$arg")
+    # If user passed only a filename (e.g. top_tb.cpp)
+    elif [[ -f "$TEST_FOLDER/$arg" ]]; then
+        files=("$TEST_FOLDER/$arg")
+    else
+        echo "${RED}Error: Testbench '$arg' not found.${RESET}"
+        exit 1
+    fi
 fi
+
 
 # Cleanup
 rm -rf obj_dir
