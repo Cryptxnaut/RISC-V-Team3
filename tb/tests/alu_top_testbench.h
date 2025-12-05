@@ -9,7 +9,7 @@ class AluTopTestbench : public BaseTestbench {
 public:
     // Registers from reg_file.mem
     std::vector<uint32_t> initial_regs;
-
+    std::string line;
     AluTopTestbench() {
         std::ifstream infile("../rtl/alu/reg_file.mem");  // careful here!!
         while (std::getline(infile, line)) {
