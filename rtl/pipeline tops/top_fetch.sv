@@ -10,9 +10,9 @@ module top_fetch #(
     input logic StallD,
     input logic FlushD,
 
-    output logic InstrD,
-    output logic PCD,
-    output logic PCPlus4D
+    output logic [ADDRESS_WIDTH-1:0] InstrD,
+    output logic [DATA_WIDTH-1:0] PCD,
+    output logic [DATA_WIDTH-1:0] PCPlus4D  //added in appropriate bit lengths
 );
 
     logic [DATA_WIDTH - 1:0] PCF;

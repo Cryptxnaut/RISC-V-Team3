@@ -6,7 +6,7 @@ module top_decode #(
     input  logic                     clk,
     input  logic                     FlushE,
 
-    input  logic [ADDR_WIDTH-1:0]    InstrD,
+    input  logic [ADDRESS_WIDTH-1:0]    InstrD, //fixed typo in bit length
     input  logic [DATA_WIDTH-1:0]    PCD,
     input  logic [DATA_WIDTH-1:0]    PCPlus4D,
 
@@ -19,7 +19,7 @@ module top_decode #(
     output logic [REG_ADDR_W-1:0]    Rs1D,
     output logic [REG_ADDR_W-1:0]    Rs2D,
     output logic [REG_ADDR_W-1:0]    RdD,
-    output logic                     ResultSrcD_isLoad,
+    output logic                     ResultSrcD_isLoad,  //don't think this is needed?
 
     // Outputs to Execute stage
     output logic [REG_ADDR_W-1:0]    Rs1E,
@@ -32,7 +32,7 @@ module top_decode #(
     output logic [DATA_WIDTH-1:0]    PCPlus4E,
 
     output logic                     RegWriteE,
-    output logic                     ResultSrcE,
+    output logic [1:0]               ResultSrcE, //changed bit length
     output logic                     MemWriteE,
     output logic                     JumpE,
     output logic                     BranchE,
@@ -60,7 +60,7 @@ module top_decode #(
     logic [DATA_WIDTH-1:0] ImmExtD;
 
     // Single-bit flag for hazard
-    assign ResultSrcD_isLoad = ResultSrcD_full[0];
+    assign ResultSrcD_isLoad = ResultSrcD_full[0];  //don't think this is needed?
 
     cu_pipeline CU_D (
         .opcode    (InstrD[6:0]),
@@ -119,7 +119,7 @@ module top_decode #(
         .PCPlus4D   (PCPlus4D),
 
         .RegWriteD  (RegWriteD),
-        .ResultSrcD (ResultSrcD_isLoad),
+        .ResultSrcD (ResultSrcD_full), //changed from ResultSrcD_isLoad
         .MemWriteD  (MemWriteD),
         .JumpD      (JumpD),
         .BranchD    (BranchD),

@@ -17,15 +17,15 @@ module top_memory #(
     input logic MemWriteM,
 
     output logic [ADDRESS_WIDTH-1:0] ALUResultM_E,
-    output logic [ADDRESS_WIDTH-1:0] ALUResultW,
+    output logic [DATA_WIDTH-1:0] ALUResultW,  //changed bit length
     output logic [DATA_WIDTH-1:0] ReadDataW,
     output logic [4:0] RdW,
     output logic [DATA_WIDTH-1:0] PCPlus4W,
 
     output logic RegWriteW,
     output logic [1:0] ResultSrcW,
-    output logic [4:0] RdM,
-    output logic RegWriteM
+    output logic [4:0] RdM_hu,
+    output logic RegWriteM_hu  //fixed name
 );
 
     logic [DATA_WIDTH-1:0] ReadDataM;
@@ -34,6 +34,7 @@ module top_memory #(
 
     logic [4:0] RdM_hu;
     logic RegWriteM_hu;
+    assign RdM_hu = RdM;  //missing RdM_hu logic
     assign RegWriteM_hu = RegWriteM;
 
     data_mem #(
