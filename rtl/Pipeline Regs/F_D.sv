@@ -19,7 +19,7 @@ module F_D #(
             InstrD <= 32'h00000013;  // ADDI x0, x0, 0
             PCPlus4D <= 32'b0;
         end
-        else begin
+        else if (en) begin
             InstrD <= InstrF;
             PCD <= PCF;
             PCPlus4D <= PCPlus4F;
