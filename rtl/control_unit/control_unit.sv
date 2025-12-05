@@ -17,11 +17,11 @@ module control_unit (
     localparam OP_AUIPC    = 7'b0010111;
     localparam OP_JAL      = 7'b1101111;
     localparam OP_JALR     = 7'b1100111;
-    localparam OP_BRANCH   = 7'b1100011;
+    localparam OP_BRANCH   = 7'b1100011; //done
     localparam OP_LOAD     = 7'b0000011;
-    localparam OP_STORE    = 7'b0100011;
-    localparam OP_OPIMM    = 7'b0010011;
-    localparam OP_OP       = 7'b0110011;
+    localparam OP_STORE    = 7'b0100011; //done
+    localparam OP_OPIMM    = 7'b0010011; //done
+    localparam OP_OP       = 7'b0110011; 
 
     always_comb begin
         //Defaults
@@ -109,7 +109,7 @@ module control_unit (
                 endcase
             end
 
-            // JAL
+            // J type instructions
             OP_JAL: begin
                 RegWrite  = 1'b1;
                 ALUSrc    = 1'b0;
@@ -153,3 +153,5 @@ module control_unit (
     end
 
 endmodule
+
+

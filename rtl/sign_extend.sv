@@ -26,11 +26,11 @@ module sign_extend (
             // U-type OR J-type depending on opcode
             2'b11: begin
                 case (opcode)
-                    7'b0110111,   // LUI
-                    7'b0010111:   // AUIPC
+                    7'b0110111,   // LUI: load upper immediate. 12 LSB 0 extend
+                    7'b0010111:   // AUIPC: add upper immediate to PC eg auipc rd, upimm. 12 LSB 0 extend
                         ImmOp = { instr[31:12], 12'b0 };  // U-type
 
-                    7'b1101111:   // JAL
+                    7'b1101111:   // JAL: jump and link
                         ImmOp = {{12{instr[31]}},        // J-type
                                  instr[19:12],
                                  instr[20],
