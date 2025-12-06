@@ -2,30 +2,35 @@ module data_mem #(
     parameter DATA_WIDTH = 32,
     parameter ADDRESS_WIDTH = 32,
     parameter MEMORY_SIZE = 1024,
-    parameter BASE_ADDRESS = 32'h0001_FFFF
+    parameter BASE_ADDRESS = 32'h0001_FFFF      // base address of data memory
 )(
     input logic clk,
-    input logic WE,
-    input logic [ADDRESS_WIDTH-1:0] ALUResult,
-    input logic [DATA_WIDTH-1:0] WD,
-    output logic [DATA_WIDTH-1:0] RD
+    input logic MemWriteM,
+    input logic [ADDRESS_WIDTH-1:0] ALUResultM,
+    input logic [DATA_WIDTH-1:0] WriteDataM,
+    output logic [DATA_WIDTH-1:0] ReadDataM
 );
     //internal memory, word array 
     logic [DATA_WIDTH-1:0] mem [0:MEMORY_SIZE-1];
+
     //local var number of bits to index memword entries. Ceiling of log2
     localparam MEM_ADDR_WIDTH = $clog2(MEMORY_SIZE); 
-    //wire for memory index
-    wire [ADDRESS_WIDTH-1:0] offset = ALUResult - BASE_ADDRESS;
+
+    //offset in bytes from base address
+    wire [ADDRESS_WIDTH-1:0] offset = ALUResultM - BASE_ADDRESS;
+
+    //converts byte offset to word index (32 bit so remove 2 LSBs)
     wire [MEM_ADDR_WIDTH-1:0] mem_index = offset[MEM_ADDR_WIDTH+1:2]; //word aligned
 
     always_ff @(posedge clk) begin
-        if(WE) begin
-            mem[mem_index] <= WD;
+        if(MemWriteM) begin
+            mem[mem_index] <= WriteDataM; // write data to memory
         end
     end
 
+    // read data from memory
     always_comb begin
-        RD = mem[mem_index];
+        ReadDataM = mem[mem_index];
     end
 endmodule
 
