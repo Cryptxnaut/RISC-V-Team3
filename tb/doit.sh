@@ -6,7 +6,7 @@
 
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
 TEST_FOLDER=$(realpath "$SCRIPT_DIR/tests")
-RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl/hazard_unit")
+RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl/pipeline_regs")
 
 GREEN=$(tput setaf 2)
 RED=$(tput setaf 1)
