@@ -44,10 +44,10 @@ module top_memory #(
         .BASE_ADDRESS(BASE_ADDRESS)
     ) data_mem_inst (
         .clk(clk),
-        .WE(MemWriteM),
-        .ALUResult(ALUResultM_M),
-        .WD(WriteDataM),
-        .RD(ReadDataM)
+        .MemWriteM(MemWriteM),
+        .ALUResultM(ALUResultM_M),
+        .WriteDataM(WriteDataM),
+        .ReadDataM(ReadDataM)
     );
 
     M_W #(

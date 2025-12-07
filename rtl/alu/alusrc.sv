@@ -1,13 +1,14 @@
 module alusrc #(
     parameter DATA_WIDTH = 32
 )(
-    input logic [DATA_WIDTH-1:0] regOp2,
-    input logic [DATA_WIDTH-1:0] ImmOp,
-    input logic ALUsrc,
-    output logic [DATA_WIDTH-1:0] ALUop2
+    input logic [DATA_WIDTH-1:0] WriteDataE,    // second operand from register file
+    input logic [DATA_WIDTH-1:0] ImmExtE,       // immediate operand
+    input logic ALUSrcE,                        // ALU source select
+    output logic [DATA_WIDTH-1:0] SrcBE
 );
 
-    assign ALUop2 = ALUsrc ? ImmOp : regOp2;
+    // if ALUSrcE is 1, select immediate operand, else select register operand
+    assign SrcBE = ALUSrcE ? ImmExtE : WriteDataE;
 
 endmodule
 

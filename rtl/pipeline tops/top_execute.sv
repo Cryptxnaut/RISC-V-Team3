@@ -68,10 +68,10 @@ module top_execute #(
     alusrc #(
         .DATA_WIDTH(DATA_WIDTH)
     ) alusrc_inst(
-        .regOp2(WriteDataE),
-        .ImmOp2(ImmExtE),
-        .ALUsrc(ALUSrcE),
-        .ALUop2(SrcBE)
+        .WriteDataE(WriteDataE),
+        .ImmExtE(ImmExtE),
+        .ALSrcE(ALUSrcE),
+        .SrcBE(SrcBE)
     );
 
     PCTarget #(
@@ -87,11 +87,11 @@ module top_execute #(
         .DATA_WIDTH(DATA_WIDTH),
         .CONTROL_WIDTH(3)
     ) alu_inst(
-        .ALUop1(SrcAE),
-        .ALUop2(SrcBE),
-        .ALUctrl(ALUControlE),
-        .ALUout(ALUResultE),
-        .EQ(ZeroE)
+        .SrcAE(SrcAE),
+        .SrcBE(SrcBE),
+        .ALUControlE(ALUControlE),
+        .ALUResultE(ALUResultE),
+        .ZeroE(ZeroE)
     );
 
     E_M #(
