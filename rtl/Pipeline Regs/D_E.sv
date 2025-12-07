@@ -37,7 +37,7 @@ module D_E #(
     output logic JumpE,
     output logic BranchE,
     output logic [2:0] ALUControlE,
-    output logic ALUSrcE,
+    output logic ALUSrcE
 );
 
     always_ff @(posedge clk or posedge clr) begin
