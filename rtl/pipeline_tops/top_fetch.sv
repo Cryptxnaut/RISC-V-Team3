@@ -1,24 +1,4 @@
 module top_fetch #(
-    parameter DATA_WIDTH = 32,
-    parameter ADDR_WIDTH = 32
-)(
-    input  logic                  clk,
-    input  logic                  rst,
-    input  logic [ADDR_WIDTH-1:0] PCF,
-    output logic [DATA_WIDTH-1:0] InstrF
-);
-
-    // Instruction memory instance
-    instr_mem instr_mem_inst (
-        .Addr(PCF),
-        .Data(InstrF)
-    );
-
-endmodule
-
-/*
-
-module top_fetch #(
     parameter ADDRESS_WIDTH = 32,
     parameter DATA_WIDTH = 32
 ) (
@@ -30,11 +10,12 @@ module top_fetch #(
     input logic StallD,
     input logic FlushD,
 
-    output logic InstrD,
-    output logic PCD,
-    output logic PCPlus4D
+    output logic [ADDRESS_WIDTH-1:0] InstrD,
+    output logic [DATA_WIDTH-1:0] PCD,
+    output logic [DATA_WIDTH-1:0] PCPlus4D  //added in appropriate bit lengths
 );
 
+    logic [DATA_WIDTH - 1:0] InstrF;
     logic [DATA_WIDTH - 1:0] PCF;
 
     pc #(
@@ -60,7 +41,7 @@ module top_fetch #(
     ) F_D_inst (
         .clk(clk),
         .clr(FlushD),
-        .en(StallD),
+        .en(StallD)
         .InstrF(InstrF),
         .PCF(PCF),
         .PCPlus4F(PCPlus4F),
@@ -71,4 +52,3 @@ module top_fetch #(
 
 endmodule
 
-*/

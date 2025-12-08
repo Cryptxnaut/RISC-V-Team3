@@ -15,6 +15,7 @@ module top_fetch #(
     output logic [DATA_WIDTH-1:0] PCPlus4D  //added in appropriate bit lengths
 );
 
+    logic [DATA_WIDTH - 1:0] InstrF;
     logic [DATA_WIDTH - 1:0] PCF;
 
     pc #(
