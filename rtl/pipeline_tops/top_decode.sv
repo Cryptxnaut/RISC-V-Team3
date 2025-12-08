@@ -36,10 +36,10 @@ module top_decode #(
     output logic                     MemWriteE,
     output logic                     JumpE,
     output logic                     BranchE,
-    output logic [2:0]              ALUControlE,
-    output logic                     ALUSrcE
-
-        output logic [DATA_WIDTH-1:0] a0,
+    output logic                     BranchIsNE_E, //needed for beq vs bne
+    output logic [2:0]               ALUControlE,
+    output logic                     ALUSrcE,
+    output logic [DATA_WIDTH-1:0] a0
 );
 
     assign Rs1D = InstrD[19:15];
@@ -54,6 +54,7 @@ module top_decode #(
     logic [1:0]  ResultSrcD_full;
     logic        MemWriteD;
     logic        BranchD;
+    logic        BranchIsNE_D; // 1 = BNE, 0 = BEQ
     logic        JumpD;
 
     // Data path signals
@@ -76,6 +77,7 @@ module top_decode #(
         .ResultSrc (ResultSrcD_full),
         .MemWrite  (MemWriteD),
         .Branch    (BranchD),
+        .BranchIsNE(BranchIsNE_D), 
         .Jump      (JumpD)
     );
 
@@ -125,6 +127,7 @@ module top_decode #(
         .MemWriteD  (MemWriteD),
         .JumpD      (JumpD),
         .BranchD    (BranchD),
+        .BranchIsNE_D(BranchIsNE_D),
         .ALUControlD(ALUControlD),
         .ALUSrcD    (ALUSrcD),
 
@@ -142,6 +145,7 @@ module top_decode #(
         .MemWriteE  (MemWriteE),
         .JumpE      (JumpE),
         .BranchE    (BranchE),
+        .BranchIsNE_E(BranchIsNE_E),
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE)
     );

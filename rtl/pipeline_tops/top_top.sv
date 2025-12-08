@@ -29,6 +29,7 @@ module top_top #(
     logic [1:0]             ResultSrcE;
     logic                   MemWriteE;
     logic                   JumpE, BranchE;
+    logic                   BranchIsNE_E;
     logic [2:0]             ALUControlE;
     logic                   ALUSrcE;
 
@@ -117,6 +118,7 @@ module top_top #(
         .MemWriteE  (MemWriteE),
         .JumpE      (JumpE),
         .BranchE    (BranchE),
+        .BranchIsNE_E(BranchIsNE_E),
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
 
@@ -138,6 +140,7 @@ module top_top #(
         .MemWriteE      (MemWriteE),
         .JumpE          (JumpE),
         .BranchE        (BranchE),
+        .BranchIsNE_E   (BranchIsNE_E),
         .ALUControlE    (ALUControlE),
         .ALUSrcE        (ALUSrcE),
         .RD1E           (RD1E),
