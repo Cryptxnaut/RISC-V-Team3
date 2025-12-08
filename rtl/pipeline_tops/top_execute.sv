@@ -11,6 +11,7 @@ module top_execute #(
     input logic MemWriteE,
     input logic JumpE,
     input logic BranchE,
+    input logic BranchIsNE_E,          // 1 = BNE, 0 = BEQ
     input logic [2:0] ALUControlE,
     input logic ALUSrcE,
     input logic [DATA_WIDTH-1:0] RD1E,
@@ -125,7 +126,11 @@ module top_execute #(
     assign RdE_hu  = RdE;
     assign ResultSrcE_isLoad = ResultSrcE[0];  //added this in
 
-    //PCSrcE logic
-    assign PCSrcE = JumpE || (ZeroE && BranchE);
+    //PCSrcE logic + BEQ and BNE handling
+    // If BranchIsNE_E = 0 -> BEQ: take when ZeroE == 1
+    // If BranchIsNE_E = 1 -> BNE: take when ZeroE == 0
+    logic branchTakenE;
+    assign branchTakenE = BranchIsNE_E ? ~ZeroE : ZeroE;
+    assign PCSrcE = JumpE || (branchTakenE && BranchE);
 
 endmodule
