@@ -17,6 +17,7 @@ module top_fetch #(
 
     logic [DATA_WIDTH - 1:0] InstrF;
     logic [DATA_WIDTH - 1:0] PCF;
+    logic [DATA_WIDTH - 1:0] PCPlus4F;
 
     pc #(
         .DATA_WIDTH(DATA_WIDTH)
@@ -41,7 +42,7 @@ module top_fetch #(
     ) F_D_inst (
         .clk(clk),
         .clr(FlushD),
-        .en(StallD)
+        .en(StallD),
         .InstrF(InstrF),
         .PCF(PCF),
         .PCPlus4F(PCPlus4F),
