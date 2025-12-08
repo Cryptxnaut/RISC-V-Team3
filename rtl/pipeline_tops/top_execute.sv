@@ -5,6 +5,7 @@ module top_execute #(
 
 )(
     input logic clk,
+    input logic rst,
     input logic RegWriteE,
     input logic [1:0] ResultSrcE,
     input logic MemWriteE,
@@ -64,13 +65,13 @@ module top_execute #(
         .WriteDataE(WriteDataE)
     );
 
-    logic [DATA_WIDTH-1:0] SrcBE
+    logic [DATA_WIDTH-1:0] SrcBE;
     alusrc #(
         .DATA_WIDTH(DATA_WIDTH)
     ) alusrc_inst(
         .WriteDataE(WriteDataE),
         .ImmExtE(ImmExtE),
-        .ALSrcE(ALUSrcE),
+        .ALUSrcE(ALUSrcE),
         .SrcBE(SrcBE)
     );
 
@@ -82,6 +83,7 @@ module top_execute #(
         .PCTarget(PCTargetE)
     );
 
+    logic ZeroE;
     logic [DATA_WIDTH-1:0] ALUResultE;
     alu #(
         .DATA_WIDTH(DATA_WIDTH),
@@ -112,7 +114,7 @@ module top_execute #(
         .RegWriteM(RegWriteM),
         .ResultSrcM(ResultSrcM),
         .MemWriteM(MemWriteM),
-        .ALUResultM(ALUResult_M),
+        .ALUResultM(ALUResultM_M),
         .WriteDataM(WriteDataM),
         .RdM(RdM),
         .PCPlus4M(PCPlus4M)
@@ -120,6 +122,7 @@ module top_execute #(
 
     assign Rs1E_hu = Rs1E;
     assign Rs2E_hu = Rs2E;
+    assign RdE_hu  = RdE;
     assign ResultSrcE_isLoad = ResultSrcE[0];  //added this in
 
     //PCSrcE logic
