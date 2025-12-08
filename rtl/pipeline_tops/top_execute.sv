@@ -5,11 +5,13 @@ module top_execute #(
 
 )(
     input logic clk,
+    input logic rst,
     input logic RegWriteE,
     input logic [1:0] ResultSrcE,
     input logic MemWriteE,
     input logic JumpE,
     input logic BranchE,
+    input logic BranchIsNE_E,          // 1 = BNE, 0 = BEQ
     input logic [2:0] ALUControlE,
     input logic ALUSrcE,
     input logic [DATA_WIDTH-1:0] RD1E,
@@ -64,13 +66,13 @@ module top_execute #(
         .WriteDataE(WriteDataE)
     );
 
-    logic [DATA_WIDTH-1:0] SrcBE
+    logic [DATA_WIDTH-1:0] SrcBE;
     alusrc #(
         .DATA_WIDTH(DATA_WIDTH)
     ) alusrc_inst(
         .WriteDataE(WriteDataE),
         .ImmExtE(ImmExtE),
-        .ALSrcE(ALUSrcE),
+        .ALUSrcE(ALUSrcE),
         .SrcBE(SrcBE)
     );
 
@@ -82,6 +84,7 @@ module top_execute #(
         .PCTarget(PCTargetE)
     );
 
+    logic ZeroE;
     logic [DATA_WIDTH-1:0] ALUResultE;
     alu #(
         .DATA_WIDTH(DATA_WIDTH),
@@ -97,7 +100,7 @@ module top_execute #(
     E_M #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH(DATA_WIDTH),
-        .CONTROL_WIDTH(CONTROL_WIDTH)
+        .WRITE_WIDTH(WRITE_WIDTH)
     ) E_M_inst(
         .clk(clk),
         .rst(rst),
@@ -112,7 +115,7 @@ module top_execute #(
         .RegWriteM(RegWriteM),
         .ResultSrcM(ResultSrcM),
         .MemWriteM(MemWriteM),
-        .ALUResultM(ALUResult_M),
+        .ALUResultM(ALUResultM_M),
         .WriteDataM(WriteDataM),
         .RdM(RdM),
         .PCPlus4M(PCPlus4M)
@@ -120,9 +123,14 @@ module top_execute #(
 
     assign Rs1E_hu = Rs1E;
     assign Rs2E_hu = Rs2E;
+    assign RdE_hu  = RdE;
     assign ResultSrcE_isLoad = ResultSrcE[0];  //added this in
 
-    //PCSrcE logic
-    assign PCSrcE = JumpE || (ZeroE && BranchE);
+    //PCSrcE logic + BEQ and BNE handling
+    // If BranchIsNE_E = 0 -> BEQ: take when ZeroE == 1
+    // If BranchIsNE_E = 1 -> BNE: take when ZeroE == 0
+    logic branchTakenE;
+    assign branchTakenE = BranchIsNE_E ? ~ZeroE : ZeroE;
+    assign PCSrcE = JumpE || (branchTakenE && BranchE);
 
 endmodule

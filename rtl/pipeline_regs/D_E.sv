@@ -20,6 +20,7 @@ module D_E #(
     input logic MemWriteD,
     input logic JumpD,
     input logic BranchD,
+    input  logic BranchIsNE_D,
     input logic [2:0] ALUControlD,
     input logic ALUSrcD,
 
@@ -37,6 +38,7 @@ module D_E #(
     output logic MemWriteE,
     output logic JumpE,
     output logic BranchE,
+    output logic BranchIsNE_E,
     output logic [2:0] ALUControlE,
     output logic ALUSrcE
 );
@@ -57,6 +59,7 @@ module D_E #(
             MemWriteE <= 1'b0;
             JumpE <= 1'b0;
             BranchE <= 1'b0;
+            BranchIsNE_E <= 1'b0;
             ALUControlE <= 3'b000;
             ALUSrcE <= 1'b0;
         end
@@ -75,6 +78,7 @@ module D_E #(
             MemWriteE <= MemWriteD;
             JumpE <= JumpD;
             BranchE <= BranchD;
+            BranchIsNE_E <= BranchIsNE_D;
             ALUControlE <= ALUControlD;
             ALUSrcE <= ALUSrcD;
         end

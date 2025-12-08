@@ -10,7 +10,8 @@ module cu_pipeline (
     output logic [1:0] ResultSrc,
     output logic       MemWrite,
     output logic       Branch,
-    output logic       Jump
+    output logic       Jump,
+    output logic       BranchIsNE // output added to indicate BNE instruction
 );
 
     localparam OP_LUI      = 7'b0110111;
@@ -34,6 +35,7 @@ module cu_pipeline (
         MemWrite   = 0;
         Branch     = 0;
         Jump       = 0;
+        BranchIsNE = 0;
 
         unique case (opcode)
 
@@ -57,10 +59,25 @@ module cu_pipeline (
             // BRANCH
             OP_BRANCH: begin
                 ALUSrc    = 0;
-                ImmSrc    = 2'b10;   // B-type
-                ALUctrl   = 3'b001;  // SUB
+                ImmSrc    = 2'b10;       // B-type
+                ALUctrl   = 3'b001;      // SUB used for comparison
                 Branch    = 1;
+
+                unique case (funct3)
+                    3'b000: begin
+                        // BEQ
+                        BranchIsNE = 0;  // branch if ZeroE == 1
+                    end
+                    3'b001: begin
+                        // BNE
+                        BranchIsNE = 1;  // branch if ZeroE == 0
+                    end
+                    default: begin
+                        BranchIsNE = 0;
+                    end
+                endcase
             end
+
 
             // I-TYPE ALU
             OP_OPIMM: begin

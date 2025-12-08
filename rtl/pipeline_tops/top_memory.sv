@@ -2,7 +2,7 @@ module top_memory #(
     parameter ADDRESS_WIDTH = 32,
     parameter DATA_WIDTH = 32,
     parameter MEMORY_SIZE = 1024,
-    parameter BASE_ADDRESS = 32'h0001_FFFF,
+    parameter BASE_ADDRESS = 32'h0000_0000,
     parameter WRITE_WIDTH = 5
 ) (
     input logic clk,
@@ -29,11 +29,8 @@ module top_memory #(
 );
 
     logic [DATA_WIDTH-1:0] ReadDataM;
-    logic [ADDRESS_WIDTH-1:0] ALUResultM_E;
     assign ALUResultM_E = ALUResultM_M;
 
-    logic [4:0] RdM_hu;
-    logic RegWriteM_hu;
     assign RdM_hu = RdM;  //missing RdM_hu logic
     assign RegWriteM_hu = RegWriteM;
 
