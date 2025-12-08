@@ -3,35 +3,40 @@ module reg_file #(
     parameter DATA_WIDTH = 32
 )(
     input logic clk,
-    input logic WE3,
-    input logic [ADDRESS_WIDTH-1:0] AD1,
-    input logic [ADDRESS_WIDTH-1:0] AD2,
-    input logic [ADDRESS_WIDTH-1:0] AD3,
-    input logic [DATA_WIDTH-1:0] WD3,
+    input logic WE3,                            // write enable    
+    input logic [ADDRESS_WIDTH-1:0] AD1,        // read address 1
+    input logic [ADDRESS_WIDTH-1:0] AD2,        // read address 2
+    input logic [ADDRESS_WIDTH-1:0] AD3,        // write address
+    input logic [DATA_WIDTH-1:0] WD3,           // write data
     
-    output logic [DATA_WIDTH-1:0] RD1,
-    output logic [DATA_WIDTH-1:0] RD2,
-    output logic [DATA_WIDTH-1:0] a0,
-    output logic [DATA_WIDTH-1:0] a1,
-    output logic [DATA_WIDTH-1:0] t1
+    output logic [DATA_WIDTH-1:0] RD1,          // read data 1
+    output logic [DATA_WIDTH-1:0] RD2,          // read data 2
+    // for debugging purposes
+    output logic [DATA_WIDTH-1:0] a0,           // reg x10
+    output logic [DATA_WIDTH-1:0] a1,           // reg x11
+    output logic [DATA_WIDTH-1:0] t1            // reg x6
 );
 
     logic [DATA_WIDTH-1:0] regFile [2**ADDRESS_WIDTH-1:0];
 
+    //load initial contents of register file from mem file
     initial begin
         $display("Loading reg_file.mem into regfile ...");
         $readmemh("../rtl/alu/reg_file.mem", regFile); // very careful with this path here!!!
     end
 
-    always_ff @(negedge clk) begin
+    always_ff @(negedge clk) begin // write on neg edge
         if ((WE3 && (AD3 != 0))) begin //prevents writing to x0 ((WE3 && AD3) != 0
             regFile[AD3] <= WD3;
         end
     end
 
+    // read register values
     always_comb begin        
         RD1 = regFile[AD1];
         RD2 = regFile[AD2];
+
+        // debug outputs
         a0 = regFile[10];
         a1 = regFile[11];
         t1 = regFile[6];
