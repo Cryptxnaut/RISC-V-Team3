@@ -20,11 +20,11 @@ module top_writeback #(
     assign Rd_out       = RdW;
 
     res_mux #(.DATA_WIDTH(DATA_WIDTH)) resmux_inst (
-        .RD(ReadDataW),
-        .ALUResult(ALUResultW),
-        .PCPlus4(PCPlus4W),
-        .ALUsrc(ResultSrcW),
-        .Result(ResultW)
+        .ReadDataW(ReadDataW),
+        .ALUResultW(ALUResultW),
+        .PCPlus4W(PCPlus4W),
+        .ResultSrcW(ResultSrcW),
+        .ResultW(ResultW)
     );
 
 endmodule
