@@ -38,6 +38,8 @@ module top_decode #(
     output logic                     BranchE,
     output logic [2:0]              ALUControlE,
     output logic                     ALUSrcE
+
+        output logic [DATA_WIDTH-1:0] a0,
 );
 
     assign Rs1D = InstrD[19:15];
@@ -90,7 +92,7 @@ module top_decode #(
 
         .RD1  (RD1D),
         .RD2  (RD2D),
-        .a0   (),
+        .a0   (a0),
         .a1   (),
         .t1   ()
     );
@@ -103,7 +105,7 @@ module top_decode #(
 
 
     D_E #(
-        .ADDRESS_WIDTH (ADDR_WIDTH),
+        .ADDRESS_WIDTH (ADDRESS_WIDTH),
         .DATA_WIDTH    (DATA_WIDTH)
     ) D_E_reg (
         .clk        (clk),
