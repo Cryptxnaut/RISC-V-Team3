@@ -11,7 +11,6 @@ module pc #(
 );
 
     logic [DATA_WIDTH - 1:0] PCNext;
-    logic [DATA_WIDTH - 1:0] inc_pc;
 
 //PC + 4
 assign PCPlus4 = PC + 32'd4;
