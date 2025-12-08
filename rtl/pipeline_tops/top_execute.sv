@@ -99,7 +99,7 @@ module top_execute #(
     E_M #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH(DATA_WIDTH),
-        .CONTROL_WIDTH(CONTROL_WIDTH)
+        .WRITE_WIDTH(WRITE_WIDTH)
     ) E_M_inst(
         .clk(clk),
         .rst(rst),
