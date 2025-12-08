@@ -1,6 +1,6 @@
 module top_top #(
     parameter ADDRESS_WIDTH = 32,
-    parameter DATA_WIDTH = 32,
+    parameter DATA_WIDTH = 32
 ) (
     input logic clk,
     input logic rst,
@@ -37,7 +37,7 @@ module top_top #(
     logic MemWriteE;
     logic JumpE;
     logic BranchE;
-    logic ALUControlE;
+    logic [2:0] ALUControlE;
     logic ALUSrcE;
 
     logic [1:0] ForwardAE;
