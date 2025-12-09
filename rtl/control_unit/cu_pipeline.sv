@@ -11,7 +11,8 @@ module cu_pipeline (
     output logic       MemWrite,
     output logic       Branch,
     output logic       Jump,
-    output logic       BranchIsNE // output added to indicate BNE instruction
+    output logic       BranchIsNE, // output added to indicate BNE instruction
+    output logic [3:0] ByteEn //byte enable for cache
 );
 
     localparam OP_LUI      = 7'b0110111;
@@ -36,6 +37,7 @@ module cu_pipeline (
         Branch     = 0;
         Jump       = 0;
         BranchIsNE = 0;
+        ByteEn     = 4'b1111; //default is full word access
 
         unique case (opcode)
 
@@ -46,6 +48,14 @@ module cu_pipeline (
                 ImmSrc    = 2'b00;
                 ALUctrl   = 3'b000;
                 ResultSrc = 2'b01;
+
+                //ByteEn for loads LB, LH, LW
+                unique case (funct3[1:0])
+                    2'b00: ByteEn = 4'b0001; // LB
+                    2'b01: ByteEn = 4'b0011; // LH
+                    2'b10: ByteEn = 4'b1111; // LW
+                    default: ByteEn = 4'b1111;
+                endcase
             end
 
             // STORE
@@ -54,6 +64,14 @@ module cu_pipeline (
                 ImmSrc    = 2'b01;
                 ALUctrl   = 3'b000;
                 MemWrite  = 1;
+
+                //ByteEn for stores SB, SH, SW
+                unique case (funct3[1:0])
+                    2'b00: ByteEn = 4'b0001; // SB
+                    2'b01: ByteEn = 4'b0011; // SH
+                    2'b10: ByteEn = 4'b1111; // SW
+                    default: ByteEn = 4'b1111;
+                endcase
             end
 
             // BRANCH

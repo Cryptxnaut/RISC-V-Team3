@@ -57,25 +57,25 @@ module top_memory #(
         .clk(clk),
         .rst(rst),
 
-        .cpu_valid()
+        .cpu_valid(MemEnableM) //todo
 
         .cpu_addr(ALUResultM_M),
         .cpu_wdata(WriteDataM),
-        .cpu_byte_en(4'b1111), 
+        .cpu_byte_en(ByteEnM), //todo 
         .cpu_we(MemWriteM),
         .cpu_re(~MemWriteM), // read when not writing
         .cpu_rdata(ReadDataM),
-        .cpu_ready(),
-        .cpu_hit(),
+        .cpu_ready(MemReadyM), //todo
+        .cpu_hit(CacheHitM), //todo
 
-        .mem_req(),
-        .mem_addr(),
-        .mem_wdata(),
-        .mem_byte_en(),
-        .mem_we(),
-        .mem_re(),
-        .mem_rdata(),
-        .mem_ready()
+        .mem_req(mem_req), //todo
+        .mem_addr(mem_addr), //todo
+        .mem_wdata(mem_wdata), //todo
+        .mem_byte_en(mem_byte_en), //todo
+        .mem_we(mem_we), //todo
+        .mem_re(mem_re), //todo
+        .mem_rdata(mem_rdata), //todo
+        .mem_ready(mem_ready) //todo
 
     );
 

@@ -294,11 +294,11 @@ module data_cache #(
                     if(mem_ready) begin
                         //mem has sent data - install new line in cache
 
-                        //install new line in cache victim way
+                        //new line in cache victim way
                         cache_data[index][victim_way] <= mem_rdata;
                         cache_tag[index][victim_way] <= tag;
                         cache_valid[index][victim_way] <= 1'b1;
-                        cache_dirty[index][victim_way] <= 1'b0; //initially clean (fresh from mem)
+                        cache_dirty[index][victim_way] <= 1'b0; //initially clean new from mem
 
                         //if original req was store (write-allocate), apply store to newly allocated line
                         if(req_we) begin
@@ -311,9 +311,9 @@ module data_cache #(
 
                         //update lru as new filled way is now most recently used
                         if(victim_way == 0)
-                            lru_bit[index] <= 1; //way0 used, evict way0 next
+                            lru_bit[index] <= 1; //way0 used evict way0 next
                         else
-                            lru_bit[index] <= 0; //way1 used, evict way1 next
+                            lru_bit[index] <= 0; //way1 used evict way1 next
                             
                         current_state <= S_RESPOND;
                     end

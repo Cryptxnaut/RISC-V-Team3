@@ -15,6 +15,9 @@ module hazard #(
     input logic PCSrcE,
     input logic ResultSrcE_isLoad,  //edited name
 
+    //cache stall input
+    input logic MemEnableM, //mem access is activve
+    input logic MemReadyM, //cache is ready signal from data_cache 
 
     output logic [1:0] ForwardAE,
     output logic [1:0] ForwardBE,
@@ -60,5 +63,9 @@ module hazard #(
     //flush when a branch is taken or load creates a bubble
     assign FlushD = PCSrcE;
     assign FlushE = lwStall || PCSrcE;
+
+    //cache
+    logic cacheStall;
+    assign cacheStall = MemEnableM & ~MemReadyM; //cache is not ready
     
 endmodule
