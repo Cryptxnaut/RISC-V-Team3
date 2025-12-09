@@ -7,7 +7,6 @@ module top_top #(
     output logic [DATA_WIDTH-1:0] a0
 );
 
-
     // Fetch / Decode side
     logic [DATA_WIDTH-1:0]  PCTargetE;
     logic                   StallF, StallD;
@@ -16,30 +15,21 @@ module top_top #(
     logic [DATA_WIDTH-1:0]    PCD;
     logic [DATA_WIDTH-1:0]    PCPlus4D;
 
-
-    logic FlushE;
-    logic RegWriteW_out;
-    logic [4:0] RdW_out;
-    logic [DATA_WIDTH-1:0] ResultW;
-    logic [4:0] Rs1D;
-    logic [4:0] Rs2D;
-    logic [4:0] RdD;
-    logic ResultSrcD_isLoad;
-    logic [4:0] Rs1E;
-    logic [4:0] Rs2E;
-    logic [DATA_WIDTH-1:0] RD1E;
-    logic [DATA_WIDTH-1:0] RD2E;
-    logic [DATA_WIDTH-1:0] PCE;
-    logic [4:0] RdE;
-    logic [DATA_WIDTH-1:0] ImmExtE;
-    logic [DATA_WIDTH-1:0] PCPlus4E;
-    logic RegWriteE;
-    logic [1:0] ResultSrcE;
-    logic MemWriteE;
-    logic JumpE;
-    logic BranchE;
-    logic ALUControlE;
-    logic ALUSrcE;
+    // Decode / Execute side
+    logic                   FlushE;
+    logic [4:0]             Rs1D, Rs2D, RdD;
+    logic [4:0]             Rs1E, Rs2E, RdE;
+    logic [DATA_WIDTH-1:0]  RD1E, RD2E;
+    logic [DATA_WIDTH-1:0]  PCE;
+    logic [DATA_WIDTH-1:0]  ImmExtE;
+    logic [DATA_WIDTH-1:0]  PCPlus4E;
+    logic                   RegWriteE;
+    logic [1:0]             ResultSrcE;
+    logic                   MemWriteE;
+    logic                   JumpE, BranchE;
+    logic                   BranchIsNE_E;
+    logic [2:0]             ALUControlE;
+    logic                   ALUSrcE;
 
     // Execute / Memory side + hazard
     logic [1:0]             ForwardAE, ForwardBE;
