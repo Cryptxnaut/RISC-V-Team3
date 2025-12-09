@@ -47,6 +47,40 @@ module top_memory #(
         .ReadDataM(ReadDataM)
     );
 
+    data_cache #(
+        .CACHE_BYTES(2048), // 2KB cache
+        .LINE_BYTES(4),     // 4 bytes
+        .ASSOC(2),          // 2-way set associative
+        .ADDRESS_WIDTH(ADDRESS_WIDTH),
+        .DATA_WIDTH(DATA_WIDTH),
+    ) data_cache_inst (
+        .clk(clk),
+        .rst(rst),
+
+        .cpu_valid()
+
+        .cpu_addr(ALUResultM_M),
+        .cpu_wdata(WriteDataM),
+        .cpu_byte_en(4'b1111), 
+        .cpu_we(MemWriteM),
+        .cpu_re(~MemWriteM), // read when not writing
+        .cpu_rdata(ReadDataM),
+        .cpu_ready(),
+        .cpu_hit(),
+
+        .mem_req(),
+        .mem_addr(),
+        .mem_wdata(),
+        .mem_byte_en(),
+        .mem_we(),
+        .mem_re(),
+        .mem_rdata(),
+        .mem_ready()
+
+    );
+
+
+
     M_W #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH(DATA_WIDTH),

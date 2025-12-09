@@ -344,3 +344,12 @@ module data_cache #(
 endmodule
 
 
+// git rev-parse --abbrev-ref HEAD
+// git status --porcelain
+// git log --oneline -n5 --decorate
+// git push origin Cache
+// git fetch origin
+// git log --oneline origin/Cache -n5
+// git log --oneline origin/Pipeline -n5
+// git log --oneline origin/main -n5
+
