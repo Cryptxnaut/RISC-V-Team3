@@ -26,7 +26,7 @@ module top_memory #(
     output logic RegWriteW,
     output logic [1:0] ResultSrcW,
     output logic [4:0] RdM_hu,
-    output logic RegWriteM_hu  //fixed name
+    output logic RegWriteM_hu,  //fixed name
 
     output logic MemReadyM, //to hazard unit for stall
     output logic CacheHitM //for performance testing of design
@@ -70,12 +70,12 @@ module top_memory #(
         .LINE_BYTES(4),     // 4 bytes
         .ASSOC(2),          // 2-way set associative
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
-        .DATA_WIDTH(DATA_WIDTH),
+        .DATA_WIDTH(DATA_WIDTH)
     ) data_cache_inst (
         .clk(clk),
         .rst(rst),
 
-        .cpu_valid(MemEnableM) //todo
+        .cpu_valid(MemEnableM),
 
         .cpu_addr(ALUResultM_M),
         .cpu_wdata(WriteDataM),

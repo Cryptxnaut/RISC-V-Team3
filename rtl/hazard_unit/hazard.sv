@@ -57,15 +57,16 @@ module hazard #(
     //stall when load hazard occurs
     assign lwStall = ResultSrcE_isLoad && ((RdE == Rs1D) || (RdE == Rs2D));
 
-    assign StallF = lwStall;
-    assign StallD = lwStall;
-
-    //flush when a branch is taken or load creates a bubble
-    assign FlushD = PCSrcE;
-    assign FlushE = lwStall || PCSrcE;
-
-    //cache
+    //cache stall - cache is busy
     logic cacheStall;
     assign cacheStall = MemEnableM & ~MemReadyM; //cache is not ready
+
+    //combine stalls
+    assign StallF = lwStall | cacheStall;
+    assign StallD = lwStall | cacheStall;
+
+    //flush when a branch is taken or load creates a bubble (cache stalls don't flush)
+    assign FlushD = PCSrcE;
+    assign FlushE = lwStall | PCSrcE;
     
 endmodule
