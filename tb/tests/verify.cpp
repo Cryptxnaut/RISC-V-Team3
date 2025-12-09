@@ -4,7 +4,7 @@
 #include "cpu_testbench.h"
 
 #define CYCLES 10000
-/*
+
 TEST_F(CpuTestbench, TestAddiBne)
 {
     setupTest("1_addi_bne");
@@ -41,7 +41,7 @@ TEST_F(CpuTestbench, TestJalRet)
     EXPECT_EQ(top_->a0, 53);
 }
 
-*/
+
 TEST_F(CpuTestbench, TestPdf)
 {
     setupTest("5_pdf");

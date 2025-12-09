@@ -120,6 +120,7 @@ module top #(
 
 
     // DEBUGGING
+    /*
     initial begin
         $display("=== CPU STARTING ===");
     end
@@ -130,6 +131,9 @@ module top #(
             $display("I-type imm = %h for instruction %h", ALUop1, instr);
         end
     end
+    */
+
+
 
 
 
