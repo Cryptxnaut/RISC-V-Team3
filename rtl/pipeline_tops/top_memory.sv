@@ -15,6 +15,7 @@ module top_memory #(
     input logic RegWriteM,
     input logic [1:0] ResultSrcM,
     input logic MemWriteM,
+    input logic [3:0] ByteEnM, //from control unit
 
     output logic [ADDRESS_WIDTH-1:0] ALUResultM_E,
     output logic [DATA_WIDTH-1:0] ALUResultW,  //changed bit length
@@ -26,13 +27,20 @@ module top_memory #(
     output logic [1:0] ResultSrcW,
     output logic [4:0] RdM_hu,
     output logic RegWriteM_hu  //fixed name
+
+    output logic MemReadyM, //to hazard unit for stall
+    output logic CacheHitM //for performance testing of design
 );
 
     logic [DATA_WIDTH-1:0] ReadDataM;
-    assign ALUResultM_E = ALUResultM_M;
+    logic MemEnableM;
 
+    assign ALUResultM_E = ALUResultM_M;
     assign RdM_hu = RdM;  //missing RdM_hu logic
     assign RegWriteM_hu = RegWriteM;
+
+    //memory enables active when load or store
+    assign MemEnableM = MemWriteM | ResultSrcM[0];
 
     data_mem #(
         .DATA_WIDTH(DATA_WIDTH),
@@ -41,11 +49,21 @@ module top_memory #(
         .BASE_ADDRESS(BASE_ADDRESS)
     ) data_mem_inst (
         .clk(clk),
-        .MemWriteM(MemWriteM),
-        .ALUResultM(ALUResultM_M),
-        .WriteDataM(WriteDataM),
-        .ReadDataM(ReadDataM)
+        .MemWriteM(mem_we & mem_req), //write only when cache req
+        .ALUResultM(mem_addr),
+        .WriteDataM(mem_wdata),
+        .ReadDataM(mem_rdata)
     );
+
+
+    //cache instance
+    logic mem_req;
+    logic mem_we;
+    logic [ADDRESS_WIDTH-1:0] mem_addr;
+    logic [DATA_WIDTH-1:0] mem_wdata;
+    logic [3:0] mem_byte_en;
+    logic mem_ready;
+    logic [DATA_WIDTH-1:0] mem_rdata;
 
     data_cache #(
         .CACHE_BYTES(2048), // 2KB cache
@@ -61,21 +79,20 @@ module top_memory #(
 
         .cpu_addr(ALUResultM_M),
         .cpu_wdata(WriteDataM),
-        .cpu_byte_en(ByteEnM), //todo 
+        .cpu_byte_en(ByteEnM), 
         .cpu_we(MemWriteM),
         .cpu_re(~MemWriteM), // read when not writing
         .cpu_rdata(ReadDataM),
-        .cpu_ready(MemReadyM), //todo
-        .cpu_hit(CacheHitM), //todo
+        .cpu_ready(MemReadyM), 
+        .cpu_hit(CacheHitM),
 
-        .mem_req(mem_req), //todo
-        .mem_addr(mem_addr), //todo
-        .mem_wdata(mem_wdata), //todo
-        .mem_byte_en(mem_byte_en), //todo
-        .mem_we(mem_we), //todo
-        .mem_re(mem_re), //todo
-        .mem_rdata(mem_rdata), //todo
-        .mem_ready(mem_ready) //todo
+        .mem_req(mem_req),
+        .mem_addr(mem_addr),
+        .mem_wdata(mem_wdata),
+        .mem_byte_en(mem_byte_en),
+        .mem_we(mem_we),
+        .mem_rdata(mem_rdata),
+        .mem_ready(mem_ready)
 
     );
 
