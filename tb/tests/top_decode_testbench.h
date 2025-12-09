@@ -214,6 +214,7 @@ public:
     (void)top->BranchE;
     (void)top->ALUSrcE;
     }
+    
     // ------------------------------------------------------------
     // TEST 4 — Async reset clears D-E pipeline with many preload patterns
     // ------------------------------------------------------------

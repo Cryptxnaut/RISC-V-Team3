@@ -76,9 +76,9 @@ module top_execute #(
         .SrcBE(SrcBE)
     );
 
-    PCTarget #(
+    pc_target #(
         .DATA_WIDTH(DATA_WIDTH)
-    ) PCTarget_inst(
+    ) pc_target_inst(
         .SignImm(ImmExtE),
         .PC(PCE),
         .PCTarget(PCTargetE)
