@@ -42,6 +42,7 @@ module data_cache #(
     logic [3:0] req_byte_en;
     logic req_we;
     logic req_re;
+    logic hit_status; //registered hit/miss status for current request
 
 
     //address breakdown
@@ -80,7 +81,7 @@ module data_cache #(
         hit_way_id = 0;
         if(hit_way[1]) hit_way_id = 1;
     end
-    assign cpu_hit = hit_any; //hit signal to CPU 
+    assign cpu_hit = hit_status; //registered hit signal to CPU 
 
     //victim selection
     logic victim_way; //0 or 1
@@ -131,7 +132,7 @@ module data_cache #(
     assign mem_byte_en = 4'b1111; //always write full word to mem
 
     always_comb begin
-        cpu_ready = (current_state == S_RESPOND) || (current_state == S_HIT);
+        cpu_ready = (current_state == S_RESPOND);
     end
 
     //update datapath on clk
@@ -219,6 +220,7 @@ module data_cache #(
             req_byte_en <= '0;
             req_we <= 1'b0;
             req_re <= 1'b0;
+            hit_status <= 1'b0;
 
             //clear victim save regs
             saved_victim_way <= 1'b0;
@@ -243,6 +245,7 @@ module data_cache #(
                 end
 
                 S_CHECK: begin
+                    hit_status <= hit_any; //latch hit/miss status
                     if(hit_any) 
                         current_state <= S_HIT;
                     else 

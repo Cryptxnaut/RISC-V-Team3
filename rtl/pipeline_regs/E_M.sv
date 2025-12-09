@@ -12,7 +12,7 @@ module E_M #(
     input logic [DATA_WIDTH-1:0] ALUResultE,
     input logic [DATA_WIDTH-1:0] WriteDataE,
     input logic [WRITE_WIDTH-1:0] RdE,
-    input logic [DATA_WIDTH-1:0] PCPlus4E,,
+    input logic [DATA_WIDTH-1:0] PCPlus4E,
     input logic [3:0] ByteEnE, //
 
     output logic RegWriteM,

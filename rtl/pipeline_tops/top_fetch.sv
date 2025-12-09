@@ -31,7 +31,7 @@ module top_fetch #(
         .PC(PCF)
     );
 
-    instr_mem (
+    instr_mem instr_mem_inst (
         .A(PCF),
         .RD(InstrF)
     );

@@ -146,6 +146,7 @@ module top_top #(
         .WRITE_WIDTH  (5)
     ) u_execute (
         .clk            (clk),
+        .rst            (rst),
         .RegWriteE      (RegWriteE),
         .ResultSrcE     (ResultSrcE),
         .MemWriteE      (MemWriteE),
@@ -228,7 +229,7 @@ module top_top #(
 
     top_writeback #(
         .DATA_WIDTH (DATA_WIDTH),
-        .WRITE_WIDTH(5)
+        .REG_ADDR_W(5)
     ) u_writeback (
         .RegWriteW   (RegWriteW),
         .ResultSrcW  (ResultSrcW),
