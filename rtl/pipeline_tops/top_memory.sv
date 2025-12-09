@@ -66,7 +66,7 @@ module top_memory #(
     logic [DATA_WIDTH-1:0] mem_rdata;
 
     data_cache #(
-        .CACHE_BYTES(2048), // 2KB cache
+        .CACHE_BYTES(4096), // 4KB cache
         .LINE_BYTES(4),     // 4 bytes
         .ASSOC(2),          // 2-way set associative
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
@@ -81,11 +81,12 @@ module top_memory #(
         .cpu_wdata(WriteDataM),
         .cpu_byte_en(ByteEnM), 
         .cpu_we(MemWriteM),
-        .cpu_re(~MemWriteM), // read when not writing
+        .cpu_re(MemEnableM & ~MemWriteM), // read when not writing
         .cpu_rdata(ReadDataM),
         .cpu_ready(MemReadyM), 
         .cpu_hit(CacheHitM),
 
+        //memory interfaces
         .mem_req(mem_req),
         .mem_addr(mem_addr),
         .mem_wdata(mem_wdata),
@@ -95,6 +96,7 @@ module top_memory #(
         .mem_ready(mem_ready)
 
     );
+    assign mem_ready = 1'b1; //instant memory
 
 
 

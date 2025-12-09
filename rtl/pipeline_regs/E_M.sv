@@ -12,7 +12,8 @@ module E_M #(
     input logic [DATA_WIDTH-1:0] ALUResultE,
     input logic [DATA_WIDTH-1:0] WriteDataE,
     input logic [WRITE_WIDTH-1:0] RdE,
-    input logic [DATA_WIDTH-1:0] PCPlus4E,
+    input logic [DATA_WIDTH-1:0] PCPlus4E,,
+    input logic [3:0] ByteEnE, //
 
     output logic RegWriteM,
     output logic [1:0]ResultSrcM,
@@ -20,7 +21,8 @@ module E_M #(
     output logic [DATA_WIDTH-1:0] ALUResultM,
     output logic [DATA_WIDTH-1:0] WriteDataM,
     output logic [WRITE_WIDTH-1:0] RdM,
-    output logic [DATA_WIDTH-1:0] PCPlus4M
+    output logic [DATA_WIDTH-1:0] PCPlus4M,
+    output logic [3:0] ByteEnM
 );
 
     always_ff @(posedge clk or posedge rst) begin
@@ -32,6 +34,7 @@ module E_M #(
             WriteDataM <= '0;
             RdM <= '0;
             PCPlus4M <= '0;
+            ByteEnM <= 4'b1111;
         end 
         else begin
             RegWriteM <= RegWriteE;
@@ -41,6 +44,7 @@ module E_M #(
             WriteDataM <= WriteDataE;
             RdM <= RdE;
             PCPlus4M <= PCPlus4E;
+            ByteEnM <= ByteEnE;
         end
 
     end

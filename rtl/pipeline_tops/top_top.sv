@@ -32,6 +32,7 @@ module top_top #(
     logic                   BranchIsNE_E;
     logic [2:0]             ALUControlE;
     logic                   ALUSrcE;
+    logic [3:0]             ByteEnE;
 
 
     // Execute / Memory side + hazard
@@ -45,8 +46,14 @@ module top_top #(
     logic [DATA_WIDTH-1:0]  WriteDataM;
     logic [4:0]             RdM;
     logic [DATA_WIDTH-1:0]  PCPlus4M;
+    logic [3:0]             ByteEnM;
     logic                   ResultSrcE_isLoad;
     logic                   PCSrcE;
+
+    //Cache/mem status signals
+    logic MemEnableM;
+    logic MemReadyM;
+    logic CacheHitM;
 
 
     // Memory / Writeback side + hazard
@@ -64,6 +71,9 @@ module top_top #(
     logic                   RegWriteW_out;
     logic [4:0]             RdW_out;
     logic [DATA_WIDTH-1:0]  ResultW;
+
+    //memory enable signal
+    assign MemEnableM = MemWriteM | ResultSrcM[0];
 
 
     // Fetch stage
@@ -121,6 +131,7 @@ module top_top #(
         .BranchIsNE_E(BranchIsNE_E),
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
+        .ByteEnE    (ByteEnE),
 
 
         .a0         (a0)           // if your decode exposes a0; else comment this
@@ -143,6 +154,7 @@ module top_top #(
         .BranchIsNE_E   (BranchIsNE_E),
         .ALUControlE    (ALUControlE),
         .ALUSrcE        (ALUSrcE),
+        .ByteEnE        (ByteEnE),
         .RD1E           (RD1E),
         .RD2E           (RD2E),
         .PCE            (PCE),
@@ -169,6 +181,7 @@ module top_top #(
         .WriteDataM     (WriteDataM),
         .RdM            (RdM),
         .PCPlus4M       (PCPlus4M),
+        .ByteEnM        (ByteEnM),
         .PCTargetE      (PCTargetE),
         .ResultSrcE_isLoad(ResultSrcE_isLoad),
         .PCSrcE         (PCSrcE)
@@ -193,6 +206,7 @@ module top_top #(
         .RegWriteM   (RegWriteM),
         .ResultSrcM  (ResultSrcM),
         .MemWriteM   (MemWriteM),
+        .ByteEnM     (ByteEnM),
 
 
         .ALUResultM_E(ALUResultM_E),
@@ -203,7 +217,10 @@ module top_top #(
         .RegWriteW   (RegWriteW),
         .ResultSrcW  (ResultSrcW),
         .RdM_hu      (RdM_hu),
-        .RegWriteM_hu(RegWriteM_hu)
+        .RegWriteM_hu(RegWriteM_hu),
+
+        .MemReadyM   (MemReadyM),
+        .CacheHitM   (CacheHitM)
     );
 
 
@@ -245,6 +262,9 @@ module top_top #(
         .RdE               (RdE_hu),
         .PCSrcE            (PCSrcE),
         .ResultSrcE_isLoad (ResultSrcE_isLoad),
+
+        .MemEnableM        (MemEnableM),
+        .MemReadyM         (MemReadyM),
 
 
         .ForwardAE         (ForwardAE),
