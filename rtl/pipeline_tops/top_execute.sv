@@ -40,7 +40,7 @@ module top_execute #(
     output logic [WRITE_WIDTH-1:0] RdM,
     output logic [DATA_WIDTH-1:0] PCPlus4M,
     output logic [DATA_WIDTH-1:0] PCTargetE,
-    output logic ResultSrcE_isLoad;  //added in as input to hazard unit
+    output logic ResultSrcE_isLoad,  //added in as input to hazard unit
     output logic PCSrcE  //changed from ZeroE
 
 );

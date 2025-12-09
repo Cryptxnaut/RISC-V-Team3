@@ -7,7 +7,6 @@ module top_top #(
     output logic [DATA_WIDTH-1:0] a0
 );
 
-
     // Fetch / Decode side
     logic [DATA_WIDTH-1:0]  PCTargetE;
     logic                   StallF, StallD;
@@ -15,7 +14,6 @@ module top_top #(
     logic [ADDRESS_WIDTH-1:0] InstrD;
     logic [DATA_WIDTH-1:0]    PCD;
     logic [DATA_WIDTH-1:0]    PCPlus4D;
-
 
     // Decode / Execute side
     logic                   FlushE;
@@ -32,7 +30,6 @@ module top_top #(
     logic                   BranchIsNE_E;
     logic [2:0]             ALUControlE;
     logic                   ALUSrcE;
-
 
     // Execute / Memory side + hazard
     logic [1:0]             ForwardAE, ForwardBE;
