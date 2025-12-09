@@ -17,7 +17,8 @@ module sign_extend (
             2'b01:  ImmOp = {{20{instr[31]}}, instr[31:25], instr[11:7]};
 
             // B-type: imm = {instr[31], instr[7], instr[30:25], instr[11:8], 0}
-            2'b10:  ImmOp = {{20{instr[31]}},
+            2'b10:  ImmOp = {{19{instr[31]}},
+                             instr[31],
                              instr[7],
                              instr[30:25],
                              instr[11:8],

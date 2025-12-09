@@ -12,16 +12,29 @@ module alu_top #(
     input logic [ADDRESS_WIDTH-1:0] rs2,
     input logic [ADDRESS_WIDTH-1:0] rd,
     input logic [DATA_WIDTH-1:0] ImmOp,
+    input logic [DATA_WIDTH-1:0] PC_plus_4,
     input logic [CONTROL_WIDTH-1:0] ALUctrl,
+    input logic MemWrite,
+    input logic [2:0] MemOp,
+    input logic [1:0] ResultSrc,
+
     output logic [DATA_WIDTH-1:0] ALUout,
+
+    //for testing ---
     output logic [DATA_WIDTH-1:0] a0,
+    output logic [DATA_WIDTH-1:0] a1,
+    output logic [DATA_WIDTH-1:0] t1,
+
     output logic EQ
 );
 
     logic [DATA_WIDTH-1:0] ALUop1;
     logic [DATA_WIDTH-1:0] regOp2;
     logic [DATA_WIDTH-1:0] ALUop2;
+    logic [DATA_WIDTH-1:0] ReadData;
+    logic [DATA_WIDTH-1:0] Result;
 
+    //REGISTER FILE ---
     reg_file #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH(DATA_WIDTH)
@@ -31,10 +44,12 @@ module alu_top #(
         .AD1(rs1),
         .AD2(rs2),
         .AD3(rd),
-        .WD3(ALUout),
+        .WD3(Result),
         .RD1(ALUop1),
         .RD2(regOp2),
-        .a0(a0)
+        .a0(a0),
+        .a1(a1),
+        .t1(t1) //A1, A2 unconnected
     );
 
     alusrc #(
@@ -64,20 +79,21 @@ module alu_top #(
         .BASE_ADDRESS(32'h0001_FFFF)
     ) data_mem_inst (
         .clk(clk),
-        .WE(ALUout),
+        .WE(MemWrite),
         .ALUResult(ALUout),
+        .MemOp(MemOp),
         .WD(regOp2),
         .RD(ReadData)
     );
 
     res_mux #(
-        .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH(DATA_WIDTH)
     ) res_mux_inst (
         .RD(ReadData),
         .ALUResult(ALUout),
-        .ALUsrc(ALUsrc),
-        .Result(ALUout)
+        .PC_plus_4(PC_plus_4),
+        .ResultSrc(ResultSrc),
+        .Result(Result)
     );
 
 endmodule
