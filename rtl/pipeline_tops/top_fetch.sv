@@ -41,6 +41,7 @@ module top_fetch #(
         .DATA_WIDTH(DATA_WIDTH)
     ) F_D_inst (
         .clk(clk),
+        .rst(rst),
         .clr(FlushD),
         .en(~StallD),
         .InstrF(InstrF),

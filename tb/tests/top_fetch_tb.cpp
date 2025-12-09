@@ -7,9 +7,9 @@ Tests:
 1. Normal PC increment and pipeline propagation
 2. Instruction memory correctness
 3. Branching via PCSrcE and PCTargetE
-4. Stalling (corrected semantics: Stall=1 freezes)
+4. Stalling (StallF freezes fetch; StallD freezes IF/ID)
 5. Flushing F/D pipeline register
-6. Asynchronous reset behavior
+6. Asynchronous reset clears BOTH registers immediately
 */
 
 TEST_F(TopFetchTestbench, NormalPCIncrementAndPipelineCapture) {
@@ -25,7 +25,7 @@ TEST_F(TopFetchTestbench, BranchingBehaviour) {
 }
 
 TEST_F(TopFetchTestbench, StallBehaviour_PC_and_Pipeline) {
-    test_StallBehaviour();
+    test_StallBehaviour_PC_and_Pipeline();
 }
 
 TEST_F(TopFetchTestbench, FlushPipelineRegister) {
@@ -33,5 +33,5 @@ TEST_F(TopFetchTestbench, FlushPipelineRegister) {
 }
 
 TEST_F(TopFetchTestbench, AsynchronousResetOverridesEverything) {
-    test_ResetOverride();
+    test_AsynchronousResetOverridesEverything();
 }
