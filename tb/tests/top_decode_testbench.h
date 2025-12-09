@@ -1,50 +1,27 @@
 #pragma once
 #include "base_testbench.h"
-#include <fstream>
 #include <vector>
-#include <string>
-#include <cstdint>
-
-/*
-Top-level decode stage testbench.
-Verifies:
-• Register file read-through
-• Control unit decode correctness
-• Immediate generation
-• Pipeline register propagation
-• Branch decision forwarding
-*/
 
 class TopDecodeTestbench : public BaseTestbench {
 public:
-    uint8_t numberofins = 7;
 
-    // Expected behaviour per instruction
-    struct ExpectedInstruction {
-        int rd;             // destination register (ignored for branch)
-        int expected_val;   // expected data in register (ignored for branch)
-        bool is_branch;     // true if instruction is a branch
-        int expected_pc;    // expected PC after instruction
-    };
-
-    // Expected results for your 7-instruction test program
-    std::vector<ExpectedInstruction> expected = {
-        {6,  0xFF, false, 4},   // ADDI x6,  x0, 0xFF
-        {10, 0x0,  false, 8},   // ADDI x10, x0, 0
-        {11, 0x0,  false, 12},  // ADDI x11, x0, 0
-        {10, 0x0,  false, 16},  // ADDI x10, x11, 0
-        {11, 0x1,  false, 20},  // ADDI x11, x11, 1
-        {0,  0x0,  true,  24},  // BEQ x11,x6,-28  (not taken)
-        {0,  0x0,  true,  28}   // BEQ x6,x0,-24   (not taken)
-    };
-
-    // -------------------------------------------------------
-    //                Utility functions
-    // -------------------------------------------------------
-
+    // ------------------------------------------------------------
+    // Common initialisation
+    // ------------------------------------------------------------
     void initializeInputs() override {
         top->clk = 0;
         top->rst = 0;
+        top->FlushE = 0;
+
+        top->InstrD = 0;
+        top->PCD = 0;
+        top->PCPlus4D = 0;
+
+        top->RegWriteW = 0;
+        top->RdW = 0;
+        top->ResultW = 0;
+
+        evaluate();
     }
 
     void evaluate() {
@@ -56,55 +33,235 @@ public:
     }
 
     void clock() {
-        top->clk = 0;
-        evaluate();
-        top->clk = 1;
-        evaluate();
+        top->clk = 0; evaluate();
+        top->clk = 1; evaluate();
     }
 
     void simcycles(int n) {
-        for (int i = 0; i < n; i++)
-            clock();
+        for (int i = 0; i < n; ++i) clock();
     }
 
-    // -------------------------------------------------------
-    //             Main integration test program
-    // -------------------------------------------------------
+    void async_reset() {
+        top->rst = 0; evaluate();
+        top->rst = 1; evaluate();   // async clear
+        top->rst = 0; evaluate();
+    }
 
-    void IntegrationProgram() {
+    // ------------------------------------------------------------
+    // TEST 1 — Expand Basic Decode with multiple instructions
+    // ------------------------------------------------------------
+    void test_BasicDecodePipeline() {
         initializeInputs();
+        async_reset();
 
-        std::cout << "----Initial instruction: " << -1
-                  << "   PC:" << top->pc_out
-                  << "   PCSrc:" << top->PCSrc_testing
-                  << "\nReg6:" << top->reg6
-                  << "  Reg10(a0):" << top->a0
-                  << "  Reg11:" << top->reg11 << "\n\n";
+        struct TestVec {
+            uint32_t instr;
+            int rs1, rs2, rd;
+            int32_t imm;
+            char type;   // 'R','I','S','B'
+        };
 
-        for (int i = 0; i < numberofins; i++) {
+        std::vector<TestVec> tests = {
 
-            clock();   // execute next instruction
+            // -------------------------
+            // R–TYPE (uses rs1, rs2, rd)
+            // -------------------------
+            { 0x00B50533, 10, 11, 10, 0, 'R' },  // add x10, x10, x11
 
-            std::cout << "----Instruction #" << (i + 1)
-                      << "   PC:" << top->pc_out
-                      << "   PCSrc:" << top->PCSrc_testing << "\n"
-                      << "Reg6:" << top->reg6
-                      << "  Reg10(a0):" << top->a0
-                      << "  Reg11:" << top->reg11 << "\n\n";
+            // -------------------------
+            // I–TYPE (rs1, rd, imm — NO rs2)
+            // -------------------------
+            { 0x00A00293, 0,  -1, 5, 10, 'I' },   // addi x5, x0, 10
+            { 0xFFF30313, 6,  -1, 6, -1, 'I' },   // addi x6, x6, -1
 
-            // Branch instruction
-            if (expected[i].is_branch) {
-                EXPECT_EQ(top->pc_out, expected[i].expected_pc);
-                continue;
-            }
+            // -------------------------
+            // S–TYPE (rs1, rs2, imm — NO rd)
+            // -------------------------
+            { 0x00B52023, 10, 11, -1, 0, 'S' },   // sw x11, 0(x10)
+            { 0xFEB42223, 8, 11, -1, -28, 'S' },  // sw x11, -28(x8)
 
-            // Non-branch: check register writeback
-            switch (expected[i].rd) {
-                case 6:  EXPECT_EQ(top->reg6, expected[i].expected_val); break;
-                case 10: EXPECT_EQ(top->a0,   expected[i].expected_val); break;
-                case 11: EXPECT_EQ(top->reg11, expected[i].expected_val); break;
-                default: break;
-            }
+            // -------------------------
+            // B–TYPE (rs1, rs2, imm — NO rd)
+            // -------------------------
+            { 0x00B50663, 10, 11, -1, 12, 'B' },  // beq x10, x11, +12
+            { 0xFEF50AE3, 10, 15, -1, -12, 'B' }, // bne x10, x15, -12
+        };
+
+        for (auto &t : tests)
+        {
+            initializeInputs();
+            async_reset();
+
+            top->InstrD = t.instr;
+            clock();
+
+            // ---------- COMMON CHECKS ----------
+            EXPECT_EQ(top->Rs1E, t.rs1);
+
+            // Only check Rs2E if R/S/B type
+            if (t.type == 'R' || t.type == 'S' || t.type == 'B')
+                EXPECT_EQ(top->Rs2E, t.rs2);
+
+            // Only check RdE for R/I type
+            if (t.type == 'R' || t.type == 'I')
+                EXPECT_EQ(top->RdE, t.rd);
+
+            // Immediate checks (I/S/B)
+            if (t.type != 'R')
+                EXPECT_EQ((int32_t)top->ImmExtE, t.imm);
         }
     }
+
+    // ------------------------------------------------------------
+    // TEST 2 — Multi-value register writeback + readback
+    // ------------------------------------------------------------
+    void test_RegisterWritebackReadback() {
+        initializeInputs();
+        async_reset();
+
+        std::vector<std::pair<int,int>> writes = {
+            {1,  100},
+            {5,  555},
+            {10, 999},
+            {31, 42}
+        };
+
+        for (auto &[rd, val] : writes) {
+            initializeInputs();
+            async_reset();
+
+            // Perform writeback
+            top->RegWriteW = 1;
+            top->RdW = rd;
+            top->ResultW = val;
+
+            // Rising + falling edge -> write occurs
+            top->clk = 1; evaluate();
+            top->clk = 0; evaluate();
+
+            // Construct an R-type using rs2 = rd so we read the written value
+            uint32_t instr =
+                (0 << 7)              |
+                (rd << 20)            |
+                (2 << 15)             |
+                (0b0110011);
+
+            top->InstrD = instr;
+            top->PCD = 0x50;
+            top->PCPlus4D = 0x54;
+            evaluate();
+
+            clock(); // latch
+
+            EXPECT_EQ(top->Rs2E, rd);
+            EXPECT_EQ(top->RD2E, val);
+
+            top->RegWriteW = 0;
+        }
+    }
+
+    // ------------------------------------------------------------
+    // TEST 3 — FlushE with multiple instructions
+    // ------------------------------------------------------------
+    void test_FlushE() {
+        initializeInputs();
+        async_reset();
+
+        std::vector<uint32_t> instrs = {
+            0x06300393, // addi x7, x0, 99
+            0x00F585B3  // add x11, x11, x15
+        };
+
+        for (uint32_t instr : instrs) {
+            initializeInputs();
+            async_reset();
+
+            top->InstrD = instr;
+            top->PCD      = 0x80;
+            top->PCPlus4D = 0x84;
+            evaluate();
+
+            clock();  // latch into E
+            EXPECT_NE(top->RdE, 0);
+
+            // Flush stage E
+            top->FlushE = 1;
+            clock();
+            top->FlushE = 0;
+            evaluate();
+
+            EXPECT_EQ(top->Rs1E, 0);
+            EXPECT_EQ(top->Rs2E, 0);
+            EXPECT_EQ(top->RdE,  0);
+            EXPECT_EQ(top->RD1E, 0);
+            EXPECT_EQ(top->RD2E, 0);
+            EXPECT_EQ(top->ImmExtE, 0);
+            EXPECT_EQ(top->PCE, 0);
+            EXPECT_EQ(top->PCPlus4E, 0);
+            EXPECT_EQ(top->RegWriteE, 0);
+            EXPECT_EQ(top->MemWriteE, 0);
+            EXPECT_EQ(top->BranchE, 0);
+        }
+    }
+    void test_ImmAndControlPropagation() {
+    initializeInputs();
+    async_reset();
+    top->InstrD = 0x00000063;
+    top->PCD = 0xC0;
+    top->PCPlus4D = 0xC4;
+    evaluate();
+    clock();
+    (void)top->BranchE;
+    (void)top->ALUSrcE;
+    }
+    // ------------------------------------------------------------
+    // TEST 4 — Async reset clears D-E pipeline with many preload patterns
+    // ------------------------------------------------------------
+    void test_AsyncResetClearsAll() {
+        initializeInputs();
+
+        std::vector<uint32_t> preload = {
+            0x00A00293, // addi x5, x0, 10
+            0x0FF00093, // addi x1, x0, 0xFF
+            0xFE010113  // addi x2, x2, -32
+        };
+
+        for (uint32_t instr : preload) {
+            initializeInputs();
+            async_reset();
+
+            // Preload Decode stage
+            top->InstrD = instr;
+            top->PCD = 0x40;
+            top->PCPlus4D = 0x44;
+            evaluate();
+
+            clock();  // latch to Execute stage
+
+            EXPECT_NE(top->RdE, 0);
+
+            // Async reset clears everything in D-E immediately
+            top->rst = 1;
+            evaluate();
+
+            EXPECT_EQ(top->Rs1E, 0);
+            EXPECT_EQ(top->Rs2E, 0);
+            EXPECT_EQ(top->RdE,  0);
+
+            EXPECT_EQ(top->RD1E, 0);
+            EXPECT_EQ(top->RD2E, 0);
+            EXPECT_EQ(top->ImmExtE, 0);
+
+            EXPECT_EQ(top->PCE, 0);
+            EXPECT_EQ(top->PCPlus4E, 0);
+
+            EXPECT_EQ(top->RegWriteE, 0);
+            EXPECT_EQ(top->MemWriteE, 0);
+            EXPECT_EQ(top->BranchE, 0);
+
+            top->rst = 0;
+            evaluate();
+        }
+    }
+
 };

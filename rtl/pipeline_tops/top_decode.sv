@@ -4,6 +4,7 @@ module top_decode #(
     parameter REG_ADDR_W   = 5
 )(
     input  logic                     clk,
+    input  logic                     rst,
     input  logic                     FlushE,
 
     input  logic [ADDRESS_WIDTH-1:0]    InstrD, //fixed typo in bit length
@@ -111,6 +112,7 @@ module top_decode #(
         .DATA_WIDTH    (DATA_WIDTH)
     ) D_E_reg (
         .clk        (clk),
+        .rst        (rst),
         .clr        (FlushE),
 
         .Rs1D       (Rs1D),

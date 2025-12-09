@@ -4,6 +4,7 @@ module D_E #(
     parameter DATA_WIDTH = 32
 ) (
     input logic clk,
+    input logic rst,
     input logic clr,
 
     input logic [4:0] Rs1D,
@@ -43,8 +44,27 @@ module D_E #(
     output logic ALUSrcE
 );
 
-    always_ff @(posedge clk or posedge clr) begin
-        if (clr) begin
+    always_ff @(posedge clk or posedge rst) begin
+        if (rst) begin
+            Rs1E <= 5'b0;
+            Rs2E <= 5'b0;
+            RD1E <= 32'b0;
+            RD2E <= 32'b0;
+            PCE <= 32'b0;
+            RdE <= 5'b0;
+            ImmExtE <= 32'b0;
+            PCPlus4E <= 32'b0;
+
+            RegWriteE <= 1'b0;
+            ResultSrcE <= 2'b00;  //changed bit length
+            MemWriteE <= 1'b0;
+            JumpE <= 1'b0;
+            BranchE <= 1'b0;
+            BranchIsNE_E <= 1'b0;
+            ALUControlE <= 3'b000;
+            ALUSrcE <= 1'b0;
+        end
+        else if (clr) begin
             Rs1E <= 5'b0;
             Rs2E <= 5'b0;
             RD1E <= 32'b0;
@@ -85,7 +105,7 @@ module D_E #(
     end
 endmodule
 
-
+/*
 normal register transfer on rising clock
 set clr = 0
 set InstrD = 0xAAAA_BBBB
@@ -146,3 +166,4 @@ tick clock ↑
 
 EXPECT InstrE == new InstrD
 ...
+*/

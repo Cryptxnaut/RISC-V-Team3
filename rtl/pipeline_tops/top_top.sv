@@ -89,6 +89,7 @@ module top_top #(
         .DATA_WIDTH   (DATA_WIDTH)
     ) u_decode (
         .clk        (clk),
+        .rst        (rst),
         .FlushE     (FlushE),
         .InstrD     (InstrD),
         .PCD        (PCD),
