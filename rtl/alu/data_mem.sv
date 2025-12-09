@@ -7,7 +7,7 @@
 module data_mem #(
     parameter DATA_WIDTH = 32,
     parameter ADDRESS_WIDTH = 32,
-    parameter MEMORY_SIZE = 1024,
+    parameter MEMORY_SIZE = 131072,  // 128KB to accommodate data at 0x10000 + large datasets
     parameter BASE_ADDRESS = 32'h0001_FFFF,
     parameter INIT_FILE  = "data.hex"
 )(
