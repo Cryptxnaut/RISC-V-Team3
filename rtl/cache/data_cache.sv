@@ -36,15 +36,22 @@ module data_cache #(
     localparam OFFSET_BITS = $clog2(LINE_BYTES); //number of offset bits
     localparam TAG_BITS = ADDRESS_WIDTH - INDEX_BITS - OFFSET_BITS; //number of tag bits
 
+    //request registers
+    logic [ADDRESS_WIDTH-1:0] req_addr;
+    logic [DATA_WIDTH-1:0] req_wdata;
+    logic [3:0] req_byte_en;
+    logic req_we;
+    logic req_re;
+
 
     //address breakdown
     logic [OFFSET_BITS-1:0] offset;
     logic [INDEX_BITS-1:0] index;
     logic [TAG_BITS-1:0] tag;
 
-    assign offset = cpu_addr[OFFSET_BITS-1:0]; //[1:0] for 4 byte line
-    assign index = cpu_addr[OFFSET_BITS + INDEX_BITS -1: OFFSET_BITS]; //[10:2]
-    assign tag = cpu_addr[ADDRESS_WIDTH-1: OFFSET_BITS + INDEX_BITS]; //[31:11]
+    assign offset = req_addr[OFFSET_BITS-1:0]; //[1:0] for 4 byte line
+    assign index = req_addr[OFFSET_BITS + INDEX_BITS -1: OFFSET_BITS]; //[10:2]
+    assign tag = req_addr[ADDRESS_WIDTH-1: OFFSET_BITS + INDEX_BITS]; //[31:11]
 
     //cache storage
     logic cache_valid [0:NUM_SETS-1][0:ASSOC-1];    //[512][2] 
@@ -88,6 +95,11 @@ module data_cache #(
         end
     end
 
+    //save victm info registers
+    logic saved_victim_way; //which way is victim being evicted
+    logic [TAG_BITS-1:0] saved_victim_tag; //tag of victim being evicted
+    logic [DATA_WIDTH-1:0] saved_victim_data;  //data of victim being evicted for writeback
+
 
     //FSM states
     typedef enum logic [2:0]{
@@ -112,10 +124,11 @@ module data_cache #(
     //next state logic
     always_comb begin
         case(current_state)
-            S_IDLE: if(cpu_valid) next_state = S_CHECK;
+            S_IDLE: if(cpu_valid) next_state = S_CHECK; //wait for cpu to give valid
                     else next_state = S_IDLE;
             
-            S_CHECK: if(hit_any) next_state = S_HIT;
+            //check hit/miss
+            S_CHECK: if(hit_any) next_state = S_HIT; 
                     else next_state = S_MISS;
             
             S_HIT: next_state = S_RESPOND;
@@ -130,7 +143,7 @@ module data_cache #(
             S_RESPOND: if(cpu_ready) next_state = S_IDLE;
                        else next_state = S_RESPOND;
 
-            default: next_state = S_IDLE;
+            default: next_state = current_state;
         endcase
     end
 
@@ -141,12 +154,12 @@ module data_cache #(
 
     always_comb begin
         if(current_state == S_WRITEBACK) 
-            mem_addr = {cache_tag[index][victim_way], index, {OFFSET_BITS{1'b0}}};
+            mem_addr = {saved_victim_tag, index, {OFFSET_BITS{1'b0}}};
         else
             mem_addr = {tag, index, {OFFSET_BITS{1'b0}}};
     end
 
-    assign mem_wdata = cache_data[index][victim_way];
+    assign mem_wdata = saved_victim_data;
     assign mem_byte_en = 4'b1111; //always write full word to mem
 
     always_comb begin
@@ -154,17 +167,120 @@ module data_cache #(
     end
 
     //update datapath on clk
+    // always_ff @(posedge clk) begin
+    //     case(current_state)
+    //         S_HIT: begin
+    //             //read hit
+    //             cpu_rdata <= cache_data[index][hit_way_id];
+
+    //             //write hit
+    //             if(cpu_we) begin
+    //                 for(int i = 0; i < 4; i++)
+    //                     if(cpu_byte_en[i])
+    //                         cache_data[index][hit_way_id][i*8 +: 8] <= cpu_wdata[i*8 +: 8];
+    //                 cache_dirty[index][hit_way_id] <= 1'b1;
+    //             end
+
+    //             //update lru 
+    //             if(hit_way_id == 0)
+    //                 lru_bit[index] <= 1;
+    //             else
+    //                 lru_bit[index] <= 0;
+    //         end
+
+    //         S_WRITEBACK: begin
+    //             if(mem_ready) cache_dirty[index][victim_way] <= 1'b0;
+    //         end
+
+    //         S_ALLOCATE: begin
+    //             if(mem_ready) begin
+    //                 cache_data[index][victim_way] <= mem_rdata;
+    //                 cache_tag[index][victim_way] <= tag;
+    //                 cache_valid[index][victim_way] <= 1'b1;#
+
+    //                 //full word
+    //                 cache_data[index][victim_way] <= mem_rdata;
+
+    //                 //store after allocate
+    //                 if(cpu_we) begin
+    //                     for(int i = 0; i < 4; i++)
+    //                         if(cpu_byte_en[i])
+    //                             cache_data[index][victim_way][i*8 +: 8] <= cpu_wdata[i*8 +: 8];
+    //                 end
+
+    //                 //update lru
+    //                 if(victim_way == 0)
+    //                     lru_bit[index] <= 1;
+    //                 else
+    //                     lru_bit[index] <= 0;
+    //             end
+    //         end
+
+
+    //         S_RESPOND: begin
+    //             if(hit_any)
+    //                 cpu_rdata <= cache_data[index][hit_way_id];
+    //             else
+    //                 cpu_rdata <= cache_data[index][victim_way];
+    //         end
+    //     endcase
+    // end
+
     always_ff @(posedge clk) begin
-        case(current_state)
-            S_HIT: begin
+        if(rst) begin
+            //initialise
+            current_state <= S_IDLE;
+
+            //clear cache
+            for(int i = 0; i < NUM_SETS; i++) begin
+                lru_bit[i] <= 1'b0;
+                for(int j = 0; j < ASSOC; j++) begin
+                    cache_valid[i][j] <= 1'b0;
+                    cache_dirty[i][j] <= 1'b0;
+                    cache_tag[i][j] <= '0;
+                    cache_data[i][j] <= '0;
+                end
+            end
+
+            //clear request reg
+            req_addr <= '0;
+            req_wdata <= '0;
+            req_byte_en <= '0;
+            req_we <= 1'b0;
+            req_re <= 1'b0;
+
+            //clear victim save regs
+            saved_victim_way <= 1'b0;
+            saved_victim_tag <= '0;
+            saved_victim_data <= '0;
+
+            cpu_rdata <= '0; //clear output
+
+        end
+        else begin
+            case(current_state)
+                S_IDLE: begin
+                    if(cpu_valid) begin // save all req sigs as they may change
+                        //latch request
+                        req_addr <= cpu_addr;
+                        req_wdata <= cpu_wdata;
+                        req_byte_en <= cpu_byte_en;
+                        req_we <= cpu_we;
+                        req_re <= cpu_re;
+                    end
+                end
+
+
+                S_HIT: begin
                 //read hit
-                cpu_rdata <= cache_data[index][hit_way_id];
+                if(req_re)
+                    cpu_rdata <= cache_data[index][hit_way_id];
 
                 //write hit
-                if(cpu_we) begin
+                if(req_we) begin
                     for(int i = 0; i < 4; i++)
-                        if(cpu_byte_en[i])
-                            cache_data[index][hit_way_id][i*8 +: 8] <= cpu_wdata[i*8 +: 8];
+                        if(req_byte_en[i])
+                            cache_data[index][hit_way_id][i*8 +: 8] <= req_wdata[i*8 +: 8];
                     cache_dirty[index][hit_way_id] <= 1'b1;
                 end
 
@@ -173,45 +289,58 @@ module data_cache #(
                     lru_bit[index] <= 1;
                 else
                     lru_bit[index] <= 0;
-            end
-
-            S_WRITEBACK: begin
-                if(mem_ready) cache_dirty[index][victim_way] <= 1'b0;
-            end
-
-            S_ALLOCATE: begin
-                if(mem_ready) begin
-                    cache_data[index][victim_way] <= mem_rdata;
-                    cache_tag[index][victim_way] <= tag;
-                    cache_valid[index][victim_way] <= 1'b1;#
-
-                    //full word
-                    cache_data[index][victim_way] <= mem_rdata;
-
-                    //store after allocate
-                    if(cpu_we) begin
-                        for(int i = 0; i < 4; i++)
-                            if(cpu_byte_en[i])
-                                cache_data[index][victim_way][i*8 +: 8] <= cpu_wdata[i*8 +: 8];
-                    end
-
-                    //update lru
-                    if(victim_way == 0)
-                        lru_bit[index] <= 1;
-                    else
-                        lru_bit[index] <= 0;
                 end
-            end
 
+                S_MISS: begin
+                    //save victim info
+                    saved_victim_way <= victim_way;
+                    saved_victim_tag <= cache_tag[index][victim_way];
+                    saved_victim_data <= cache_data[index][victim_way];
+                end
 
-            S_RESPOND: begin
-                if(hit_any)
-                    cpu_rdata <= cache_data[index][hit_way_id];
-                else
-                    cpu_rdata <= cache_data[index][victim_way];
-            end
-        endcase
+                S_WRITEBACK: begin
+                    if(mem_ready) cache_dirty[index][saved_victim_way] <= 1'b0;
+                end
+
+                S_ALLOCATE: begin
+                    if(mem_ready) begin
+                        //mem has sent data
+
+                        //prepare data to wtite to cache  
+                        logic [DATA_WIDTH-1:0] new_data;
+                        new_data = mem_rdata;
+
+                        // if original req was store applu store to new data
+                        if(req_we) begin
+                            for(int i = 0; i < 4; i++)
+                                if(req_byte_en[i])
+                                    new_data[i*8 +: 8] = req_wdata[i*8 +: 8];
+                        end
+
+                        //install new line in cache victim way
+                        cache_data[index][victim_way] <= new_data;
+                        cache_tag[index][victim_way] <= tag;
+                        cache_valid[index][victim_way] <= 1'b1;
+
+                        //set dirty bit if store
+                        if(req_we)
+                            cpu_rdata <= mem_rdata;
+                        end
+
+                        //update lru as new filled way is now most recently used
+                        if(victim_way == 0)
+                            lru_bit[index] <= 1;
+                        else
+                            lru_bit[index] <= 0;
+
+                    end
+                end
+
+                default: ; //?
+            endcase
+        end
     end
+
 endmodule
 
 
