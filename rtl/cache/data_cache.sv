@@ -45,7 +45,9 @@ module data_cache #(
 
 
     //address breakdown
-    logic [OFFSET_BITS-1:0] offset;
+    /* verilator lint_off UNUSED */
+    logic [OFFSET_BITS-1:0] offset; //reserved for future multi-word line support
+    /* verilator lint_on UNUSED */
     logic [INDEX_BITS-1:0] index;
     logic [TAG_BITS-1:0] tag;
 
@@ -100,7 +102,6 @@ module data_cache #(
     logic [TAG_BITS-1:0] saved_victim_tag; //tag of victim being evicted
     logic [DATA_WIDTH-1:0] saved_victim_data;  //data of victim being evicted for writeback
 
-
     //FSM states
     typedef enum logic [2:0]{
         S_IDLE,         //waiting for request
@@ -112,40 +113,7 @@ module data_cache #(
         S_RESPOND       //respond to CPU
     } my_state;
 
-    my_state current_state, next_state;
-
-
-    //state transition
-    always_ff @(posedge clk or posedge rst) begin
-        if(rst) current_state <= S_IDLE;
-        else current_state <= next_state;
-    end
-
-    //next state logic
-    always_comb begin
-        case(current_state)
-            S_IDLE: if(cpu_valid) next_state = S_CHECK; //wait for cpu to give valid
-                    else next_state = S_IDLE;
-            
-            //check hit/miss
-            S_CHECK: if(hit_any) next_state = S_HIT; 
-                    else next_state = S_MISS;
-            
-            S_HIT: next_state = S_RESPOND;
-
-            S_MISS: if(cache_dirty[index][victim_way]) next_state = S_WRITEBACK;
-                    else next_state = S_ALLOCATE;
-            
-            S_WRITEBACK: if(mem_ready) next_state = S_ALLOCATE;
-
-            S_ALLOCATE: if(mem_ready) next_state = S_RESPOND;
-
-            S_RESPOND: if(cpu_ready) next_state = S_IDLE;
-                       else next_state = S_RESPOND;
-
-            default: next_state = current_state;
-        endcase
-    end
+    my_state current_state;
 
     //output and datapath logic
     //mem request which depend on state
@@ -226,21 +194,24 @@ module data_cache #(
     //     endcase
     // end
 
+    //separate initial block for array initialization (Verilator-friendly)
+    integer i, j;
+    initial begin
+        for(i = 0; i < NUM_SETS; i = i + 1) begin
+            lru_bit[i] = 1'b0;
+            for(j = 0; j < ASSOC; j = j + 1) begin
+                cache_valid[i][j] = 1'b0;
+                cache_dirty[i][j] = 1'b0;
+                cache_tag[i][j] = '0;
+                cache_data[i][j] = '0;
+            end
+        end
+    end
+
     always_ff @(posedge clk) begin
         if(rst) begin
-            //initialise
+            //initialise state and control signals
             current_state <= S_IDLE;
-
-            //clear cache
-            for(int i = 0; i < NUM_SETS; i++) begin
-                lru_bit[i] <= 1'b0;
-                for(int j = 0; j < ASSOC; j++) begin
-                    cache_valid[i][j] <= 1'b0;
-                    cache_dirty[i][j] <= 1'b0;
-                    cache_tag[i][j] <= '0;
-                    cache_data[i][j] <= '0;
-                end
-            end
 
             //clear request reg
             req_addr <= '0;
@@ -267,9 +238,16 @@ module data_cache #(
                         req_byte_en <= cpu_byte_en;
                         req_we <= cpu_we;
                         req_re <= cpu_re;
+                        current_state <= S_CHECK;
                     end
                 end
 
+                S_CHECK: begin
+                    if(hit_any) 
+                        current_state <= S_HIT;
+                    else 
+                        current_state <= S_MISS;
+                end
 
                 S_HIT: begin
                 //read hit
@@ -278,9 +256,9 @@ module data_cache #(
 
                 //write hit
                 if(req_we) begin
-                    for(int i = 0; i < 4; i++)
-                        if(req_byte_en[i])
-                            cache_data[index][hit_way_id][i*8 +: 8] <= req_wdata[i*8 +: 8];
+                    for(int byte_i = 0; byte_i < 4; byte_i++)
+                        if(req_byte_en[byte_i])
+                            cache_data[index][hit_way_id][byte_i*8 +: 8] <= req_wdata[byte_i*8 +: 8];
                     cache_dirty[index][hit_way_id] <= 1'b1;
                 end
 
@@ -289,6 +267,8 @@ module data_cache #(
                     lru_bit[index] <= 1;
                 else
                     lru_bit[index] <= 0;
+                    
+                current_state <= S_RESPOND;
                 end
 
                 S_MISS: begin
@@ -296,47 +276,61 @@ module data_cache #(
                     saved_victim_way <= victim_way;
                     saved_victim_tag <= cache_tag[index][victim_way];
                     saved_victim_data <= cache_data[index][victim_way];
+                    
+                    if(cache_dirty[index][victim_way])
+                        current_state <= S_WRITEBACK;
+                    else
+                        current_state <= S_ALLOCATE;
                 end
 
                 S_WRITEBACK: begin
-                    if(mem_ready) cache_dirty[index][saved_victim_way] <= 1'b0;
+                    if(mem_ready) begin
+                        cache_dirty[index][saved_victim_way] <= 1'b0;
+                        current_state <= S_ALLOCATE;
+                    end
                 end
 
                 S_ALLOCATE: begin
                     if(mem_ready) begin
-                        //mem has sent data
-
-                        //prepare data to wtite to cache  
-                        logic [DATA_WIDTH-1:0] new_data;
-                        new_data = mem_rdata;
-
-                        // if original req was store applu store to new data
-                        if(req_we) begin
-                            for(int i = 0; i < 4; i++)
-                                if(req_byte_en[i])
-                                    new_data[i*8 +: 8] = req_wdata[i*8 +: 8];
-                        end
+                        //mem has sent data - install new line in cache
 
                         //install new line in cache victim way
-                        cache_data[index][victim_way] <= new_data;
+                        cache_data[index][victim_way] <= mem_rdata;
                         cache_tag[index][victim_way] <= tag;
                         cache_valid[index][victim_way] <= 1'b1;
+                        cache_dirty[index][victim_way] <= 1'b0; //initially clean (fresh from mem)
 
-                        //set dirty bit if store
-                        if(req_we)
-                            cpu_rdata <= mem_rdata;
+                        //if original req was store (write-allocate), apply store to newly allocated line
+                        if(req_we) begin
+                            for(int byte_i = 0; byte_i < 4; byte_i++) begin
+                                if(req_byte_en[byte_i])
+                                    cache_data[index][victim_way][byte_i*8 +: 8] <= req_wdata[byte_i*8 +: 8];
+                            end
+                            cache_dirty[index][victim_way] <= 1'b1; //mark dirty after store
                         end
 
                         //update lru as new filled way is now most recently used
                         if(victim_way == 0)
-                            lru_bit[index] <= 1;
+                            lru_bit[index] <= 1; //way0 used, evict way0 next
                         else
-                            lru_bit[index] <= 0;
-
+                            lru_bit[index] <= 0; //way1 used, evict way1 next
+                            
+                        current_state <= S_RESPOND;
                     end
                 end
 
-                default: ; //?
+                S_RESPOND: begin
+                    //drive cpu_rdata for load operations
+                    if(req_re) begin
+                        if(hit_any)
+                            cpu_rdata <= cache_data[index][hit_way_id];
+                        else
+                            cpu_rdata <= cache_data[index][victim_way]; //after miss+allocate
+                    end
+                    current_state <= S_IDLE;
+                end
+
+                default: current_state <= S_IDLE;
             endcase
         end
     end
