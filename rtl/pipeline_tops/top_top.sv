@@ -133,6 +133,7 @@ module top_top #(
         .WRITE_WIDTH  (5)
     ) u_execute (
         .clk            (clk),
+        .rst            (rst),
         .RegWriteE      (RegWriteE),
         .ResultSrcE     (ResultSrcE),
         .MemWriteE      (MemWriteE),
