@@ -14,9 +14,9 @@ module F_D #(
     output logic [DATA_WIDTH - 1:0] PCPlus4D
 );
 
-    always_ff @(posedge clk or posedge clr) begin
+    always_ff @(posedge clk) begin
         if (clr) begin
-            InstrD <= 32'h00000013;  // ADDI x0, x0, 0
+            InstrD <= 32'h00000013;  //ADDI x0, x0, 0 (NOP)
             PCPlus4D <= 32'b0;
             PCD <= 32'b0;
         end

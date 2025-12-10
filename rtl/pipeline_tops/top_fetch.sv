@@ -24,7 +24,7 @@ module top_fetch #(
     ) pc_inst (
         .clk(clk),
         .rst(rst),
-        .en(StallF),
+        .en(~StallF),
         .PCsrc(PCSrcE),
         .PCBranch(PCTargetE),
         .PCPlus4(PCPlus4F),
@@ -42,7 +42,7 @@ module top_fetch #(
     ) F_D_inst (
         .clk(clk),
         .clr(FlushD),
-        .en(StallD),
+        .en(~StallD),
         .InstrF(InstrF),
         .PCF(PCF),
         .PCPlus4F(PCPlus4F),

@@ -1,5 +1,5 @@
 module instr_mem #(
-    parameter INIT_FILE  = "../rtl/control_unit/program.mem" // very careful with this path here!!!
+    parameter INIT_FILE  = "../rtl/control_unit/program.mem"
 ) (
     input  logic [31:0] A,     // PC address from the Program Counter
     output logic [31:0] RD     // 32-bit instruction output
@@ -15,8 +15,9 @@ module instr_mem #(
 
     end
 
-    // Asynchronous read. If adress is gone past ROM size, print 0
-    assign RD = (A[31:2] <= 255) ? ROM[A[31:2]] : 32'h0;
+    // Asynchronous read if address is beyond ROM size, return 0
+    //ROM has 256 entries, so we need 8bit index [9:2] for wordaligned addresses
+    assign RD = (A[31:2] <= 255) ? ROM[A[9:2]] : 32'h0;
 
 
 endmodule

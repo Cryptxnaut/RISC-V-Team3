@@ -22,12 +22,15 @@ module reg_file #(
     //load initial contents of register file from mem file
     initial begin
         $display("Loading reg_file.mem into regfile ...");
-        $readmemh("../rtl/alu/reg_file.mem", regFile); // very careful with this path here!!!
+        $readmemh("../rtl/alu/reg_file.mem", regFile);
     end
 
     always_ff @(negedge clk) begin // write on neg edge
         if ((WE3 && (AD3 != 0))) begin //prevents writing to x0 ((WE3 && AD3) != 0
             regFile[AD3] <= WD3;
+            if (AD3 == 7) begin
+                $display("[REGFILE] Writing t2 (x7) = 0x%h", WD3); //debug write to t2
+            end
         end
     end
 
@@ -40,6 +43,13 @@ module reg_file #(
         a0 = regFile[10];
         a1 = regFile[11];
         t1 = regFile[6];
+    end
+    
+    // Debug register reads
+    always @(*) begin
+        if (AD2 == 7 && RD2 != 32'hxxxxxxxx) begin
+            $display("[REGFILE] Reading t2 (x7): value=0x%h", RD2); //debug read of t2
+        end
     end
 
 endmodule

@@ -147,6 +147,7 @@ module cu_pipeline (
             // LUI
             OP_LUI: begin
                 RegWrite = 1;
+                ALUSrc   = 1;  // Use immediate, not register
                 ImmSrc   = 2'b11;
                 ALUctrl  = 3'b000;
             end
