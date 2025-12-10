@@ -5,6 +5,7 @@ module M_W #(
 )(
     input logic clk,
     input logic rst,
+    input logic en, //enable signal to stall W stage
 
     input logic RegWriteM,
     input logic [1:0] ResultSrcM,
@@ -21,7 +22,7 @@ module M_W #(
     output logic [DATA_WIDTH-1:0] PCPlus4W
 );
 
-    always_ff @(posedge clk or posedge rst) begin
+    always_ff @(posedge clk) begin
         if(rst) begin
             RegWriteW <= 1'b0;
             ResultSrcW <= 2'b00;
@@ -30,7 +31,7 @@ module M_W #(
             RdW <= '0;
             PCPlus4W <= '0;
         end 
-        else begin
+        else if(en) begin
             RegWriteW <= RegWriteM;
             ResultSrcW <= ResultSrcM;
             ALUResultW <= ALUResultM;

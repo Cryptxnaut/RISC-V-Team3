@@ -5,6 +5,8 @@ module top_decode #(
 )(
     input  logic                     clk,
     input  logic                     FlushE,
+    input  logic                     StallD,  //stall signal from hazard unit
+    input  logic                     StallE,  //stall Execute during cache operations
 
     input  logic [ADDRESS_WIDTH-1:0]    InstrD, //fixed typo in bit length
     input  logic [DATA_WIDTH-1:0]    PCD,
@@ -107,14 +109,14 @@ module top_decode #(
         .ImmSrc (ImmSrcD),
         .ImmOp  (ImmExtD)
     );
-
-
+    
     D_E #(
         .ADDRESS_WIDTH (ADDRESS_WIDTH),
         .DATA_WIDTH    (DATA_WIDTH)
     ) D_E_reg (
         .clk        (clk),
         .clr        (FlushE),
+        .en         (~StallD),  //advance when Decode not stalled
 
         .Rs1D       (Rs1D),
         .Rs2D       (Rs2D),

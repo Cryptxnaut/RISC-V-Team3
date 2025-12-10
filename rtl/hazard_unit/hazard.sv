@@ -3,12 +3,15 @@ module hazard #(
     parameter ADDRESS_WIDTH = 32,
     parameter WRITE_WIDTH = 5
 )(
+    input logic clk,
+    input logic rst,
     input logic [WRITE_WIDTH-1:0] Rs1E,
     input logic [WRITE_WIDTH-1:0] Rs2E,
     input logic [WRITE_WIDTH-1:0] RdM,
     input logic [WRITE_WIDTH-1:0] RdW,
     input logic RegWriteM,
     input logic RegWriteW,
+    input logic MemWriteM,  //shouldnt forward from M stage during stores
     input logic [WRITE_WIDTH-1:0] Rs1D,
     input logic [WRITE_WIDTH-1:0] Rs2D,
     input logic [WRITE_WIDTH-1:0] RdE,
@@ -23,6 +26,8 @@ module hazard #(
     output logic [1:0] ForwardBE,
     output logic StallF,
     output logic StallD,
+    output logic StallE, //stall Execute during cache operations
+    output logic StallM, //stall M and later stages during cache access
     output logic FlushE,
     output logic FlushD
 );
@@ -60,13 +65,15 @@ module hazard #(
     //cache stall - cache is busy
     logic cacheStall;
     assign cacheStall = MemEnableM & ~MemReadyM; //cache is not ready
-
-    //combine stalls
+    
+    //combine stalls - no delayed logic, accept simultaneous advancement
     assign StallF = lwStall | cacheStall;
     assign StallD = lwStall | cacheStall;
+    assign StallE = cacheStall;  //also stall E during cache operations
+    assign StallM = cacheStall;
 
     //flush when a branch is taken or load creates a bubble (cache stalls don't flush)
     assign FlushD = PCSrcE;
-    assign FlushE = lwStall | PCSrcE;
+    assign FlushE = (lwStall & ~cacheStall) | PCSrcE;  //shouldnt flush E on cache stall or when both lw and cache stall
     
 endmodule

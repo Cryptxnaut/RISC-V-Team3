@@ -5,6 +5,7 @@ module E_M #(
 )(
     input logic clk,
     input logic rst,
+    input logic en, //enable signal to stall M stage
 
     input logic RegWriteE,
     input logic [1:0]ResultSrcE,
@@ -25,7 +26,7 @@ module E_M #(
     output logic [3:0] ByteEnM
 );
 
-    always_ff @(posedge clk or posedge rst) begin
+    always_ff @(posedge clk) begin
         if(rst) begin
             RegWriteM <= 1'b0;
             ResultSrcM <= 2'b00;
@@ -37,14 +38,16 @@ module E_M #(
             ByteEnM <= 4'b1111;
         end 
         else begin
-            RegWriteM <= RegWriteE;
-            ResultSrcM <= ResultSrcE;
-            MemWriteM <= MemWriteE;
-            ALUResultM <= ALUResultE;
-            WriteDataM <= WriteDataE;
-            RdM <= RdE;
-            PCPlus4M <= PCPlus4E;
-            ByteEnM <= ByteEnE;
+            if(en) begin
+                RegWriteM <= RegWriteE;
+                ResultSrcM <= ResultSrcE;
+                MemWriteM <= MemWriteE;
+                ALUResultM <= ALUResultE;
+                WriteDataM <= WriteDataE;
+                RdM <= RdE;
+                PCPlus4M <= PCPlus4E;
+                ByteEnM <= ByteEnE;
+            end
         end
 
     end

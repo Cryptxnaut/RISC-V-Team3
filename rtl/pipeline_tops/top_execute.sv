@@ -6,6 +6,8 @@ module top_execute #(
 )(
     input logic clk,
     input logic rst,
+    input logic StallM, //stall signal for M stage
+    input logic StallD, //stall signal for D stage (passed for E_M enable)
     input logic RegWriteE,
     input logic [1:0] ResultSrcE,
     input logic MemWriteE,
@@ -78,16 +80,36 @@ module top_execute #(
         .SrcBE(SrcBE)
     );
 
+    //PCTarget calculation: 
+    //For JALR (ALUSrcE=1 & JumpE=1): use ALU result
+    //For JAL (ALUSrcE=0 & JumpE=1): use PC + ImmExt
+    //For branches: use PC + ImmExt
+    logic [DATA_WIDTH-1:0] PCTarget_temp;
     PCTarget #(
         .DATA_WIDTH(DATA_WIDTH)
     ) PCTarget_inst(
         .SignImm(ImmExtE),
         .PC(PCE),
-        .PCTarget(PCTargetE)
+        .PCTarget(PCTarget_temp)
     );
+    
+    //Select between PC+Imm and ALU result for JALR
+    assign PCTargetE = (ALUSrcE & JumpE) ? (ALUResultE & ~32'h1) : PCTarget_temp;
 
     logic ZeroE;
     logic [DATA_WIDTH-1:0] ALUResultE;
+    
+    //debug loads to x28 and x29
+    integer cycle_num = 0;
+    always @(posedge clk) begin
+        if (cycle_num < 50) begin
+            if(RegWriteE) begin
+                $display("[CYC%02d E] Rd=x%d ALURes=0x%h", cycle_num, RdE, ALUResultE);
+            end
+        end
+        cycle_num <= cycle_num + 1;
+    end
+    
     alu #(
         .DATA_WIDTH(DATA_WIDTH),
         .CONTROL_WIDTH(3)
@@ -106,6 +128,7 @@ module top_execute #(
     ) E_M_inst(
         .clk(clk),
         .rst(rst),
+        .en(~StallM), //advance when Memory not stalled
         .RegWriteE(RegWriteE),
         .ResultSrcE(ResultSrcE),
         .MemWriteE(MemWriteE),

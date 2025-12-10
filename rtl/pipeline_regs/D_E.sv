@@ -5,6 +5,7 @@ module D_E #(
 ) (
     input logic clk,
     input logic clr,
+    input logic en,  //enable signal don't latch when stalled
 
     input logic [4:0] Rs1D,
     input logic [4:0] Rs2D,
@@ -45,7 +46,7 @@ module D_E #(
     output logic [3:0] ByteEnE //added
 );
 
-    always_ff @(posedge clk or posedge clr) begin
+    always_ff @(posedge clk) begin //sync enable
         if (clr) begin
             Rs1E <= 5'b0;
             Rs2E <= 5'b0;
@@ -66,7 +67,7 @@ module D_E #(
             ALUSrcE <= 1'b0;
             ByteEnE <= 4'b1111; //
         end
-        else begin
+        else if (en) begin //enable
             Rs1E <= Rs1D;
             Rs2E <= Rs2D;
             RD1E <= RD1D;

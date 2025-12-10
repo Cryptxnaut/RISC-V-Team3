@@ -10,7 +10,7 @@ module top_top #(
 
     // Fetch / Decode side
     logic [DATA_WIDTH-1:0]  PCTargetE;
-    logic                   StallF, StallD;
+    logic                   StallF, StallD, StallE, StallM;
     logic                   FlushD;
     logic [ADDRESS_WIDTH-1:0] InstrD;
     logic [DATA_WIDTH-1:0]    PCD;
@@ -103,6 +103,8 @@ module top_top #(
     ) u_decode (
         .clk        (clk),
         .FlushE     (FlushE),
+        .StallD     (StallD),
+        .StallE     (StallE),
         .InstrD     (InstrD),
         .PCD        (PCD),
         .PCPlus4D   (PCPlus4D),
@@ -147,6 +149,8 @@ module top_top #(
     ) u_execute (
         .clk            (clk),
         .rst            (rst),
+        .StallM         (StallM),
+        .StallD         (StallD),
         .RegWriteE      (RegWriteE),
         .ResultSrcE     (ResultSrcE),
         .MemWriteE      (MemWriteE),
@@ -194,12 +198,13 @@ module top_top #(
     top_memory #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH   (DATA_WIDTH),
-        .MEMORY_SIZE  (1024),
-        .BASE_ADDRESS (32'h0002_0000),
+        .MEMORY_SIZE  (131072),
+        .BASE_ADDRESS (32'h00000000),
         .WRITE_WIDTH  (5)
     ) u_memory (
         .clk         (clk),
         .rst         (rst),
+        .StallM      (StallM),
         .ALUResultM_M(ALUResultM_M),
         .WriteDataM  (WriteDataM),
         .RdM         (RdM),
@@ -252,12 +257,15 @@ module top_top #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .WRITE_WIDTH  (5)
     ) u_hazard (
+        .clk               (clk),
+        .rst               (rst),
         .Rs1E              (Rs1E_hu),
         .Rs2E              (Rs2E_hu),
         .RdM               (RdM_hu),
         .RdW               (RdW_out),
         .RegWriteM         (RegWriteM_hu),
         .RegWriteW         (RegWriteW_out),
+        .MemWriteM         (MemWriteM),
         .Rs1D              (Rs1D),
         .Rs2D              (Rs2D),
         .RdE               (RdE_hu),
@@ -272,6 +280,8 @@ module top_top #(
         .ForwardBE         (ForwardBE),
         .StallF            (StallF),
         .StallD            (StallD),
+        .StallE            (StallE),
+        .StallM            (StallM),
         .FlushE            (FlushE),
         .FlushD            (FlushD)
     );
