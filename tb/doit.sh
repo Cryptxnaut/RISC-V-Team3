@@ -6,8 +6,7 @@
 
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
 TEST_FOLDER=$(realpath "$SCRIPT_DIR/tests")
-# RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl/pipeline_tops")
-RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl/cache")
+RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl")
 
 GREEN=$(tput setaf 2)
 RED=$(tput setaf 1)
@@ -58,28 +57,20 @@ for file in "${files[@]}"; do
     # Special handling for verify.cpp - use pipelined top_top
     if [ "$test_name" == "verify.cpp" ]; then
         test_name="top_top"
-        # Exclude the old single-cycle top.sv to avoid conflicts
+        # For top_top, collect ALL rtl files recursively but exclude top.sv
         RTL_SOURCES=($(find "$RTL_FOLDER" -type f -name "*.sv" ! -name "top.sv"))
     else
+        # For other tests, collect all rtl files recursively
         RTL_SOURCES=($(find "$RTL_FOLDER" -type f -name "*.sv"))
     fi
 
     echo "==== Running test: $file ===="
 
-    # Additional Verilator flags for verify.cpp
-    EXTRA_VFLAGS=""
-    Y_FLAG="-y \"$RTL_FOLDER\""
-    if [ "$test_name" == "top_top" ]; then
-        EXTRA_VFLAGS="-Wno-fatal"
-        Y_FLAG=""  # Don't use -y to avoid finding excluded top.sv
-    fi
-
-    # Run Verilator
-    verilator -Wall $EXTRA_VFLAGS --trace \
+    # Run Verilator (no -y flag needed when passing all files via -cc)
+    verilator -Wall -Wno-fatal --trace \
         -cc "${RTL_SOURCES[@]}" \
         --exe "$file" \
         --top-module "$test_name" \
-        $Y_FLAG \
         --prefix "Vdut" \
         -CFLAGS "-std=c++17 -isystem ${GTEST_INCLUDE}" \
         -LDFLAGS "-L${GTEST_LIB} -lgtest -lgtest_main -lpthread" \
