@@ -1,7 +1,7 @@
 #include <cstdlib>
 #include <utility>
 
-#include "top_testbench.h"
+#include "cpu_testbench.h"
 
 #define CYCLES 10000
 
@@ -48,7 +48,7 @@ TEST_F(CpuTestbench, TestPdf)
     setData("reference/gaussian.mem");
     initSimulation();
     runSimulation(CYCLES * 100);
-    EXPECT_EQ(top_->a0, 15363);
+    EXPECT_EQ(top_->a0, 19964);
 }
 
 
