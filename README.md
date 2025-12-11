@@ -42,7 +42,7 @@ We also implemented scrum sprints into our project management, which demanded di
 | File Name     |  Jai  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  | Xabat &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;       | Vincent &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;       |  Aarush  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;        |
 |:-------------|:----------------:|:----------:|:------------:|:--------------:|
 | alu.sv |  |  | |
-| alu_tb.cpp & alu_testbench.h |  | x | |
+| alu_tb.cpp & alu_testbench.h |  | | x |
 | alu_top.sv | | |  |
 | alu_top_tb.cpp & alu_top_testbench.h | | |  |
 | alusrc.sv | | | |
