@@ -29,6 +29,7 @@ module top_execute #(
     input logic [1:0] ForwardBE,
     input logic [DATA_WIDTH-1:0] ResultW, //changed bit length
     input logic [ADDRESS_WIDTH-1:0] ALUResultM_E, //changed bit length
+    input logic AuipcE,
 
     output logic [4:0] Rs1E_hu,
     output logic [4:0] Rs2E_hu,
@@ -57,6 +58,9 @@ module top_execute #(
         .ForwardAE(ForwardAE),
         .SrcAE(SrcAE)
     );
+
+    logic [DATA_WIDTH-1:0] SrcAE_final;
+    assign SrcAE_final = AuipcE ? PCE : SrcAE; //auipc handling
 
     logic [DATA_WIDTH-1:0] WriteDataE;
     FwdB_mux #(
@@ -104,7 +108,7 @@ module top_execute #(
         .DATA_WIDTH(DATA_WIDTH),
         .CONTROL_WIDTH(3)
     ) alu_inst(
-        .SrcAE(SrcAE),
+        .SrcAE(SrcAE_final),
         .SrcBE(SrcBE),
         .ALUControlE(ALUControlE),
         .ALUResultE(ALUResultE),

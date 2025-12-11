@@ -13,7 +13,8 @@ module cu_pipeline (
     output logic       Jump,
     output logic       BranchIsNE, // output added to indicate BNE instruction
     output logic       Jalr,
-    output logic [2:0] MemOp
+    output logic [2:0] MemOp,
+    output logic       Auipc
 
 );
 
@@ -41,6 +42,7 @@ module cu_pipeline (
         BranchIsNE = 0;
         Jalr       = 0;
         MemOp      = 3'b000;
+        Auipc      = 0;
 
         unique case (opcode)
 
@@ -149,6 +151,7 @@ module cu_pipeline (
                 ALUSrc   = 1;
                 ImmSrc   = 2'b11;
                 ALUctrl  = 3'b000;
+                Auipc    = 1;
             end
 
         endcase

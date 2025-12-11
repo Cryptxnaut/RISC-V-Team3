@@ -42,6 +42,7 @@ module top_decode #(
     output logic [2:0]               ALUControlE,
     output logic                     ALUSrcE,
     output logic                     JalrE,
+    output logic                     AuipcE,
     output logic [DATA_WIDTH-1:0] a0
 );
 
@@ -61,6 +62,8 @@ module top_decode #(
     logic        BranchIsNE_D; // 1 = BNE, 0 = BEQ
     logic        JumpD;
     logic        JalrD;
+    logic        AuipcD;
+
 
     // Data path signals
     logic [DATA_WIDTH-1:0] RD1D;
@@ -85,7 +88,8 @@ module top_decode #(
         .BranchIsNE(BranchIsNE_D), 
         .Jump      (JumpD),
         .Jalr      (JalrD),
-        .MemOp     (MemOpD)
+        .MemOp     (MemOpD),
+        .Auipc     (AuipcD)
     );
 
     reg_file #(
@@ -139,6 +143,7 @@ module top_decode #(
         .BranchIsNE_D(BranchIsNE_D),
         .ALUControlD(ALUControlD),
         .ALUSrcD    (ALUSrcD),
+        .AuipcD     (AuipcD),
 
         .Rs1E       (Rs1E),
         .Rs2E       (Rs2E),
@@ -157,7 +162,8 @@ module top_decode #(
         .BranchE    (BranchE),
         .BranchIsNE_E(BranchIsNE_E),
         .ALUControlE(ALUControlE),
-        .ALUSrcE    (ALUSrcE)
+        .ALUSrcE    (ALUSrcE),
+        .AuipcE     (AuipcE)
     );
 
 endmodule
