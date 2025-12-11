@@ -34,6 +34,8 @@ else
     OUT_HEX="$SCRIPT_DIR/../program.hex"
 fi
 
+# Delete please
+rm -rf test_out
 # Always create a test_out folder for disassembly + logs
 LOG_DIR="$SCRIPT_DIR/test_out/$BASE"
 mkdir -p "$LOG_DIR"
