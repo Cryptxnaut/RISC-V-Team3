@@ -147,7 +147,7 @@ module control_unit (
 
 
             default: begin
-                // NOP / illegal instruction → keep defaults
+                // NOP
             end
         endcase
     end
