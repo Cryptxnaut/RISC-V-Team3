@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Load the 256-bin PDF from pdf_output.txt (one value per line)
+# Load the 65000-bin PDF from pdf_output.txt (one value per line)
 data = []
 with open("pdf_output.txt") as f:
     for line in f:
@@ -10,11 +10,11 @@ with open("pdf_output.txt") as f:
         except:
             pass
 
-# Only keep the last 256 values (the real histogram)
-if len(data) > 256:
-    data = data[-256:]
+# Only keep the last 65000 values (the real histogram)
+if len(data) > 65000:
+    data = data[-65000:]
 
-x = np.arange(256)
+x = np.arange(65000)
 y = np.array(data)
 
 plt.figure(figsize=(10,4))

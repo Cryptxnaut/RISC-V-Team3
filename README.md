@@ -44,39 +44,39 @@ We also implemented scrum sprints into our project management, which demanded di
 | alu.sv |  |  | |
 | alu_tb.cpp & alu_testbench.h |  | | x |
 | alu_top.sv | | |  |
-| alu_top_tb.cpp & alu_top_testbench.h | | |  |
+| alu_top_tb.cpp & alu_top_testbench.h | | | x |
 | alusrc.sv | | | |
-| alusrc_tb.cpp & alusrc_testbench.h | | | |
+| alusrc_tb.cpp & alusrc_testbench.h | | | x |
 | data_mem.sv | | | |
-| data_mem_tb.cpp & data_mem_testbench.h | | | |
+| data_mem_tb.cpp & data_mem_testbench.h | | | x|
 | reg_file.sv | | | |
-| reg_file_tb.cpp & reg_file_testbench.h | | | |
+| reg_file_tb.cpp & reg_file_testbench.h | | | x|
 | res_mux.sv | | | |
-| res_mux_tb.cpp & res_mux_testbench.h | | | |
+| res_mux_tb.cpp & res_mux_testbench.h | | | x|
 | FwdA_mux.sv | | | |
-| FwdA_mux_tb.cpp & FwdA_mux_testbench.h | | | |
+| FwdA_mux_tb.cpp & FwdA_mux_testbench.h | | |x |
 | FwdB_mux.sv | | | |
-| FwdB_mux_tb.cpp & FwdB_mux_testbench.h | | | |
+| FwdB_mux_tb.cpp & FwdB_mux_testbench.h | | | x|
 | control_unit.sv | | | |
-| control_unit_tb.cpp & control_unit_testbench.h | | | |
-| cu_pipeline.sv | | | |
+| control_unit_tb.cpp & control_unit_testbench.h | | |x |
+| cu_pipeline.sv | | | p|
 | cu_pipeline_tb.cpp & cu_pipeline_testbench.h | | | |
-| pc.sv | | x | |
-| pc_tb.cpp & pc_testbench.h | | | |
+| pc.sv | | x | p|
+| pc_tb.cpp & pc_testbench.h | | |x |
 | pc_target.sv | | x | |
-| pc_target_tb.cpp & pc_target_testbench.h | | | |
-| sign_extend.sv | | p | |
-| sign_extend_tb.cpp & sign_extend_testbench.h | | p | |
+| pc_target_tb.cpp & pc_target_testbench.h | | | x|
+| sign_extend.sv | | p | p|
+| sign_extend_tb.cpp & sign_extend_testbench.h | | p | x|
 | hazard.sv | | p | |
-| hazard_unit_tb.cpp & hazard_unit_testbench.h | | | |
+| hazard_unit_tb.cpp & hazard_unit_testbench.h | | | x|
 | F_D.sv | | x | |
-| F_D_tb.cpp & F_D_testbench.h | | x | |
+| F_D_tb.cpp & F_D_testbench.h | | x |x |
 | D_E.sv | | x | |
-| D_E_tb.cpp & D_E_testbench.h | | x | |
+| D_E_tb.cpp & D_E_testbench.h | | x | x|
 | E_M.sv | | | |
-| E_M_tb.cpp & E_M_testbench.h | | x | |
+| E_M_tb.cpp & E_M_testbench.h | | x |x |
 | M_W.sv | | | |
-| M_W_tb.cpp & M_W_testbench.h | | x | |
+| M_W_tb.cpp & M_W_testbench.h | | x | x|
 | top_fetch.sv | | x | |
 | top_fetch_tb.cpp & top_fetch_testbench.h | | x | |
 | top_decode.sv | | | |
