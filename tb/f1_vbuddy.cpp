@@ -1,106 +1,120 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
 #include "verilated.h"
 #include "verilated_vcd_c.h"
 #include "Vtop.h"
 #include "vbuddy.cpp"
 
+#define MAX_SIM_CYC 2000000   // enough cycles for the full PDF build
 
-// -----------------------------------------------------------------------------
-// Initialise memory files exactly like CpuTestbench
-// -----------------------------------------------------------------------------
-void prepareMemoryForF1() {
-
-
-    // 2. Copy program.hex to working directory
-    std::cout << "Copying program.hex...\n";
-    std::ignore = system("cp test_out/F1Assembly/program.hex ./");
-
-    // 3. Create empty data.hex if missing
-    std::cout << "Creating clean data.hex...\n";
-    std::ignore = system("touch data.hex");
-    std::ignore = system("echo \"00000000\" > data.hex");
-
-    // 4. Reset register file (32 registers → 32 hex lines)
-    std::cout << "Generating clean reg_file.mem...\n";
-    std::ignore = system("printf \"%032x\n%.0s\" 0 {32} > reg_file.mem");
+//------------------------------------------------------------
+// Copy gaussian.mem to data.hex so data memory loads it
+//------------------------------------------------------------
+void loadDataFile(const std::string &file) {
+    std::string src = "tests/reference/" + file;
+    std::string cmd = "cp " + src + " data.hex";
+    std::ignore = system(cmd.c_str());
+    std::cout << "Loaded data file: " << src << " → data.hex\n";
 }
 
-#include <iostream>
-
-#define MAX_SIM_CYC 2000000
 
 int main(int argc, char **argv) {
 
-
-
-
-    prepareMemoryForF1();
-
-
     Verilated::commandArgs(argc, argv);
 
-    // Create model
+    //--------------------------------------------------------
+    // Instantiate CPU
+    //--------------------------------------------------------
     Vtop *top = new Vtop;
 
-    // Enable tracing
+    //--------------------------------------------------------
+    // Enable waveform tracing
+    //--------------------------------------------------------
     Verilated::traceEverOn(true);
     VerilatedVcdC *tfp = new VerilatedVcdC;
     top->trace(tfp, 99);
-    tfp->open("top.vcd");
+    tfp->open("pdf_vbuddy.vcd");
 
-    // Initialize VBuddy
-    if (!vbdOpen()) return -1;
-    vbdHeader("F1 Lights");
+    //--------------------------------------------------------
+    // Load gaussian.mem into data.hex for the CPU
+    //--------------------------------------------------------
+    loadDataFile("gaussian.mem");
+
+    //--------------------------------------------------------
+    // Open VBuddy
+    //--------------------------------------------------------
+    if (!vbdOpen()) {
+        std::cerr << "ERROR: Could not connect to VBuddy.\n";
+        return -1;
+    }
+
+    vbdHeader("Single PDF");  // Changed from "PDF Display" to match your TEST_F
     vbdSetMode(1);
     vbdBar(0);
 
-    // Reset
-    top->clk = 0;
-    top->rst = 1;
-    top->trigger = 0;
+    std::cout << "VBuddy connected. Starting simulation...\n";
 
-    for (int i = 0; i < 10; i++) {
-        top->clk = !top->clk;
-        top->eval();
-        tfp->dump(i);
-    }
+    //--------------------------------------------------------
+    // Optional: LOG PDF values written during display stage
+    //--------------------------------------------------------
+    std::ofstream pdf_log("pdf_output.txt");
+
+    //--------------------------------------------------------
+    // Reset CPU
+    //--------------------------------------------------------
+    top->clk = 1;
+    top->rst = 1;
+    top->eval();
     top->rst = 0;
 
-    // Simulation main loop
-    for (int cycle = 0; cycle < MAX_SIM_CYC; cycle++) {
+    //--------------------------------------------------------
+    // MAIN SIMULATION LOOP - Using your TEST_F logic
+    //--------------------------------------------------------
+    const int MAX_FUNC_CYC = 1000650;   // this gives pdf.s enough time to build the PDF
+    int  bins = 0;     // display-cycle counter
+    bool display = false;
+    int  prev_a0 = top->a0; // value of a0 before display phase
+    
+    for (int i = 0; i < MAX_FUNC_CYC && !Verilated::gotFinish(); ++i) {
 
-        std::cout << "PC=" 
-          << std::hex  << top->pc_out
-          << " a0="
-          << std::hex  << top->a0
-          << std::dec << std::endl;
+        // Toggle clock twice per cycle (your runSimulation(1) equivalent)
+        for (int tick = 0; tick < 2; tick++) {
+            top->clk = !top->clk;
+            top->eval();
+            tfp->dump(2 * i + tick);
+        }
 
+        // display turns on the first time the program changes a0
+        if (!display && top->a0 != prev_a0) {
+            prev_a0 = top->a0;
+            display = true;
+        }
 
-        // Toggle clock
-        top->clk = !top->clk;
-        top->eval();
-        tfp->dump(cycle);
+        if (display) {
+            ++bins;
 
-        // Interact with VBuddy
-        vbdCycle(cycle);
+            // a0 only changes every 4 instructions in display loop
+            // so that we can fit the shape in a single or less windows
+            if (bins % 4 == 0) {
+                vbdCycle(i);
+                vbdPlot(int(top->a0) & 0xFF, 0, 255);
+            }
+        }
 
-        // Read trigger (button)
-        top->trigger = vbdFlag();
+        // Log to file (optional)
+        pdf_log << top->a0 << "\n";
 
-        // Output bar (lower 8 bits)
-        vbdBar(top->a0 & 0xFF);
-
-        // Hex displays
-        vbdHex(3, (top->a0 >> 12) & 0xF);
-        vbdHex(2, (top->a0 >> 8) & 0xF);
-        vbdHex(1, (top->a0 >> 4) & 0xF);
-        vbdHex(0, (top->a0 >> 0) & 0xF);
-
-        if (Verilated::gotFinish()) break;
+        // Quit condition (optional - kept from original)
+        if (vbdGetkey() == 'q')
+            break;
     }
 
+    pdf_log.close();
     vbdClose();
     tfp->close();
-    delete top;
-    delete tfp;
+
+    std::cout << "Simulation complete. PDF written to pdf_output.txt\n";
     return 0;
 }

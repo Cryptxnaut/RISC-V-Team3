@@ -4,10 +4,35 @@ set -e
 echo "=== Assembling PDF Program ==="
 
 # Correct path: asm folder is INSIDE tb
-./assemble.sh asm/PDFAssembly.s
+
+#to accept 1 argument in the request, must use datafile
+DATAFILE="$1" 
+
+#if user enters null input after the bash execute
+if [[ -z "$DATAFILE" ]]; then
+    echo "Usage: ./run_pdf.sh <gaussian|triangle|sine|noisy>"
+    exit 1
+fi
+
+# Append .mem if the user didn't include it
+if [[ "$DATAFILE" != *.mem ]]; then
+    DATAFILE="${DATAFILE}.mem"
+fi
+
+# Check file exists
+if [[ ! -f "tests/reference/$DATAFILE" ]]; then
+    echo "ERROR: tests/reference/$DATAFILE not found!"
+    exit 1
+fi
+
+echo "=== Running PDF using data file: $DATAFILE ==="
+
+./assemble.sh asm/5_pdf.s
 
 echo "Copying output..."
 cp ../program.hex program.hex
+cp "tests/reference/$DATAFILE" data.hex
+echo "Copied tests/reference/$DATAFILE → data.hex"
 
 
 echo "=== Building Verilator model with VBuddy ==="
@@ -27,7 +52,6 @@ verilator -Wall --trace --cc --exe \
     ./pdf_vbuddy.cpp  \
     $RTL_FILES \
     --top-module top
-
 
 
 
