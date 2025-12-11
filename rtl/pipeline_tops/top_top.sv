@@ -4,6 +4,7 @@ module top_top #(
 ) (
     input  logic                  clk,
     input  logic                  rst,
+    input  logic                  trigger,    // For testbench compatibility (unused)
     output logic [DATA_WIDTH-1:0] a0
 );
 
@@ -213,7 +214,7 @@ module top_top #(
 
     top_writeback #(
         .DATA_WIDTH (DATA_WIDTH),
-        .WRITE_WIDTH(5)
+        .REG_ADDR_W(5)
     ) u_writeback (
         .RegWriteW   (RegWriteW),
         .ResultSrcW  (ResultSrcW),

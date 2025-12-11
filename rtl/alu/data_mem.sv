@@ -2,7 +2,8 @@ module data_mem #(
     parameter DATA_WIDTH = 32,
     parameter ADDRESS_WIDTH = 32,
     parameter MEMORY_SIZE = 1024,
-    parameter BASE_ADDRESS = 32'h0000_0000;      // base address of data memory changed to start from 0
+    parameter BASE_ADDRESS = 32'h0001_0000,      // base address of data memory changed to start from 0
+    parameter INIT_FILE  = "data.hex"
 )(
     input logic clk,
     input logic MemWriteM,

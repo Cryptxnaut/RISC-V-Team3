@@ -26,6 +26,11 @@ public:
         std::ignore = system(("./assemble.sh asm/" + name_ + ".s").c_str());
         // Create default empty file for data memory
         std::ignore = system("touch data.hex");
+
+        // ====== CRITICAL: COPY TO CURRENT DIRECTORY ======
+        // Copy program.hex to where CPU expects it
+        std::string copy_cmd = "cp test_out/" + name_ + "/program.hex .";
+        std::ignore = system(copy_cmd.c_str());
     }
 
     // CPU instantiated outside of SetUp to allow for correct

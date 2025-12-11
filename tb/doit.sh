@@ -6,7 +6,7 @@
 
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
 TEST_FOLDER=$(realpath "$SCRIPT_DIR/tests")
-RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl/top_writeback_testbench")
+RTL_FOLDER=$(realpath "$SCRIPT_DIR/../rtl")
 
 GREEN=$(tput setaf 2)
 RED=$(tput setaf 1)
@@ -59,7 +59,7 @@ for file in "${files[@]}"; do
 
     # Special handling for verify.cpp
     if [ "$test_name" == "verify.cpp" ]; then
-        test_name="top"
+        test_name="top_top"
     fi
 
     echo "==== Running test: $file ===="
