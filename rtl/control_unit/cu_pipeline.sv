@@ -11,7 +11,8 @@ module cu_pipeline (
     output logic       MemWrite,
     output logic       Branch,
     output logic       Jump,
-    output logic       BranchIsNE // output added to indicate BNE instruction
+    output logic       BranchIsNE, // output added to indicate BNE instruction
+    output logic       Jalr
 );
 
     localparam OP_LUI      = 7'b0110111;
@@ -36,6 +37,7 @@ module cu_pipeline (
         Branch     = 0;
         Jump       = 0;
         BranchIsNE = 0;
+        Jalr       = 0;
 
         unique case (opcode)
 
@@ -114,6 +116,7 @@ module cu_pipeline (
                 ImmSrc    = 2'b11;  // J-type
                 ResultSrc = 2'b10;  // PC+4
                 Jump      = 1;
+                Jalr      = 0;
             end
 
             // JALR
@@ -124,11 +127,13 @@ module cu_pipeline (
                 ResultSrc = 2'b10; 
                 ALUctrl   = 3'b000;
                 Jump      = 1;
+                Jalr      = 1;
             end
 
             // LUI
             OP_LUI: begin
                 RegWrite = 1;
+                ALUSrc   = 1;
                 ImmSrc   = 2'b11;
                 ALUctrl  = 3'b000;
             end
