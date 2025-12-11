@@ -20,10 +20,12 @@ module D_E #(
     input logic [1:0] ResultSrcD,  //changed bit length
     input logic MemWriteD,
     input logic JumpD,
+    input  logic JalrD,
     input logic BranchD,
     input  logic BranchIsNE_D,
     input logic [2:0] ALUControlD,
     input logic ALUSrcD,
+
 
     output logic [4:0] Rs1E,
     output logic [4:0] Rs2E,
@@ -38,6 +40,7 @@ module D_E #(
     output logic [1:0] ResultSrcE,  //changed bit length
     output logic MemWriteE,
     output logic JumpE,
+    output logic JalrE,
     output logic BranchE,
     output logic BranchIsNE_E,
     output logic [2:0] ALUControlE,
@@ -59,6 +62,7 @@ module D_E #(
             ResultSrcE <= 2'b00;  //changed bit length
             MemWriteE <= 1'b0;
             JumpE <= 1'b0;
+            JalrE <= 1'b0;
             BranchE <= 1'b0;
             BranchIsNE_E <= 1'b0;
             ALUControlE <= 3'b000;
@@ -78,6 +82,7 @@ module D_E #(
             ResultSrcE <= 2'b00;  //changed bit length
             MemWriteE <= 1'b0;
             JumpE <= 1'b0;
+            JalrE <= 1'b0;
             BranchE <= 1'b0;
             BranchIsNE_E <= 1'b0;
             ALUControlE <= 3'b000;
@@ -97,6 +102,7 @@ module D_E #(
             ResultSrcE <= ResultSrcD;
             MemWriteE <= MemWriteD;
             JumpE <= JumpD;
+            JalrE <= JalrD;
             BranchE <= BranchD;
             BranchIsNE_E <= BranchIsNE_D;
             ALUControlE <= ALUControlD;

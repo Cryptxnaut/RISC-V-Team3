@@ -12,6 +12,7 @@ module top_execute #(
     input logic JumpE,
     input logic BranchE,
     input logic BranchIsNE_E,          // 1 = BNE, 0 = BEQ
+    input logic JalrE,
     input logic [2:0] ALUControlE,
     input logic ALUSrcE,
     input logic [DATA_WIDTH-1:0] RD1E,
@@ -76,13 +77,24 @@ module top_execute #(
         .SrcBE(SrcBE)
     );
 
+
+    // PC target for JAL + branches (PC + Imm)
+    logic [DATA_WIDTH-1:0] PCTargetNonJalrE;
     pc_target #(
         .DATA_WIDTH(DATA_WIDTH)
     ) pc_target_inst(
         .SignImm(ImmExtE),
         .PC(PCE),
-        .PCTarget(PCTargetE)
+        .PCTarget(PCTargetNonJalrE)
     );
+
+    // JALR target: (rs1 + imm) & ~1
+    // ALUResultE already holds rs1 + imm for JALR
+    logic [DATA_WIDTH-1:0] JalrTargetE;
+    assign JalrTargetE = {ALUResultE[DATA_WIDTH-1:1], 1'b0};
+
+    // Final PC target mux
+    assign PCTargetE = JalrE ? JalrTargetE : PCTargetNonJalrE;
 
     logic ZeroE;
     logic [DATA_WIDTH-1:0] ALUResultE;
