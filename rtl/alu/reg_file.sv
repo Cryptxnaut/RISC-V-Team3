@@ -3,6 +3,7 @@ module reg_file #(
     parameter DATA_WIDTH = 32
 )(
     input logic clk,
+    input logic rst,                            // reset signal to prevent writes during reset
     input logic WE3,                            // write enable    
     input logic [ADDRESS_WIDTH-1:0] AD1,        // read address 1
     input logic [ADDRESS_WIDTH-1:0] AD2,        // read address 2
@@ -26,11 +27,11 @@ module reg_file #(
     end
 
     always_ff @(negedge clk) begin // write on neg edge
-        if ((WE3 && (AD3 != 0))) begin //prevents writing to x0 ((WE3 && AD3) != 0
+        if (!rst && (WE3 && (AD3 != 0))) begin //prevents writing during reset and to x0
             regFile[AD3] <= WD3;
-            if (AD3 == 7) begin
-                $display("[REGFILE] Writing t2 (x7) = 0x%h", WD3); //debug write to t2
-            end
+            // Debug ra writes for TestJalRet
+            if (AD3 == 1)
+                $display("[REGFILE] x1 (ra) <= %h", WD3);
         end
     end
 

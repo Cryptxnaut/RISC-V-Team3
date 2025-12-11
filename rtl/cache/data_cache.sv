@@ -228,6 +228,13 @@ module data_cache #(
             saved_victim_data <= '0;
 
             cpu_rdata <= '0; //clear output
+            
+            //reset all cache lines on reset
+            for(int i = 0; i < NUM_SETS; i++) begin
+                for(int j = 0; j < ASSOC; j++) begin
+                    cache_valid[i][j] = 1'b0;
+                end
+            end
 
         end
         else begin
@@ -254,8 +261,9 @@ module data_cache #(
 
                 S_HIT: begin
                 //read hit
-                if(req_re)
+                if(req_re) begin
                     cpu_rdata <= cache_data[index][hit_way_id];
+                end
 
                 //write hit
                 if(req_we) begin
@@ -296,20 +304,26 @@ module data_cache #(
                 S_ALLOCATE: begin
                     if(mem_ready) begin
                         //mem has sent data - install new line in cache
-
-                        //new line in cache victim way
-                        cache_data[index][victim_way] <= mem_rdata;
-                        cache_tag[index][victim_way] <= tag;
-                        cache_valid[index][victim_way] <= 1'b1;
-                        cache_dirty[index][victim_way] <= 1'b0; //initially clean new from mem
-
-                        //if original req was store (write-allocate), apply store to newly allocated line
+                        logic [DATA_WIDTH-1:0] merged_data;
+                        
+                        // Merge memory data with byte-masked write
+                        merged_data = mem_rdata;
                         if(req_we) begin
                             for(int byte_i = 0; byte_i < 4; byte_i++) begin
                                 if(req_byte_en[byte_i])
-                                    cache_data[index][victim_way][byte_i*8 +: 8] <= req_wdata[byte_i*8 +: 8];
+                                    merged_data[byte_i*8 +: 8] = req_wdata[byte_i*8 +: 8];
                             end
-                            cache_dirty[index][victim_way] <= 1'b1; //mark dirty after store
+                        end
+
+                        //new line in cache victim way with merged data
+                        cache_data[index][victim_way] <= merged_data;
+                        cache_tag[index][victim_way] <= tag;
+                        cache_valid[index][victim_way] <= 1'b1;
+                        cache_dirty[index][victim_way] <= req_we; //dirty if store, clean if load
+
+                        //for load after miss, set cpu_rdata from memory
+                        if(req_re) begin
+                            cpu_rdata <= mem_rdata;
                         end
 
                         //update lru as new filled way is now most recently used
@@ -323,13 +337,6 @@ module data_cache #(
                 end
 
                 S_RESPOND: begin
-                    //drive cpu_rdata for load operations
-                    if(req_re) begin
-                        if(hit_any)
-                            cpu_rdata <= cache_data[index][hit_way_id];
-                        else
-                            cpu_rdata <= cache_data[index][victim_way]; //after miss+allocate
-                    end
                     current_state <= S_IDLE;
                 end
 

@@ -54,11 +54,11 @@ GTEST_LIB="$GTEST_BASE/lib"
 for file in "${files[@]}"; do
     test_name=$(basename "$file" _tb.cpp | cut -f1 -d-)
 
-    # Special handling for verify.cpp - use pipelined top_top
+    # Special handling for verify.cpp - use wrapper top module
     if [ "$test_name" == "verify.cpp" ]; then
-        test_name="top_top"
-        # For top_top, collect ALL rtl files recursively but exclude top.sv
-        RTL_SOURCES=($(find "$RTL_FOLDER" -type f -name "*.sv" ! -name "top.sv"))
+        test_name="top"
+        # For verify, collect ALL rtl files recursively
+        RTL_SOURCES=($(find "$RTL_FOLDER" -type f -name "*.sv"))
     else
         # For other tests, collect all rtl files recursively
         RTL_SOURCES=($(find "$RTL_FOLDER" -type f -name "*.sv"))

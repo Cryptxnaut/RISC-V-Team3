@@ -2,7 +2,7 @@ module pc #(
     parameter DATA_WIDTH = 32
 ) (
     input logic clk,
-    input logic rst,  // asynchronous reset
+    input logic rst,  // synchronous reset
     input logic en,
     input logic PCsrc,  //MUX entry
     input logic [DATA_WIDTH - 1:0] PCBranch,  //externally computed immediate
@@ -19,9 +19,9 @@ assign PCPlus4 = PC + 32'd4;
 assign PCNext = PCsrc ? PCBranch : PCPlus4;
 
 //PC Register
-always_ff @(posedge clk or posedge rst) begin
+always_ff @(posedge clk) begin
     if (rst) begin
-        PC <= {DATA_WIDTH{1'b0}};  //asynchronous reset
+        PC <= {DATA_WIDTH{1'b0}};  //synchronous reset
     end
     else if (en) begin
         PC <= PCNext;
@@ -29,3 +29,4 @@ always_ff @(posedge clk or posedge rst) begin
 end
 
 endmodule
+

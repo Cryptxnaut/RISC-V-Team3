@@ -1,0 +1,112 @@
+==== Running test: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/tests/verify.cpp ====
+%Warning-EOFNEWLINE: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_top.sv:290:10: Missing newline at end of file (POSIX 3.206).
+                                                                                                      : ... Suggest add newline.
+  290 | endmodule
+      |          ^
+                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=4.226
+                     ... Use "/* verilator lint_off EOFNEWLINE */" and lint_on around source to disable this message.
+%Warning-EOFNEWLINE: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/alu/FwdA_mux.sv:19:10: Missing newline at end of file (POSIX 3.206).
+                                                                                            : ... Suggest add newline.
+   19 | endmodule
+      |          ^
+%Warning-PINCONNECTEMPTY: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_top.sv:119:10: Cell pin connected by name with empty reference: 'ResultSrcD_isLoad'
+  119 |         .ResultSrcD_isLoad(),       
+      |          ^~~~~~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_decode.sv:103:10: Cell pin connected by name with empty reference: 'a1'
+  103 |         .a1   (),
+      |          ^~
+%Warning-PINCONNECTEMPTY: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_decode.sv:104:10: Cell pin connected by name with empty reference: 't1'
+  104 |         .t1   ()
+      |          ^~
+%Warning-PINMISSING: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_decode.sv:92:7: Cell has missing pin: 'rst'
+   92 |     ) RF (
+      |       ^~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/top.sv:5:25: Signal is not used: 'trigger'
+                                                                              : ... In instance top
+    5 |     input  logic        trigger,   
+      |                         ^~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_top.sv:22:41: Signal is not used: 'RdD'
+                                                                                                 : ... In instance top.cpu
+   22 |     logic [4:0]             Rs1D, Rs2D, RdD;
+      |                                         ^~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_top.sv:56:11: Signal is not used: 'CacheHitM'
+                                                                                                 : ... In instance top.cpu
+   56 |     logic CacheHitM;
+      |           ^~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/hazard_unit/hazard.sv:2:15: Parameter is not used: 'DATA_WIDTH'
+                                                                                             : ... In instance top.cpu.u_hazard
+    2 |     parameter DATA_WIDTH = 32,
+      |               ^~~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/hazard_unit/hazard.sv:3:15: Parameter is not used: 'ADDRESS_WIDTH'
+                                                                                             : ... In instance top.cpu.u_hazard
+    3 |     parameter ADDRESS_WIDTH = 32,
+      |               ^~~~~~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/hazard_unit/hazard.sv:6:17: Signal is not used: 'clk'
+                                                                                             : ... In instance top.cpu.u_hazard
+    6 |     input logic clk,
+      |                 ^~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/hazard_unit/hazard.sv:7:17: Signal is not used: 'rst'
+                                                                                             : ... In instance top.cpu.u_hazard
+    7 |     input logic rst,
+      |                 ^~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/hazard_unit/hazard.sv:14:17: Signal is not used: 'MemWriteM'
+                                                                                              : ... In instance top.cpu.u_hazard
+   14 |     input logic MemWriteM,   
+      |                 ^~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_execute.sv:10:17: Signal is not used: 'StallD'
+                                                                                                     : ... In instance top.cpu.u_execute
+   10 |     input logic StallD,  
+      |                 ^~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_decode.sv:9:38: Signal is not used: 'StallE'
+                                                                                                   : ... In instance top.cpu.u_decode
+    9 |     input  logic                     StallE,   
+      |                                      ^~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_tops/top_memory.sv:75:17: Signal is not used: 'mem_byte_en'
+                                                                                                    : ... In instance top.cpu.u_memory
+   75 |     logic [3:0] mem_byte_en;
+      |                 ^~~~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_regs/M_W.sv:2:15: Parameter is not used: 'ADDRESS_WIDTH'
+                                                                                            : ... In instance top.cpu.u_memory.M_W_inst
+    2 |     parameter ADDRESS_WIDTH = 32,
+      |               ^~~~~~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_regs/D_E.sv:3:15: Parameter is not used: 'ADDRESS_WIDTH'
+                                                                                            : ... In instance top.cpu.u_decode.D_E_reg
+    3 |     parameter ADDRESS_WIDTH = 32,
+      |               ^~~~~~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/pipeline_regs/E_M.sv:2:15: Parameter is not used: 'ADDRESS_WIDTH'
+                                                                                            : ... In instance top.cpu.u_execute.E_M_inst
+    2 |     parameter ADDRESS_WIDTH = 32,
+      |               ^~~~~~~~~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/control_unit/instr_mem.sv:4:25: Bits of signal are not used: 'A'[1:0]
+                                                                                                 : ... In instance top.cpu.u_fetch.instr_mem_inst
+    4 |     input  logic [31:0] A,      
+      |                         ^
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/control_unit/cu_pipeline.sv:4:24: Bits of signal are not used: 'funct7'[6,4:0]
+                                                                                                   : ... In instance top.cpu.u_decode.CU_D
+    4 |     input  logic [6:0] funct7,    
+      |                        ^~~~~~
+%Warning-UNUSED: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/alu/res_mux.sv:2:15: Parameter is not used: 'ADDRESS_WIDTH'
+                                                                                      : ... In instance top.cpu.u_writeback.resmux_inst
+    2 |     parameter ADDRESS_WIDTH = 32,
+      |               ^~~~~~~~~~~~~
+%Warning-CASEINCOMPLETE: /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/rtl/control_unit/cu_pipeline.sv:42:16: Case values incompletely covered (example pattern 0x0)
+   42 |         unique case (opcode)
+      |                ^~~~
+make: Entering directory '/home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/obj_dir'
+ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -std=c++17 -isystem /home/linuxbrew/.linuxbrew/opt/googletest/include  -std=gnu++17 -Os -c -o verify.o /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/tests/verify.cpp
+ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -std=c++17 -isystem /home/linuxbrew/.linuxbrew/opt/googletest/include  -std=gnu++17 -Os -c -o verilated.o /usr/local/share/verilator/include/verilated.cpp
+ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -std=c++17 -isystem /home/linuxbrew/.linuxbrew/opt/googletest/include  -std=gnu++17 -Os -c -o verilated_vcd_c.o /usr/local/share/verilator/include/verilated_vcd_c.cpp
+/usr/bin/perl /usr/local/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vdut.cpp Vdut___024root__DepSet_h5056ad81__0.cpp Vdut__Trace__0.cpp Vdut___024root__Slow.cpp Vdut___024root__DepSet_h5056ad81__0__Slow.cpp Vdut__Syms.cpp Vdut__Trace__0__Slow.cpp > Vdut__ALL.cpp
+echo "" > Vdut__ALL.verilator_deplist.tmp
+ccache g++  -I.  -MMD -I/usr/local/share/verilator/include -I/usr/local/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -Wno-shadow     -std=c++17 -isystem /home/linuxbrew/.linuxbrew/opt/googletest/include  -std=gnu++17 -Os -c -o Vdut__ALL.o Vdut__ALL.cpp
+Archive ar -rcs Vdut__ALL.a Vdut__ALL.o
+In file included from /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/tests/verify.cpp:4:
+/home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/tests/cpu_testbench.h: In member function ‘void CpuTestbench::setData(const string&)’:
+/home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/tests/cpu_testbench.h:97:28: error: variable ‘std::ifstream check’ has initializer but incomplete type
+   97 |         std::ifstream check("data.hex");
+      |                            ^
+make: *** [Vdut.mk:63: verify.o] Error 1
+rm Vdut__ALL.verilator_deplist.tmp
+make: Leaving directory '/home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/obj_dir'
+[31mBuild failed for /home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/tests/verify.cpp(B[m
+[31mFailure! Only 0/1 test(s) passed.(B[m

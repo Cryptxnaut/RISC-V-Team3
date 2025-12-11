@@ -129,8 +129,10 @@ module top_top #(
         .ResultSrcE (ResultSrcE),
         .MemWriteE  (MemWriteE),
         .JumpE      (JumpE),
-        .BranchE    (BranchE),
-        .BranchIsNE_E(BranchIsNE_E),
+        .BranchE      (BranchE),
+        .BranchIsNE_E (BranchIsNE_E),
+        .BranchD      (BranchD),
+        .JumpD        (JumpD),
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
         .ByteEnE    (ByteEnE),
@@ -243,7 +245,6 @@ module top_top #(
         .PCPlus4W    (PCPlus4W),
         .RdW         (RdW),
 
-
         .RegWrite_out(RegWriteW_out),
         .Rd_out      (RdW_out),
         .ResultW     (ResultW)
@@ -266,11 +267,15 @@ module top_top #(
         .RegWriteM         (RegWriteM_hu),
         .RegWriteW         (RegWriteW_out),
         .MemWriteM         (MemWriteM),
+        .ResultSrcM        (ResultSrcM),
         .Rs1D              (Rs1D),
         .Rs2D              (Rs2D),
         .RdE               (RdE_hu),
         .PCSrcE            (PCSrcE),
+        .JumpE             (JumpE),
+        .JumpD             (JumpD),
         .ResultSrcE_isLoad (ResultSrcE_isLoad),
+        .BranchD           (BranchD),
 
         .MemEnableM        (MemEnableM),
         .MemReadyM         (MemReadyM),

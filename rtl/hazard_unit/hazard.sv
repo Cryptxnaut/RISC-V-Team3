@@ -12,11 +12,15 @@ module hazard #(
     input logic RegWriteM,
     input logic RegWriteW,
     input logic MemWriteM,  //shouldnt forward from M stage during stores
+    input logic [1:0] ResultSrcM,  //to identify loads (00=ALU, 01=load)
     input logic [WRITE_WIDTH-1:0] Rs1D,
     input logic [WRITE_WIDTH-1:0] Rs2D,
     input logic [WRITE_WIDTH-1:0] RdE,
     input logic PCSrcE,
+    input logic JumpE,  //to distinguish jumps from branches
+    input logic JumpD,  //jump in decode stage
     input logic ResultSrcE_isLoad,  //edited name
+    input logic BranchD,  //branch in decode stage
 
     //cache stall input
     input logic MemEnableM, //mem access is activve
@@ -32,9 +36,12 @@ module hazard #(
     output logic FlushD
 );
 
-    // ForwardA
+    // ForwardA - Don't forward from M for loads (ALUResultM is address, not data)
+    logic ResultSrcM_isLoad;
+    assign ResultSrcM_isLoad = ResultSrcM[0];
+    
     always_comb begin
-        if(((Rs1E == RdM) && RegWriteM) && (Rs1E != 0)) begin
+        if(((Rs1E == RdM) && RegWriteM && !ResultSrcM_isLoad) && (Rs1E != 0)) begin
             ForwardAE = 2'b10;
         end
         else if(((Rs1E == RdW) && RegWriteW) && (Rs1E != 0)) begin
@@ -45,9 +52,9 @@ module hazard #(
         end
     end
 
-    // ForwardB
+    // ForwardB - Don't forward from M for loads (ALUResultM is address, not data)
     always_comb begin
-        if(((Rs2E == RdM) && RegWriteM) && (Rs2E != 0)) begin
+        if(((Rs2E == RdM) && RegWriteM && !ResultSrcM_isLoad) && (Rs2E != 0)) begin
             ForwardBE = 2'b10;
         end
         else if(((Rs2E == RdW) && RegWriteW) && (Rs2E != 0)) begin
@@ -64,16 +71,16 @@ module hazard #(
 
     //cache stall - cache is busy
     logic cacheStall;
-    assign cacheStall = MemEnableM & ~MemReadyM; //cache is not ready
+    assign cacheStall = MemEnableM & ~MemReadyM;
     
-    //combine stalls - no delayed logic, accept simultaneous advancement
+    //combine stalls
     assign StallF = lwStall | cacheStall;
     assign StallD = lwStall | cacheStall;
-    assign StallE = cacheStall;  //also stall E during cache operations
+    assign StallE = cacheStall;
     assign StallM = cacheStall;
 
-    //flush when a branch is taken or load creates a bubble (cache stalls don't flush)
-    assign FlushD = PCSrcE;
-    assign FlushE = (lwStall & ~cacheStall) | PCSrcE;  //shouldnt flush E on cache stall or when both lw and cache stall
+    //flush when a branch is taken or load creates a bubble (cache stalls don't flush)  
+    assign FlushD = PCSrcE;  
+    assign FlushE = (lwStall & ~cacheStall) | (PCSrcE & ~JumpE);
     
 endmodule

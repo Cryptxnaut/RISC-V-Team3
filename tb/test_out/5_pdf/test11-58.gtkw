@@ -1,0 +1,53 @@
+[*]
+[*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
+[*] Thu Dec 11 11:58:02 2025
+[*]
+[dumpfile] "/home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/test_out/5_pdf/waveform.vcd"
+[dumpfile_mtime] "Thu Dec 11 11:26:03 2025"
+[dumpfile_size] 726801464
+[savefile] "/home/jai/Documents/RISC-V-RV32I/RISC-V-Team3/tb/test_out/5_pdf/test11-58.gtkw"
+[timestart] 508
+[size] 1908 1095
+[pos] -280 1
+*-2.000000 788 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] TOP.
+[treeopen] TOP.top.
+[treeopen] TOP.top.cpu.
+[treeopen] TOP.top.cpu.u_decode.
+[treeopen] TOP.top.cpu.u_execute.
+[sst_width] 214
+[signals_width] 126
+[sst_expanded] 1
+[sst_vpaned_height] 326
+@28
+TOP.clk
+@22
+TOP.top.cpu.u_fetch.pc_inst.PC[31:0]
+TOP.top.cpu.PCE[31:0]
+TOP.top.cpu.InstrD[31:0]
+@200
+-
+@28
+TOP.top.cpu.u_execute.BranchE
+TOP.top.cpu.u_execute.BranchIsNE_E
+@25
+TOP.top.cpu.u_execute.SrcAE[31:0]
+TOP.top.cpu.u_execute.SrcBE[31:0]
+@28
+TOP.top.cpu.u_execute.ZeroE
+TOP.top.cpu.u_execute.branchTakenE
+TOP.top.cpu.PCSrcE
+@200
+-
+@28
+TOP.top.cpu.u_hazard.FlushD
+TOP.top.cpu.u_hazard.FlushE
+TOP.top.cpu.u_hazard.StallF
+TOP.top.cpu.u_hazard.StallD
+@200
+-
+@22
++{RF_t1} TOP.top.cpu.u_decode.RF.regFile[6][31:0]
++{Fr_a4} TOP.top.cpu.u_decode.RF.regFile[14][31:0]
+[pattern_trace] 1
+[pattern_trace] 0

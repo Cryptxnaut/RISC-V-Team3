@@ -1,6 +1,10 @@
 #pragma once
 
 #include <utility>
+#include <fstream>
+#include <sstream>
+#include <iostream>
+#include <string>
 
 #include "Vdut.h"
 #include "verilated.h"
@@ -19,14 +23,29 @@ public:
         ticks_ = 0;
     }
 
-    void setupTest(const std::string &name)
-    {
-        name_ = name;
-        // Assemble the program  
-        std::ignore = system(("./assemble.sh asm/" + name_ + ".s ../rtl/control_unit/program.mem").c_str());
-        // Create default empty file for data memory
-        std::ignore = system("touch data.hex");
-    }
+    void setupTest(const std::string &name) {
+    name_ = name;
+    
+    // Assemble the program - creates test_out/name/program.hex
+    std::string cmd = "./assemble.sh asm/" + name_ + ".s";
+    std::ignore = system(cmd.c_str());
+    
+    // ====== CRITICAL: COPY TO CURRENT DIRECTORY ======
+    // Copy program.hex to where CPU expects it
+    std::string copy_cmd = "cp test_out/" + name_ + "/program.hex .";
+    std::ignore = system(copy_cmd.c_str());
+    
+    // Create empty data.hex (or copy if exists)
+    copy_cmd = "cp test_out/" + name_ + "/data.hex . 2>/dev/null || touch data.hex";
+    std::ignore = system(copy_cmd.c_str());
+
+        // Always reset reg_file.mem before simulation
+    std::ignore = system("echo \"Generating clean reg_file.mem...\"");
+    std::ignore = system("printf \"%032x\\n%.0s\" 0 {32} > reg_file.mem");
+
+
+    
+}
 
     // CPU instantiated outside of SetUp to allow for correct
     // program to be assembled and loaded into instruction memory
@@ -43,6 +62,7 @@ public:
         // Initialise inputs
         top_->clk = 1;
         top_->rst = 1;
+        top_->trigger = 0;
         runSimulation(10);  // Process reset
         top_->rst = 0;
     }
@@ -78,16 +98,14 @@ public:
         if (tfp_) delete tfp_;
         delete context_;
 
-        // Save data memory files to test_out directory
-        std::ignore = system(("mv data.hex test_out/" + name_ + "/data.hex 2>/dev/null || true").c_str());
-        // Copy program.mem for reference
-        std::ignore = system(("cp ../rtl/control_unit/program.mem test_out/" + name_ + "/program.mem 2>/dev/null || true").c_str());
+        // Save data and program memory files to test_out directory
+        std::ignore = system(("mv data.hex test_out/" + name_ + "/data.hex").c_str());
+        std::ignore = system(("mv program.hex test_out/" + name_ + "/program.hex").c_str());
     }
 
-    void setData(const std::string &data_file)
-    {
-        // Fill data.hex with program data
-        std::ignore = system(("cp " + data_file + " data.hex").c_str());
+    void setData(const std::string &data_file) {
+        // Copy data file directly (already in correct format with padding)
+        std::ignore = system(("cp tests/" + data_file + " data.hex").c_str());
     }
 
 protected:

@@ -36,16 +36,6 @@ module top_memory #(
     logic [DATA_WIDTH-1:0] ReadDataM;
     logic MemEnableM;
     
-    // Debug memory stage
-    integer m_cycle = 0;
-    always @(posedge clk) begin
-        if(m_cycle < 50 && (MemWriteM || ResultSrcM[0])) begin
-            $display("[CYC%02d M] Rd=x%d addr=0x%h ready=%b stall=%b", 
-                     m_cycle, RdM, ALUResultM_M, MemReadyM, StallM);
-        end
-        m_cycle <= m_cycle + 1;
-    end
-
     assign ALUResultM_E = ALUResultM_M;
     assign RdM_hu = RdM;  //missing RdM_hu logic
     assign RegWriteM_hu = RegWriteM;
@@ -63,6 +53,7 @@ module top_memory #(
         .MemWriteM(mem_we & mem_req), //write only when cache req
         .ALUResultM(mem_addr),
         .WriteDataM(mem_wdata),
+        .byte_en(mem_byte_en),
         .ReadDataM(mem_rdata)
     );
 

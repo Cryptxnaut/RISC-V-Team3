@@ -17,8 +17,7 @@ module F_D #(
     always_ff @(posedge clk) begin
         if (clr) begin
             InstrD <= 32'h00000013;  //ADDI x0, x0, 0 (NOP)
-            PCPlus4D <= 32'b0;
-            PCD <= 32'b0;
+            // Don't update PC/PCPlus4 - keep old values for instruction moving from D to E
         end
         else if (en) begin
             InstrD <= InstrF;
@@ -26,4 +25,5 @@ module F_D #(
             PCPlus4D <= PCPlus4F;
         end
     end
+    
 endmodule

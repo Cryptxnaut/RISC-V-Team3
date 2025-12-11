@@ -14,6 +14,7 @@ module data_mem #(
     input logic MemWriteM,
     input logic [ADDRESS_WIDTH-1:0] ALUResultM,
     input logic [DATA_WIDTH-1:0] WriteDataM,
+    input logic [3:0] byte_en,
     output logic [DATA_WIDTH-1:0] ReadDataM
 );
 
@@ -46,14 +47,13 @@ module data_mem #(
         };
     end
 
-    // STORE LOGIC - write full word
-    // Cache handles byte enables, so we always write all 4 bytes here
+    // STORE LOGIC - respect byte enables
     always_ff @(posedge clk) begin
         if (MemWriteM) begin
-            mem[addr]    <= WriteDataM[7:0];
-            mem[addr+1]   <= WriteDataM[15:8];
-            mem[addr+2]   <= WriteDataM[23:16];
-            mem[addr+3]   <= WriteDataM[31:24];
+            if (byte_en[0]) mem[addr]    <= WriteDataM[7:0];
+            if (byte_en[1]) mem[addr+1]  <= WriteDataM[15:8];
+            if (byte_en[2]) mem[addr+2]  <= WriteDataM[23:16];
+            if (byte_en[3]) mem[addr+3]  <= WriteDataM[31:24];
         end
     end
     

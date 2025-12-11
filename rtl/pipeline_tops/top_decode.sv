@@ -39,6 +39,8 @@ module top_decode #(
     output logic                     JumpE,
     output logic                     BranchE,
     output logic                     BranchIsNE_E, //needed for beq vs bne
+    output logic                     BranchD, //branch in decode stage for hazard detection
+    output logic                     JumpD,   //jump in decode stage for hazard detection
     output logic [2:0]               ALUControlE,
     output logic                     ALUSrcE,
     output logic [3:0]               ByteEnE, //added
@@ -56,9 +58,9 @@ module top_decode #(
     logic [2:0]  ALUControlD;
     logic [1:0]  ResultSrcD_full;
     logic        MemWriteD;
-    logic        BranchD;
+    // BranchD and JumpD are output signals (declared in module ports)
     logic        BranchIsNE_D; // 1 = BNE, 0 = BEQ
-    logic        JumpD;
+    
     logic [3:0]  ByteEnD; //
 
     // Data path signals
@@ -115,7 +117,7 @@ module top_decode #(
         .DATA_WIDTH    (DATA_WIDTH)
     ) D_E_reg (
         .clk        (clk),
-        .clr        (FlushE),
+        .clr        (FlushE),  //flush for load hazards and branches
         .en         (~StallD),  //advance when Decode not stalled
 
         .Rs1D       (Rs1D),

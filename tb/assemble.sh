@@ -27,11 +27,11 @@ BASE=$(basename "$INPUT" .s)
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
 
 # If user provides OUTPUT, use it.
-# Otherwise default to the old behavior (project/program.hex)
+# Otherwise default to tb/program.hex for verification
 if [[ -n "$2" ]]; then
     OUT_HEX="$2"
 else
-    OUT_HEX="$SCRIPT_DIR/../program.hex"
+    OUT_HEX="$SCRIPT_DIR/program.hex"
 fi
 
 # Always create a test_out folder for disassembly + logs

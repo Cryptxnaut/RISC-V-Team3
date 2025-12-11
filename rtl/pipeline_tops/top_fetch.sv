@@ -39,10 +39,10 @@ module top_fetch #(
     F_D #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH(DATA_WIDTH)
-    ) F_D_inst (
+    ) F_D_reg (
         .clk(clk),
         .clr(FlushD),
-        .en(~StallD),
+        .en(~StallF),
         .InstrF(InstrF),
         .PCF(PCF),
         .PCPlus4F(PCPlus4F),
