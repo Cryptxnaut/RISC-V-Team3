@@ -1,47 +1,60 @@
 #!/bin/bash
 
-# Usage: ./assemble.sh <file.s>
 
-# Default vars
-SCRIPT_DIR=$(dirname "$(realpath "$0")")
-output_file="$SCRIPT_DIR/program.hex"
+set -e  # Stop on any error
 
-# Handle terminal arguments
-if [[ $# -eq 0 ]]; then
-    echo "Usage: ./assemble.sh <file.s>"
-    exit 1
+# Delete 
+rm -rf test_out
+# Always create a test_out folder for disassembly + logs
+LOG_DIR="$SCRIPT_DIR/test_out/$BASE"
+mkdir -p "$LOG_DIR"
+
+echo "=== ASSEMBLING $INPUT ==="
+echo "Output HEX will be: $OUT_HEX"
+
+# ----------------------------------------------------------------------
+# 1. Assemble → a.out
+# ----------------------------------------------------------------------
+riscv64-unknown-elf-as -march=rv32im -mabi=ilp32 -o a.out "$INPUT"
+
+# ----------------------------------------------------------------------
+# 2. Link at address 0x00000000
+# ----------------------------------------------------------------------
+riscv64-unknown-elf-ld -m elf32lriscv \
+    -Ttext=0x00000000 \
+    -o a.out.reloc a.out
+
+
+riscv64-unknown-elf-objcopy -O binary -j .text a.out.reloc a.bin
+
+riscv64-unknown-elf-objdump -d -M numeric a.out.reloc \
+    > "$LOG_DIR/program.dis"
+
+
+echo "Generating hex..."
+
+if command -v xxd >/dev/null; then
+    xxd -p -c 4 a.bin \
+        | sed 's/\(..\)\(..\)\(..\)\(..\)/\4\3\2\1/' \
+        > "$OUT_HEX"
+else
+    od -v -An -t x1 a.bin \
+        | tr -d '\n ' \
+        | sed 's/.\{8\}/&\n/g' \
+        | sed 's/\(..\)\(..\)\(..\)\(..\)/\4\3\2\1/' \
+        > "$OUT_HEX"
 fi
 
-input_file=$1
-basename=$(basename "$input_file" | sed 's/\.[^.]*$//')
-parent=$(dirname "$input_file")
-file_extension="${input_file##*.}"
-LOG_DIR="$SCRIPT_DIR/test_out/$basename"
 
-# Create output directory for disassembly, hex and waveforms
-mkdir -p $LOG_DIR
+cp "$OUT_HEX" "$LOG_DIR/program.hex"
 
-riscv64-unknown-elf-as -R -march=rv32im -mabi=ilp32 \
-                        -o "a.out" "$input_file"
 
-riscv64-unknown-elf-ld -melf32lriscv \
-                        -e 0xBFC00000 \
-                        -Ttext 0xBFC00000 \
-                        -o "a.out.reloc" "a.out"
 
-riscv64-unknown-elf-objcopy -O binary \
-                            -j .text "a.out.reloc" "a.bin"
+rm -f a.out a.out.reloc a.bin
 
-rm *dis 2>/dev/null
-
-# This generates a disassembly file
-# Memory in wrong place, but makes it easier to read (should be main = 0xbfc00000)
-riscv64-unknown-elf-objdump -f -d --source -m riscv \
-                            a.out.reloc > ${LOG_DIR}/program.dis
-
-# Formats into a hex file
-od -v -An -t x1 "a.bin" | tr -s '\n' | awk '{$1=$1};1' > "${output_file}"
-
-rm "a.out.reloc"
-rm "a.out"
-rm "a.bin"
+echo "=== DONE ==="
+echo "Wrote HEX file to: $OUT_HEX"
+echo "Also copied to:   $LOG_DIR/program.hex"
+echo "Instruction count: $(wc -l < "$OUT_HEX")"
+echo "First 5 instructions:"
+head -5 "$OUT_HEX"
