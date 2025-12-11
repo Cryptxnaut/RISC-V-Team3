@@ -116,8 +116,10 @@ A downside of pipelining is it introduces data and control hazards, which is why
 ## Verification Programs
 **F1 Lights:** 
 
-**PDF function:**
-![Gaussian PDF](references/docs/videos/vbuddyGaussianPDF.mov)
+
+**PDF function Gaussian:**
+https://github.com/user-attachments/assets/9d2a78a5-10fd-4407-b089-c8572a584584
+
 
 ## Potential Future Improvements
 
