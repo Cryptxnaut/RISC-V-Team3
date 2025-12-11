@@ -18,7 +18,7 @@ ALUsrc – chooses ALU second operand (register or immediate).
 So can execute instructions that only read/write registers or use immediate values.
 But cannot load from or store to memory, because there’s no data memory.
 */
-
+/*
 module top #(
     parameter ADDRESS_WIDTH = 5,
     parameter DATA_WIDTH    = 32,
@@ -139,3 +139,4 @@ module top #(
     );
 
 endmodule
+*/

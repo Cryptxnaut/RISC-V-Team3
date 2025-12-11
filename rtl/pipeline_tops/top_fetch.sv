@@ -12,12 +12,16 @@ module top_fetch #(
 
     output logic [ADDRESS_WIDTH-1:0] InstrD,
     output logic [DATA_WIDTH-1:0] PCD,
-    output logic [DATA_WIDTH-1:0] PCPlus4D  //added in appropriate bit lengths
+    output logic [DATA_WIDTH-1:0] PCPlus4D,  //added in appropriate bit lengths
+
+    output logic [ADDRESS_WIDTH-1:0] PCF,
+    output logic [31:0] InstrF
 );
 
-    logic [DATA_WIDTH - 1:0] InstrF;
-    logic [DATA_WIDTH - 1:0] PCF;
+    //logic [DATA_WIDTH - 1:0] InstrF;
+    //logic [DATA_WIDTH - 1:0] PCF;
     logic [DATA_WIDTH - 1:0] PCPlus4F;
+
 
     pc #(
         .DATA_WIDTH(DATA_WIDTH)

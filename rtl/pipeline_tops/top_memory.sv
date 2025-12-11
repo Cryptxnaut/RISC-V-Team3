@@ -15,6 +15,7 @@ module top_memory #(
     input logic RegWriteM,
     input logic [1:0] ResultSrcM,
     input logic MemWriteM,
+    input logic [2:0] MemOpM,
 
     output logic [ADDRESS_WIDTH-1:0] ALUResultM_E,
     output logic [DATA_WIDTH-1:0] ALUResultW,  //changed bit length
@@ -42,6 +43,7 @@ module top_memory #(
     ) data_mem_inst (
         .clk(clk),
         .MemWriteM(MemWriteM),
+        .MemOpM   (MemOpM),
         .ALUResultM(ALUResultM_M),
         .WriteDataM(WriteDataM),
         .ReadDataM(ReadDataM)

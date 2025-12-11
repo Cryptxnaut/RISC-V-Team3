@@ -1,9 +1,10 @@
-module top_top #(
+module top #(
     parameter ADDRESS_WIDTH = 32,
     parameter DATA_WIDTH    = 32
 ) (
     input  logic                  clk,
     input  logic                  rst,
+    input logic                   trigger,
     output logic [DATA_WIDTH-1:0] a0
 );
 
@@ -26,6 +27,7 @@ module top_top #(
     logic                   RegWriteE;
     logic [1:0]             ResultSrcE;
     logic                   MemWriteE;
+    logic [2:0]             MemOpE;
     logic                   JumpE, BranchE;
     logic                   BranchIsNE_E;
     logic [2:0]             ALUControlE;
@@ -38,6 +40,7 @@ module top_top #(
     logic                   RegWriteM;
     logic [1:0]             ResultSrcM;
     logic                   MemWriteM;
+    logic [2:0]             MemOpM;
     logic [ADDRESS_WIDTH-1:0] ALUResultM_M;
     logic [DATA_WIDTH-1:0]  WriteDataM;
     logic [4:0]             RdM;
@@ -62,6 +65,29 @@ module top_top #(
     logic [4:0]             RdW_out;
     logic [DATA_WIDTH-1:0]  ResultW;
 
+// ================================================================
+// Debug print: shows PC and instruction every cycle
+// ================================================================
+// Debug cycle counter (local to top only)
+integer debug_cycle = 0;
+
+always_ff @(posedge clk) begin
+    if (rst) begin
+        debug_cycle <= 0;
+    end else begin
+        debug_cycle <= debug_cycle + 1;
+    end
+end
+
+
+always_ff @(posedge clk) begin
+    if (debug_cycle < 20) begin
+        $display("[TOP DEBUG] cycle=%0t | PCF = 0x%08h | InstrF = 0x%08h | RegWriteW=%0d | RdW=%0d | ResultW=0x%08h",
+                  $time, u_fetch.PCF, u_fetch.InstrF, RegWriteW_out, RdW_out, ResultW);
+    end
+end
+
+
 
     // Fetch stage
     top_fetch #(
@@ -79,7 +105,10 @@ module top_top #(
 
         .InstrD    (InstrD),
         .PCD       (PCD),
-        .PCPlus4D  (PCPlus4D)
+        .PCPlus4D  (PCPlus4D),
+
+        .PCF(),
+        .InstrF()
     );
 
 
@@ -102,7 +131,7 @@ module top_top #(
         .Rs1D       (Rs1D),
         .Rs2D       (Rs2D),
         .RdD        (RdD),
-        .ResultSrcD_isLoad(),      // currently unused, can ignore
+        //.ResultSrcD_isLoad(),      // currently unused, can ignore
         .Rs1E       (Rs1E),
         .Rs2E       (Rs2E),
         .RD1E       (RD1E),
@@ -114,6 +143,7 @@ module top_top #(
         .RegWriteE  (RegWriteE),
         .ResultSrcE (ResultSrcE),
         .MemWriteE  (MemWriteE),
+        .MemOpE     (MemOpE),
         .JumpE      (JumpE),
         .BranchE    (BranchE),
         .BranchIsNE_E(BranchIsNE_E),
@@ -137,6 +167,7 @@ module top_top #(
         .RegWriteE      (RegWriteE),
         .ResultSrcE     (ResultSrcE),
         .MemWriteE      (MemWriteE),
+        .MemOpE         (MemOpE),
         .JumpE          (JumpE),
         .BranchE        (BranchE),
         .BranchIsNE_E   (BranchIsNE_E),
@@ -164,6 +195,7 @@ module top_top #(
         .RegWriteM      (RegWriteM),
         .ResultSrcM     (ResultSrcM),
         .MemWriteM      (MemWriteM),
+        .MemOpM         (MemOpM),
         .ALUResultM_M   (ALUResultM_M),
         .WriteDataM     (WriteDataM),
         .RdM            (RdM),
@@ -192,6 +224,7 @@ module top_top #(
         .RegWriteM   (RegWriteM),
         .ResultSrcM  (ResultSrcM),
         .MemWriteM   (MemWriteM),
+        .MemOpM      (MemOpM),
 
 
         .ALUResultM_E(ALUResultM_E),
@@ -210,7 +243,7 @@ module top_top #(
 
     top_writeback #(
         .DATA_WIDTH (DATA_WIDTH),
-        .WRITE_WIDTH(5)
+        .REG_ADDR_W(5)  // name changed?
     ) u_writeback (
         .RegWriteW   (RegWriteW),
         .ResultSrcW  (ResultSrcW),

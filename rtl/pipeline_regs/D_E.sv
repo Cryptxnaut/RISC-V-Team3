@@ -19,6 +19,7 @@ module D_E #(
     input logic RegWriteD,
     input logic [1:0] ResultSrcD,  //changed bit length
     input logic MemWriteD,
+    input logic [2:0] MemOpD,
     input logic JumpD,
     input logic BranchD,
     input  logic BranchIsNE_D,
@@ -37,6 +38,7 @@ module D_E #(
     output logic RegWriteE,
     output logic [1:0] ResultSrcE,  //changed bit length
     output logic MemWriteE,
+    output logic [2:0] MemOpE,
     output logic JumpE,
     output logic BranchE,
     output logic BranchIsNE_E,
@@ -58,6 +60,7 @@ module D_E #(
             RegWriteE <= 1'b0;
             ResultSrcE <= 2'b00;  //changed bit length
             MemWriteE <= 1'b0;
+            MemOpE <= 2'b00;
             JumpE <= 1'b0;
             BranchE <= 1'b0;
             BranchIsNE_E <= 1'b0;
@@ -77,6 +80,7 @@ module D_E #(
             RegWriteE <= 1'b0;
             ResultSrcE <= 2'b00;  //changed bit length
             MemWriteE <= 1'b0;
+            MemOpE <= 2'b00;
             JumpE <= 1'b0;
             BranchE <= 1'b0;
             BranchIsNE_E <= 1'b0;
@@ -96,6 +100,7 @@ module D_E #(
             RegWriteE <= RegWriteD;
             ResultSrcE <= ResultSrcD;
             MemWriteE <= MemWriteD;
+            MemOpE <= MemOpD;
             JumpE <= JumpD;
             BranchE <= BranchD;
             BranchIsNE_E <= BranchIsNE_D;

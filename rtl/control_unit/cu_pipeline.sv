@@ -1,17 +1,21 @@
 module cu_pipeline (
-    input  logic [6:0] opcode,   // instr[6:0]
-    input  logic [2:0] funct3,   // instr[14:12]
-    input  logic [6:0] funct7,   // instr[31:25]
+    input  logic [6:0] opcode,
+    input  logic [2:0] funct3,
+    input  logic [6:0] funct7,
 
-    output logic       RegWrite,
-    output logic       ALUSrc,
-    output logic [1:0] ImmSrc,    
-    output logic [2:0] ALUctrl,
-    output logic [1:0] ResultSrc,
-    output logic       MemWrite,
-    output logic       Branch,
-    output logic       Jump,
-    output logic       BranchIsNE // output added to indicate BNE instruction
+    output logic        RegWrite,
+    output logic        ALUSrc,
+    output logic [1:0]  ImmSrc,
+    output logic [2:0]  ALUctrl,
+    output logic [1:0]  ResultSrc,
+    output logic        MemWrite,
+    output logic [2:0]  MemOp,
+    output logic        Branch,
+    output logic        BranchIsNE,
+    output logic        Jump,
+    output logic        JALR,
+    output logic        UsePC,
+    output logic        UseZero
 );
 
     localparam OP_LUI      = 7'b0110111;
@@ -25,67 +29,70 @@ module cu_pipeline (
     localparam OP_OP       = 7'b0110011;
 
     always_comb begin
-        
-        // Default control values
+        // Default values
         RegWrite   = 0;
         ALUSrc     = 0;
         ImmSrc     = 2'b00;
         ALUctrl    = 3'b000;
         ResultSrc  = 2'b00;
         MemWrite   = 0;
+        MemOp      = 3'b010; // default = word
         Branch     = 0;
-        Jump       = 0;
         BranchIsNE = 0;
+        Jump       = 0;
+        JALR       = 0;
+        UsePC      = 0;
+        UseZero    = 0;
 
         unique case (opcode)
 
-            // LOAD
+            // -------------------------
+            //        LOAD
+            // -------------------------
             OP_LOAD: begin
                 RegWrite  = 1;
                 ALUSrc    = 1;
-                ImmSrc    = 2'b00;
-                ALUctrl   = 3'b000;
-                ResultSrc = 2'b01;
+                ImmSrc    = 2'b00;       // I-type
+                ALUctrl   = 3'b000;      // ADD
+                ResultSrc = 2'b01;       // load data
+                MemOp     = funct3;      // LB/LH/LW/LBU/LHU
             end
 
-            // STORE
+            // -------------------------
+            //        STORE
+            // -------------------------
             OP_STORE: begin
                 ALUSrc    = 1;
-                ImmSrc    = 2'b01;
-                ALUctrl   = 3'b000;
+                ImmSrc    = 2'b01;       // S-type
+                ALUctrl   = 3'b000;      // ADD
                 MemWrite  = 1;
+                MemOp     = funct3;      // SB/SH/SW
             end
 
-            // BRANCH
+            // -------------------------
+            //        BRANCH
+            // -------------------------
             OP_BRANCH: begin
-                ALUSrc    = 0;
                 ImmSrc    = 2'b10;       // B-type
-                ALUctrl   = 3'b001;      // SUB used for comparison
+                ALUctrl   = 3'b001;      // SUB
                 Branch    = 1;
 
-                unique case (funct3)
-                    3'b000: begin
-                        // BEQ
-                        BranchIsNE = 0;  // branch if ZeroE == 1
-                    end
-                    3'b001: begin
-                        // BNE
-                        BranchIsNE = 1;  // branch if ZeroE == 0
-                    end
-                    default: begin
-                        BranchIsNE = 0;
-                    end
+                case (funct3)
+                    3'b000: BranchIsNE = 0; // BEQ
+                    3'b001: BranchIsNE = 1; // BNE
+                    default: BranchIsNE = 0;
                 endcase
             end
 
-
-            // I-TYPE ALU
+            // -------------------------
+            //      I-TYPE ALU
+            // -------------------------
             OP_OPIMM: begin
                 RegWrite = 1;
                 ALUSrc   = 1;
                 ImmSrc   = 2'b00;
 
-                unique case (funct3)
+                case (funct3)
                     3'b000: ALUctrl = 3'b000; // ADDI
                     3'b111: ALUctrl = 3'b010; // ANDI
                     3'b110: ALUctrl = 3'b011; // ORI
@@ -94,11 +101,13 @@ module cu_pipeline (
                 endcase
             end
 
-            // R-TYPE ALU
+            // -------------------------
+            //      R-TYPE ALU
+            // -------------------------
             OP_OP: begin
                 RegWrite = 1;
 
-                unique case ({funct7[5], funct3})
+                case ({funct7[5], funct3})
                     4'b0_000: ALUctrl = 3'b000; // ADD
                     4'b1_000: ALUctrl = 3'b001; // SUB
                     4'b0_111: ALUctrl = 3'b010; // AND
@@ -108,37 +117,49 @@ module cu_pipeline (
                 endcase
             end
 
-            // JAL
+            // -------------------------
+            //          JAL
+            // -------------------------
             OP_JAL: begin
                 RegWrite  = 1;
-                ImmSrc    = 2'b11;  // J-type
-                ResultSrc = 2'b10;  // PC+4
+                ImmSrc    = 2'b11;      // J-type
+                ResultSrc = 2'b10;      // PC+4
                 Jump      = 1;
             end
 
-            // JALR
+            // -------------------------
+            //          JALR
+            // -------------------------
             OP_JALR: begin
                 RegWrite  = 1;
                 ALUSrc    = 1;
-                ImmSrc    = 2'b00;
-                ResultSrc = 2'b10; 
+                ImmSrc    = 2'b00;      // I-type
                 ALUctrl   = 3'b000;
+                ResultSrc = 2'b10;      // PC+4
                 Jump      = 1;
+                JALR      = 1;
             end
 
-            // LUI
+            // -------------------------
+            //           LUI
+            // -------------------------
             OP_LUI: begin
                 RegWrite = 1;
-                ImmSrc   = 2'b11;
+                ALUSrc   = 1;
+                ImmSrc   = 2'b11;        // U-type
                 ALUctrl  = 3'b000;
+                UseZero  = 1;
             end
 
-            // AUIPC
+            // -------------------------
+            //          AUIPC
+            // -------------------------
             OP_AUIPC: begin
                 RegWrite = 1;
                 ALUSrc   = 1;
-                ImmSrc   = 2'b11;
+                ImmSrc   = 2'b11;        // U-type
                 ALUctrl  = 3'b000;
+                UsePC    = 1;
             end
 
         endcase

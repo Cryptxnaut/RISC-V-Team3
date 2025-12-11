@@ -1,5 +1,5 @@
 module instr_mem #(
-    parameter INIT_FILE  = "../rtl/control_unit/program.mem" // very careful with this path here!!!
+    parameter INIT_FILE  = "../rtl/control_unit/program.hex" // very careful with this path here!!!
 ) (
     input  logic [31:0] A,     // PC address from the Program Counter
     output logic [31:0] RD     // 32-bit instruction output

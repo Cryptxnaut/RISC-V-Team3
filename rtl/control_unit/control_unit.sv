@@ -10,7 +10,11 @@ module control_unit (
     output logic       PCSrc,
     output logic [2:0] ALUctrl,
     output logic [1:0] ResultSrc, // 00=ALU, 01=LoadData, 10=PC+4
-    output logic       MemWrite
+    output logic       MemWrite,
+    output logic [2:0] MemOp,
+    output logic UsePC, //for AUIPC instruction
+    output logic UseZero, //for LUI instruction
+    output logic JALR
 );
 
     localparam OP_LUI      = 7'b0110111;
@@ -32,6 +36,10 @@ module control_unit (
         ALUctrl    = 3'b000;
         ResultSrc  = 2'b00;
         MemWrite   = 1'b0;
+        MemOp      = 3'b000;
+        UsePC = 1'b0;
+        UseZero = 1'b0;
+        JALR = 1'b0;
 
         unique case (opcode)
 
@@ -44,6 +52,7 @@ module control_unit (
                 ResultSrc = 2'b01;    // from memory
                 MemWrite  = 1'b0;
                 PCSrc     = 1'b0;
+                MemOp = funct3;       //LB/LH/LBU/LHU/LW
             end
 
             // Stores
@@ -55,6 +64,7 @@ module control_unit (
                 MemWrite  = 1'b1;     // write memory
                 ResultSrc = 2'b00;
                 PCSrc     = 1'b0;
+                MemOp = funct3;       //SB/SH/SW...
             end
 
             // Branches
@@ -127,6 +137,7 @@ module control_unit (
                 ResultSrc = 2'b10;   // PC+4
                 ALUctrl   = 3'b000;  // rs1 + imm
                 PCSrc     = 1'b1;    // always jump
+                JALR = 1'b1;
             end
 
             OP_LUI: begin
@@ -135,6 +146,7 @@ module control_unit (
                 ImmSrc    = 2'b11;   // U-type
                 ALUctrl   = 3'b000;  // pass imm via ADD
                 ResultSrc = 2'b00;
+                UseZero = 1'b1;
             end
 
             OP_AUIPC: begin
@@ -142,7 +154,7 @@ module control_unit (
                 ALUSrc    = 1'b1;
                 ImmSrc    = 2'b11;   // U-type
                 ALUctrl   = 3'b000;  // PC + imm
-                ResultSrc = 2'b00;
+                UsePC = 1'b1;
             end
 
 

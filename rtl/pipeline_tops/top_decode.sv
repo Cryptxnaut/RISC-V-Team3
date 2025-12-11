@@ -20,7 +20,7 @@ module top_decode #(
     output logic [REG_ADDR_W-1:0]    Rs1D,
     output logic [REG_ADDR_W-1:0]    Rs2D,
     output logic [REG_ADDR_W-1:0]    RdD,
-    output logic                     ResultSrcD_isLoad,  //don't think this is needed?
+    //output logic                     ResultSrcD_isLoad,  //don't think this is needed?
 
     // Outputs to Execute stage
     output logic [REG_ADDR_W-1:0]    Rs1E,
@@ -35,6 +35,7 @@ module top_decode #(
     output logic                     RegWriteE,
     output logic [1:0]               ResultSrcE, //changed bit length
     output logic                     MemWriteE,
+    output logic [2:0]               MemOpE,
     output logic                     JumpE,
     output logic                     BranchE,
     output logic                     BranchIsNE_E, //needed for beq vs bne
@@ -54,9 +55,13 @@ module top_decode #(
     logic [2:0]  ALUControlD;
     logic [1:0]  ResultSrcD_full;
     logic        MemWriteD;
+    logic [2:0]  MemOpD;
     logic        BranchD;
     logic        BranchIsNE_D; // 1 = BNE, 0 = BEQ
     logic        JumpD;
+    logic        JALR;
+    logic        UsePC;
+    logic        UseZero;
 
     // Data path signals
     logic [DATA_WIDTH-1:0] RD1D;
@@ -64,7 +69,7 @@ module top_decode #(
     logic [DATA_WIDTH-1:0] ImmExtD;
 
     // Single-bit flag for hazard
-    assign ResultSrcD_isLoad = ResultSrcD_full[0];  //don't think this is needed?
+    //assign ResultSrcD_isLoad = ResultSrcD_full[0];  //don't think this is needed?
 
     cu_pipeline CU_D (
         .opcode    (InstrD[6:0]),
@@ -77,9 +82,13 @@ module top_decode #(
         .ALUctrl   (ALUControlD),
         .ResultSrc (ResultSrcD_full),
         .MemWrite  (MemWriteD),
+        .MemOp     (MemOpD),
         .Branch    (BranchD),
         .BranchIsNE(BranchIsNE_D), 
-        .Jump      (JumpD)
+        .Jump      (JumpD),
+        .JALR      (JALR),
+        .UsePC     (UsePC),
+        .UseZero   (UseZero)
     );
 
     reg_file #(
@@ -96,8 +105,8 @@ module top_decode #(
         .RD1  (RD1D),
         .RD2  (RD2D),
         .a0   (a0),
-        .a1   (),
-        .t1   ()
+        .a1   (a1),
+        .t1   (t1)
     );
 
     sign_extend EXT (
@@ -127,6 +136,7 @@ module top_decode #(
         .RegWriteD  (RegWriteD),
         .ResultSrcD (ResultSrcD_full), //changed from ResultSrcD_isLoad
         .MemWriteD  (MemWriteD),
+        .MemOpD     (MemOpD),
         .JumpD      (JumpD),
         .BranchD    (BranchD),
         .BranchIsNE_D(BranchIsNE_D),
@@ -145,6 +155,7 @@ module top_decode #(
         .RegWriteE  (RegWriteE),
         .ResultSrcE (ResultSrcE),
         .MemWriteE  (MemWriteE),
+        .MemOpE     (MemOpE),
         .JumpE      (JumpE),
         .BranchE    (BranchE),
         .BranchIsNE_E(BranchIsNE_E),
