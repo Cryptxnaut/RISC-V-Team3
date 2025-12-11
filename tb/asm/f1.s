@@ -32,8 +32,21 @@ seq_loop:
 seq_done:
     addi  a0,  zero, 0         # all lights off (S0)
     jal   ra, delay            # keep them off for one delay
+
+
+    # random_delay = (t2 & 0x3F) + 50   (range 50–113 cycles)
+    addi  t0, t2, 0            # t0 = previous countdown (changes each run)
+    andi  t0, t0, 0x3F         # keep lowest 6 bits (0–63)
+    addi  t0, t0, 50           # guarantee minimum 50-cycle delay
+
+rand_delay_loop:
+    addi  t0, t0, -1
+    bne   t0, zero, rand_delay_loop
+
     jalr  zero, 0(ra)          # return to main
 
+
+# Standard fixed delay routine
 delay:
     addi  t2,  zero, DELAY_COUNT
 
