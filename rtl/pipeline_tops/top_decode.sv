@@ -35,6 +35,7 @@ module top_decode #(
     output logic                     RegWriteE,
     output logic [1:0]               ResultSrcE, //changed bit length
     output logic                     MemWriteE,
+    output logic [2:0]               MemOpE,
     output logic                     JumpE,
     output logic                     BranchE,
     output logic                     BranchIsNE_E, //needed for beq vs bne
@@ -55,6 +56,7 @@ module top_decode #(
     logic [2:0]  ALUControlD;
     logic [1:0]  ResultSrcD_full;
     logic        MemWriteD;
+    logic [2:0]  MemOpD;
     logic        BranchD;
     logic        BranchIsNE_D; // 1 = BNE, 0 = BEQ
     logic        JumpD;
@@ -82,7 +84,8 @@ module top_decode #(
         .Branch    (BranchD),
         .BranchIsNE(BranchIsNE_D), 
         .Jump      (JumpD),
-        .Jalr       (JalrD)
+        .Jalr      (JalrD),
+        .MemOp     (MemOpD)
     );
 
     reg_file #(
@@ -130,6 +133,7 @@ module top_decode #(
         .RegWriteD  (RegWriteD),
         .ResultSrcD (ResultSrcD_full), //changed from ResultSrcD_isLoad
         .MemWriteD  (MemWriteD),
+        .MemOpD     (MemOpD),
         .JumpD      (JumpD),
         .BranchD    (BranchD),
         .BranchIsNE_D(BranchIsNE_D),
@@ -148,6 +152,7 @@ module top_decode #(
         .RegWriteE  (RegWriteE),
         .ResultSrcE (ResultSrcE),
         .MemWriteE  (MemWriteE),
+        .MemOpE     (MemOpE),
         .JumpE      (JumpE),
         .BranchE    (BranchE),
         .BranchIsNE_E(BranchIsNE_E),

@@ -26,6 +26,7 @@ module top_top #(
     logic                   RegWriteE;
     logic [1:0]             ResultSrcE;
     logic                   MemWriteE;
+    logic [2:0]             MemOpE;
     logic                   JumpE, BranchE;
     logic                   JalrE;
     logic                   BranchIsNE_E;
@@ -39,6 +40,7 @@ module top_top #(
     logic                   RegWriteM;
     logic [1:0]             ResultSrcM;
     logic                   MemWriteM;
+    logic [2:0]             MemOpM;
     logic [ADDRESS_WIDTH-1:0] ALUResultM_M;
     logic [DATA_WIDTH-1:0]  WriteDataM;
     logic [4:0]             RdM;
@@ -115,6 +117,7 @@ module top_top #(
         .RegWriteE  (RegWriteE),
         .ResultSrcE (ResultSrcE),
         .MemWriteE  (MemWriteE),
+        .MemOpE     (MemOpE),
         .JumpE      (JumpE),
         .JalrE      (JalrE),
         .BranchE    (BranchE),
@@ -139,6 +142,7 @@ module top_top #(
         .RegWriteE      (RegWriteE),
         .ResultSrcE     (ResultSrcE),
         .MemWriteE      (MemWriteE),
+        .MemOpE         (MemOpE),
         .JumpE          (JumpE),
         .JalrE          (JalrE),
         .BranchE        (BranchE),
@@ -167,6 +171,7 @@ module top_top #(
         .RegWriteM      (RegWriteM),
         .ResultSrcM     (ResultSrcM),
         .MemWriteM      (MemWriteM),
+        .MemOpM         (MemOpM),
         .ALUResultM_M   (ALUResultM_M),
         .WriteDataM     (WriteDataM),
         .RdM            (RdM),
@@ -195,6 +200,7 @@ module top_top #(
         .RegWriteM   (RegWriteM),
         .ResultSrcM  (ResultSrcM),
         .MemWriteM   (MemWriteM),
+        .MemOpM      (MemOpM),
 
 
         .ALUResultM_E(ALUResultM_E),

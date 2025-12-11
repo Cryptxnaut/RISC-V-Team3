@@ -9,6 +9,7 @@ module top_execute #(
     input logic RegWriteE,
     input logic [1:0] ResultSrcE,
     input logic MemWriteE,
+    input logic [2:0] MemOpE,
     input logic JumpE,
     input logic BranchE,
     input logic BranchIsNE_E,          // 1 = BNE, 0 = BEQ
@@ -36,6 +37,7 @@ module top_execute #(
     output logic RegWriteM,
     output logic [1:0] ResultSrcM,
     output logic MemWriteM,
+    output logic [2:0] MemOpM,
     output logic [ADDRESS_WIDTH-1:0] ALUResultM_M,  //changed bit length
     output logic [DATA_WIDTH-1:0] WriteDataM,
     output logic [WRITE_WIDTH-1:0] RdM,
@@ -119,6 +121,7 @@ module top_execute #(
         .RegWriteE(RegWriteE),
         .ResultSrcE(ResultSrcE),
         .MemWriteE(MemWriteE),
+        .MemOpE(MemOpE),
         .ALUResultE(ALUResultE),
         .WriteDataE(WriteDataE),
         .RdE(RdE),
@@ -127,6 +130,7 @@ module top_execute #(
         .RegWriteM(RegWriteM),
         .ResultSrcM(ResultSrcM),
         .MemWriteM(MemWriteM),
+        .MemOpM(MemOpM),
         .ALUResultM(ALUResultM_M),
         .WriteDataM(WriteDataM),
         .RdM(RdM),
