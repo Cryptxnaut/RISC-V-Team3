@@ -21,7 +21,7 @@ We decided to be extremely thourough with testing and verification for predicati
 ## CPU Schematic:
 Our full CPU design was based upon the Harris and Harris RISC-V architecture. Below is the diagram that was used as reference for our full design.
 
-
+![CPU Design](CPU_Diagram.png)
 
 
 ## Group details:
@@ -30,7 +30,7 @@ Our full CPU design was based upon the Harris and Harris RISC-V architecture. Be
 | Jai Vanketa      | 02031260 | **nlewxxs**  | nl621@imperial.ac.uk   &nbsp; &nbsp; &nbsp; &nbsp;   | [Nik's Statement](statements/Nik.md)
 | Xabat Eceiza Shen    | 02583557 | **Xabat06** | xe24@imperial.ac.uk     | [Xabat's Statement](statements/Xabat.md)
 | Vincent Bossard | 02628329 | **TheHappyLife321!** | bossardv@gmail.com | [Vincent's Statement](statements/Vincent.md)
-| Aarush Leekah  | 01902185 | **elkouny**  | ahmedelkouny@hotmail.com  | [Ahmed's Statement](statements/Ahmed.md)
+| Aarush Leekha  | 01902185 | **Koolaroh**  | ahmedelkouny@hotmail.com  | [Ahmed's Statement](statements/Aarush.md)
 
 
 ## Work Split 
@@ -47,7 +47,7 @@ We also implemented scrum sprints into our project management, which demanded di
 | alu_top_tb.cpp & alu_top_testbench.h | | | x |
 | alusrc.sv | | | |
 | alusrc_tb.cpp & alusrc_testbench.h | | | x |
-| data_mem.sv | | | |
+| data_mem.sv | | | |p
 | data_mem_tb.cpp & data_mem_testbench.h | | | x|
 | reg_file.sv | | | |
 | reg_file_tb.cpp & reg_file_testbench.h | | | x|
@@ -57,39 +57,41 @@ We also implemented scrum sprints into our project management, which demanded di
 | FwdA_mux_tb.cpp & FwdA_mux_testbench.h | | |x |
 | FwdB_mux.sv | | | |
 | FwdB_mux_tb.cpp & FwdB_mux_testbench.h | | | x|
-| control_unit.sv | | | |
+| control_unit.sv | | | |x
 | control_unit_tb.cpp & control_unit_testbench.h | | |x |
-| cu_pipeline.sv | | | p|
+| cu_pipeline.sv | | | p|x
 | cu_pipeline_tb.cpp & cu_pipeline_testbench.h | | | |
+| instr_mem.sv | | | | x
 | pc.sv | | x | p|
 | pc_tb.cpp & pc_testbench.h | | |x |
 | pc_target.sv | | x | |
 | pc_target_tb.cpp & pc_target_testbench.h | | | x|
-| sign_extend.sv | | p | p|
+| sign_extend.sv | | p | p|x
 | sign_extend_tb.cpp & sign_extend_testbench.h | | p | x|
 | hazard.sv | | p | |
 | hazard_unit_tb.cpp & hazard_unit_testbench.h | | | x|
-| F_D.sv | | x | |
+| F_D.sv | | x | |p
 | F_D_tb.cpp & F_D_testbench.h | | x |x |
-| D_E.sv | | x | |
+| D_E.sv | | x | |p
 | D_E_tb.cpp & D_E_testbench.h | | x | x|
-| E_M.sv | | | |
+| E_M.sv | | | |p
 | E_M_tb.cpp & E_M_testbench.h | | x |x |
-| M_W.sv | | | |
+| M_W.sv | | | |p
 | M_W_tb.cpp & M_W_testbench.h | | x | x|
 | top_fetch.sv | | x | |
 | top_fetch_tb.cpp & top_fetch_testbench.h | | x | |
-| top_decode.sv | | | |
+| top_decode.sv | | | |x
 | top_decode_tb.cpp & top_decode_testbench.h | | x | |
-| top_execute.sv | | | |
+| top_execute.sv | | | |p
 | top_execute_tb.cpp & top_execute_testbench.h | | x | |
-| top_memory.sv | | x | |
+| top_memory.sv | | x | |p
 | top_memory_tb.cpp & top_memory_testbench.h | | x | |
-| top_writeback.sv | | | |
+| top_writeback.sv | | | |x
 | top_writeback_tb.cpp & top_writeback_testbench.h | | x | |
 | top.sv (single_cycle cpu)| | x | |
 | top_tb.cpp & top_testbench.h| | | |
-| top_top.sv (pipelined cpu)| | x | |
+| top_top.sv (pipelined cpu)| | p | |p
+| F1Assembly.s | | | | x
 
 LEGEND :       `x` = full responsibility;  `p` = partial contribution; 
 
@@ -118,12 +120,23 @@ A downside of pipelining is it introduces data and control hazards, which is why
 
 **Cache:**
 
-## Verification Programs
+## Working Evidence
+
+
+
+### Videos
 **F1 Lights:** 
+
+<video width="600" controls>
+  <source src="references/docs/videos/vbuddy_f1Lights.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 
 **PDF function Gaussian:**
-<video src="references/docs/videos/vbuddyGaussianPDF.mov" width="640" height="480" controls preload="metadata">
+
+<video width="600" controls>
+  <source src="references/docs/videos/vbuddyGaussianPDF.mov">
   Your browser does not support the video tag.
 </video>
 
