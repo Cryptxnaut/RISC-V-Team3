@@ -283,7 +283,18 @@ In addition, as the hazard unit is a crucial part of the pipelined cpu, I discov
 
 ## Self-Reflection
 
-# What I learned
+### What I learned
 
-# Mistakes and Potential Improvements
+This project has been extremely worthwhile and I've learned a lot from it, both in a technical and a group-working standpoint. 
+
+There were various technical skills I developed and enhanced throughout the course of the project. First of all, learning SystemVerilog starting all the way from the basics up to being able to code with it freely and comfortably has been a great achievement. SystemVerilog is the is the industry standard language for developing complex digital electronics. Along with SystemVerilog, this project has taught me the building blocks of a cpu. These combined will surely be helpful in the workplace as a potential software or electronic engineer. 
+
+In addition, I have developed the ability to produce meaningful testbenches and debugging outputs to help me quickly pinpoint issues in a program. Another related aspect to this is how I noticed the real benefit behind coding one step at a time. Doing so allows for everything to be organized and easily trackable. These two skills grouped together will allow me to develop programs in a way that minimizes possible bugs and errors. 
+
+Furthermore, being required to use GitHub for this collaborative project has introduced me to something I have never used in the past. There were multiple issues we encountered on Git, such as being unable to merge due to conflicts, pushing into the incorrect branch, my VSCode (Visual Studio Code) account not being properly synced to GitHub, et cetera. However, what's important is how I learned from all of them and can now use GitHub and its commands better than ever.
+
+Moving onto the teamwork aspect of the project. Ensuring effective communication and everyone having equal contribution to the project was no easy task. By figuring out every member's preferred working style, we were able to fill in each other's weak parts with our strong parts, forming an ideal environment for growth in the group. Working in such a group has strengthened my ability to maximize output according to members' different work styles.
+
+### Mistakes and Potential Improvements
+
 
