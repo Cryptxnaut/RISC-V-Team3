@@ -128,10 +128,10 @@ A downside of pipelining is it introduces data and control hazards, which is why
 **F1 Lights:** 
 
 ### F1 Lights
-<[F1 Lights Video](https://github.com/Cryptxnaut/RISC-V-Team3/issues/85#issue-3721679905)>
+(https://github.com/Cryptxnaut/RISC-V-Team3/issues/85#issue-3721679905)
 
 ### PDF Function Gaussian:
-<[PDF Gaussian  Video](https://github.com/Cryptxnaut/RISC-V-Team3/issues/81#issue-3721342927)>
+(https://github.com/Cryptxnaut/RISC-V-Team3/issues/81#issue-3721342927)
 
 
 ## Potential Future Improvements
