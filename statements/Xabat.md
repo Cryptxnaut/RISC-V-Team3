@@ -20,7 +20,7 @@ It is also worth noting that the program counter increments by 4 since every ins
 
 In the single-cycle CPU, I had the increment and branch logic under the same module for simplicty. However, this had to be changed due to the pipelining stage implementation, where the program counter register and regular increment happen in the Fetch stage, while branching happens in the Execute stage. The program counter logic didn't need to be changed, except the subtle addition of the enable variable (en) to use as a Stall from the hazard unit. As a result, this is how the final code ended up looking like. (note the naming is slightly different across the modules)
 
-module pc:
+pc logic:
 ```sv
 //PC + 4
 assign PCPlus4 = PC + 32'd4;
@@ -39,7 +39,7 @@ always_ff @(posedge clk or posedge rst) begin
 end
 ```
 
-module pc_target:
+pc_target logic:
 ```sv
     always_comb begin
         PCTarget = PC + SignImm;
@@ -62,7 +62,7 @@ Another thing worth noting is how when a reset or Flush is carried out, the valu
 
 All this can be seen in the code provided below.
 
-module F_D:
+F_D register logic:
 ```sv
     always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
@@ -85,7 +85,7 @@ module F_D:
     end
 ```
 
-module D_E:
+D_E register logic:
 ```sv
     always_ff @(posedge clk) begin //sync enable
         if (clr) begin
@@ -226,6 +226,7 @@ After all the pipeline stage tops were complete, I took the responsibility of wr
 **Partial Contribution**
 
 Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+
 
 
 
