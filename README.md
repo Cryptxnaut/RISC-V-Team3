@@ -127,18 +127,11 @@ A downside of pipelining is it introduces data and control hazards, which is why
 ### Videos
 **F1 Lights:** 
 
-<video width="600" controls>
-  <source src="references/docs/videos/vbuddy_f1Lights.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+### F1 Lights
+<[F1 Lights Video](https://github.com/Cryptxnaut/RISC-V-Team3/issues/85#issue-3721679905)>
 
-
-**PDF function Gaussian:**
-
-<video width="600" controls>
-  <source src="references/docs/videos/vbuddyGaussianPDF.mov">
-  Your browser does not support the video tag.
-</video>
+### PDF Function Gaussian:
+<[PDF Gaussian  Video](https://github.com/Cryptxnaut/RISC-V-Team3/issues/81#issue-3721342927)>
 
 
 ## Potential Future Improvements
