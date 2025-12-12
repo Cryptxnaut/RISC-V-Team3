@@ -1,38 +1,17 @@
 #!/bin/bash
-# ======================================================================
-#  assemble.sh — Assemble a RISC-V RV32I .s file into a LITTLE-ENDIAN
-#  instruction memory hex file suitable for instr_mem.sv
-#
-#  Usage:
-#      ./assemble.sh <file.s> [output.hex]
-#
-#  If output.hex is omitted, the default will be:
-#      tb/../program.hex     (same behavior as before)
-#
-#  A copy is always written to:
-#      tb/test_out/<program-name>/program.hex
-#
-# ======================================================================
 
 set -e  # Stop on any error
 
-# ===== Check args =====
-if [[ $# -lt 1 ]]; then
-    echo "Usage: ./assemble.sh <file.s> [output.hex]"
+# Parse input argument
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <input.s>"
     exit 1
 fi
 
 INPUT="$1"
-BASE=$(basename "$INPUT" .s)
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
-
-# If user provides OUTPUT, use it.
-# Otherwise default to tb/program.hex for verification
-if [[ -n "$2" ]]; then
-    OUT_HEX="$2"
-else
-    OUT_HEX="$SCRIPT_DIR/program.hex"
-fi
+BASE=$(basename "$INPUT" .s)
+OUT_HEX="$SCRIPT_DIR/program.hex"
 
 # Always create a test_out folder for disassembly + logs
 LOG_DIR="$SCRIPT_DIR/test_out/$BASE"
@@ -53,20 +32,13 @@ riscv64-unknown-elf-ld -m elf32lriscv \
     -Ttext=0x00000000 \
     -o a.out.reloc a.out
 
-# ----------------------------------------------------------------------
-# 3. Extract .text into raw machine code bytes
-# ----------------------------------------------------------------------
+
 riscv64-unknown-elf-objcopy -O binary -j .text a.out.reloc a.bin
 
-# ----------------------------------------------------------------------
-# 4. Human-readable disassembly → program.dis
-# ----------------------------------------------------------------------
 riscv64-unknown-elf-objdump -d -M numeric a.out.reloc \
     > "$LOG_DIR/program.dis"
 
-# ----------------------------------------------------------------------
-# 5. Convert bytes → 32-bit LITTLE-ENDIAN instruction words
-# ----------------------------------------------------------------------
+
 echo "Generating hex..."
 
 if command -v xxd >/dev/null; then
@@ -81,19 +53,13 @@ else
         > "$OUT_HEX"
 fi
 
-# ----------------------------------------------------------------------
-# 6. Save a copy inside test_out (for test infrastructure)
-# ----------------------------------------------------------------------
+
 cp "$OUT_HEX" "$LOG_DIR/program.hex"
 
-# ----------------------------------------------------------------------
-# 7. Cleanup temp files
-# ----------------------------------------------------------------------
+
+
 rm -f a.out a.out.reloc a.bin
 
-# ----------------------------------------------------------------------
-# 8. Summary
-# ----------------------------------------------------------------------
 echo "=== DONE ==="
 echo "Wrote HEX file to: $OUT_HEX"
 echo "Also copied to:   $LOG_DIR/program.hex"
