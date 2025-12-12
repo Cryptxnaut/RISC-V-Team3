@@ -117,10 +117,9 @@ A downside of pipelining is it introduces data and control hazards, which is why
 **F1 Lights:** 
 
 
+
 **PDF function Gaussian:**
-<video src="references/docs/videos/vbuddyGaussianPDF.mov" width="640" height="480" controls preload="metadata">
-  Your browser does not support the video tag.
-</video>
+https://github.com/user-attachments/assets/9d2a78a5-10fd-4407-b089-c8572a584584
 
 
 ## Potential Future Improvements
