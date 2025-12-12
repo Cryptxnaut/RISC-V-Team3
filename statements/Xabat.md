@@ -10,7 +10,7 @@ I also tried to take on more of a leadership role in the team, setting up team m
 I found this project to be extremely valuable experience for both learning the course content on a deeper level as well as developing important career skills.
 
 ## Code
-Here, I will explain the key technical work that I did, with related code attached. 
+Here, I will explain the key technical work that I did, with relevant code attached. 
 
 **Program Counter**
 
@@ -134,13 +134,96 @@ Further variables were later added to accomodate the cache and branch prediction
 
 **Pipeline Tops**
 
-After making all the pipeline registers, it was time to rewire everything. We decided to make a top module for each stage of pipelining for it to be more organized. This also made it easier to test and debug than having just a single top file with everything inside of it. These top files are essentially just to connect the variables properly across related modules. 
+After making all the pipeline registers, it was time to rewire everything. We decided to make a top module for each stage of pipelining for it to be more organized. This also made it easier to test and debug than having just a single top file with everything inside of it. These top modules are essentially just to connect the variables properly across related modules. 
 
-I was reponsible for the fetch and memory stage tops.
+I was reponsible for the fetch and memory stage tops, while Jai and Aarush wrote the other three. Having the experience from the single-cycle cpu top, this went a lot more smoothly since I already understood all the modules. However, due to modules having constant updates such as the control unit, I had to learn them in real time and add them into the top modules. Furthermore, there were mistakes that I found while going through other members' code, which I fixed and informed them about in a timely manner to make sure they were fixed correctly. 
+
+Below is the code for the memory stage top, as a pretty standard representative of how the top modules look. 
+
+module top_memory:
+```sv
+module top_memory #(
+    parameter ADDRESS_WIDTH = 32,
+    parameter DATA_WIDTH = 32,
+    parameter MEMORY_SIZE = 131072,  //128KB for large datasets like gaussian.mem
+    parameter BASE_ADDRESS = 32'h0000_0000,
+    parameter WRITE_WIDTH = 5
+) (
+    input logic clk,
+    input logic rst,
+    input logic [ADDRESS_WIDTH-1:0] ALUResultM_M,
+    input logic [DATA_WIDTH-1:0] WriteDataM,
+    input logic [4:0] RdM,
+    input logic [DATA_WIDTH-1:0] PCPlus4M,
+
+    input logic RegWriteM,
+    input logic [1:0] ResultSrcM,
+    input logic MemWriteM,
+    input logic [2:0] funct3M,
+
+    output logic [ADDRESS_WIDTH-1:0] ALUResultM_E,
+    output logic [DATA_WIDTH-1:0] ALUResultW,
+    output logic [DATA_WIDTH-1:0] ReadDataW,
+    output logic [4:0] RdW,
+    output logic [DATA_WIDTH-1:0] PCPlus4W,
+
+    output logic RegWriteW,
+    output logic [1:0] ResultSrcW,
+    output logic [4:0] RdM_hu,
+    output logic RegWriteM_hu
+);
+
+    logic [DATA_WIDTH-1:0] ReadDataM;
+    assign ALUResultM_E = ALUResultM_M;
+
+    assign RdM_hu = RdM;
+    assign RegWriteM_hu = RegWriteM;
+
+    data_mem #(
+        .DATA_WIDTH(DATA_WIDTH),
+        .ADDRESS_WIDTH(ADDRESS_WIDTH),
+        .MEMORY_SIZE(MEMORY_SIZE),
+        .BASE_ADDRESS(BASE_ADDRESS)
+    ) data_mem_inst (
+        .clk(clk),
+        .MemWriteM(MemWriteM),
+        .funct3M(funct3M),
+        .ALUResultM(ALUResultM_M),
+        .WriteDataM(WriteDataM),
+        .ReadDataM(ReadDataM)
+    );
+
+    M_W #(
+        .ADDRESS_WIDTH(ADDRESS_WIDTH),
+        .DATA_WIDTH(DATA_WIDTH),
+        .WRITE_WIDTH(WRITE_WIDTH)
+    ) M_W_inst (
+        .clk(clk),
+        .rst(rst),
+        .RegWriteM(RegWriteM),
+        .ResultSrcM(ResultSrcM),
+        .ALUResultM(ALUResultM_M),
+        .ReadDataM(ReadDataM),
+        .RdM(RdM),
+        .PCPlus4M(PCPlus4M),
+        .RegWriteW(RegWriteW),
+        .ResultSrcW(ResultSrcW),
+        .ALUResultW(ALUResultW),
+        .ReadDataW(ReadDataW),
+        .RdW(RdW),
+        .PCPlus4W(PCPlus4W)
+    );
+
+endmodule
+
+```
+
+After all the pipeline stage tops were complete, I took the responsibility of writing the fully integrated top_top module to connect all the individual top submodules with each other and with the hazard unit. In this process, I truly realized the importance of working in proper steps, building up projects one concrete step at a time. Despite the final top_top taking long enough to integrate already, it would have been unimaginable how long it would have taken without having done the individual top submodules beforehand. In this process, I once again verified that the top submodules from the other members were implemented properly, then connected them together. 
 
 **Partial Contribution**
 
 Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+
 
 
 
