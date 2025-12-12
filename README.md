@@ -1,10 +1,11 @@
 # Group 3 RISC-V CPU
 
 ## Repository structure:
-The repository is comprised of 7 branches:
+The repository is comprised of 8 branches:
 - main (contains the original single cycle RISC V CPU FIX THIS SO MAIN CONTAINS PIPELINED CACHE)
 - Pipelined (contains the pipelined version of our CPU, with the hazard unit)
-- Cache (contains the version of the pipelined CPU with cache - final)
+- Cache (contains the version of the pipelined CPU with cache)
+- BranchPrediction - (contains the version of the pipelined CPU with cache and branch prediction)
 
 And branches where team members worked on their seperate work (though this was only used for the single cycle - merges and rebases were adopted after)
 - Jai 
@@ -191,6 +192,8 @@ This script the following:
 - captures the output values of a0 after the build stage completes
 
 ### 5. Running the verification tests
+
+**Please add explanation**
 
 ## Potential Future Improvements
 
