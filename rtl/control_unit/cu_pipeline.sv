@@ -150,6 +150,21 @@ module cu_pipeline (
                 ALUOp1Src = 2'b01;  // use PC for SrcAE
             end
 
+            default: begin
+                // safe defaults for illegal/unimplemented instructions
+                RegWrite   = 0;
+                ALUSrc     = 0;
+                ImmSrc     = 2'b00;
+                ALUctrl    = 3'b000;
+                ResultSrc  = 2'b00;
+                MemWrite   = 0;
+                Branch     = 0;
+                Jump       = 0;
+                BranchIsNE = 0;
+                Jalr       = 0;
+                ALUOp1Src  = 2'b00;
+            end
+
         endcase
     end
 
