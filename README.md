@@ -22,6 +22,9 @@ We decided to be extremely thourough with testing and verification for predicati
 Our full CPU design was based upon the Harris and Harris RISC-V architecture. Below is the diagram that was used as reference for our full design.
 
 ![CPU Design](CPU_Diagram.png)
+<p align="center">
+  <i>Figure1: Pipelined CPU diagram</i>
+</p>
 
 
 ## Group details:
@@ -102,8 +105,10 @@ LEGEND :       `x` = full responsibility;  `p` = partial contribution;
 ## Major Stages
 
 Below is a directed acyclic graph (DAG) which shows the relationship between the different modules that make up the CPU, as well as how modules were improved and expanded in each stage. 
-<img width="1500" height="906" alt="1" src="https://github.com/user-attachments/assets/e2ccdccc-1cb1-44a2-a66e-79c22efc71b3" />
-
+<img width="1498" height="930" alt="4" src="https://github.com/user-attachments/assets/7606204a-005c-4e0a-9e4a-a064c3d22f2c" />
+<p align="center">
+  <i>Figure2: DAG graph</i>
+</p>
 
 **Single-Cycle CPU:**
 
