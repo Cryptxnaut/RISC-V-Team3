@@ -27,5 +27,5 @@ verilator --Wall --cc --trace --exe \
 
 make -C obj_dir -f Vtop.mk -j
 
-echo "=== Running F1 Lights on VBuddy ==="
+echo "Running F1 Lights on VBuddy"
 ./obj_dir/Vtop

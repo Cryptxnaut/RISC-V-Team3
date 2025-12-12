@@ -1,5 +1,4 @@
 #!/bin/bash
-# ======================================================================
 #  assemble.sh — Assemble a RISC-V RV32I .s file into a LITTLE-ENDIAN
 #  instruction memory hex file suitable for instr_mem.sv
 #
@@ -12,7 +11,6 @@
 #  A copy is always written to:
 #      tb/test_out/<program-name>/program.hex
 #
-# ======================================================================
 
 set -e  # Stop on any error
 

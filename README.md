@@ -120,12 +120,13 @@ A downside of pipelining is it introduces data and control hazards, which is why
 
 **Cache:**
 
-## Working Evidence
+## Evidence
+
+###
 
 
 
 ### Videos
-**F1 Lights:** 
 
 ### F1 Lights
 <https://private-user-images.githubusercontent.com/237000962/525688147-91ccff91-512c-4c40-b44c-e58f3109f80d.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjU1MDc1MjIsIm5iZiI6MTc2NTUwNzIyMiwicGF0aCI6Ii8yMzcwMDA5NjIvNTI1Njg4MTQ3LTkxY2NmZjkxLTUxMmMtNGM0MC1iNDRjLWU1OGYzMTA5ZjgwZC5tcDQ_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjEyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIxMlQwMjQwMjJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT00M2NlYmMyNGE4MTk1N2FjYTViMDZiOWU3NDBlNThhMDY3YzMxNzI4YWY0NDYxNTdjODk2MWNlZjRjZDQ4YTIzJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.Lb_VqVpU7gxnuxh2nbe34pLjRt_58QdrGmzVk0q5crs>
@@ -133,6 +134,50 @@ A downside of pipelining is it introduces data and control hazards, which is why
 ### PDF Function Gaussian:
 <https://private-user-images.githubusercontent.com/122975504/525649335-9d2a78a5-10fd-4407-b089-c8572a584584.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjU1MDc1ODgsIm5iZiI6MTc2NTUwNzI4OCwicGF0aCI6Ii8xMjI5NzU1MDQvNTI1NjQ5MzM1LTlkMmE3OGE1LTEwZmQtNDQwNy1iMDg5LWM4NTcyYTU4NDU4NC5tcDQ_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjEyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIxMlQwMjQxMjhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT00Njg4ZjliNzc0ZDYwYjIxMjRkOTIxMjg0OTM1MWQxOGI5NDkyOTRiYjIzYmM2NDk2ODIwZDY1ZjAzYzI1MGNlJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.laxfpA0r52cKkJVej5Zc9KIbTm6_X6_7QFUPsFUDNZk>
 
+
+## Testing Instructions
+
+### 1. Configure `vbuddy.cfg`
+
+1. Connect the VBuddy hardware (as described in Lab 1 of the course).
+2. Identify the serial device name:
+
+```bash
+ls /dev/ttyU*
+```
+Open the file vbuddy.cfg (located inside tb/) and replace its contents with only one line with the device name returned above.
+
+### 2. Shell Script Execution
+
+**NOTE** All scripts must be run from inside the `tb/` directory. Before running any script, execute this 
+command.
+
+```bash
+cd tb
+```
+
+### 3. F1 Program
+To test the F1 Program, run the following script:
+
+```bash
+./run_f1.sh
+```
+This script will:
+
+- Assemble F1Assembly.s
+- Build and run the CPU using Verilator
+- Stream the output (a0) to VBuddy to display the LED pattern
+
+### 4. Running the Reference PDF Program
+
+To assemble and run it:
+
+```bash
+./run_f1.sh
+```
+
+#### Reference Program
+To test the Reference Program
 
 ## Potential Future Improvements
 

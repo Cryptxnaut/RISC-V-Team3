@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "=== Assembling PDF Program ==="
+echo "Assembling PDF Program"
 
 # Correct path: asm folder is INSIDE tb
 
@@ -25,7 +25,7 @@ if [[ ! -f "tests/reference/$DATAFILE" ]]; then
     exit 1
 fi
 
-echo "=== Running PDF using data file: $DATAFILE ==="
+echo "Running PDF using data file: $DATAFILE"
 
 ./assemble.sh asm/5_pdf.s
 
@@ -35,7 +35,7 @@ cp "tests/reference/$DATAFILE" data.hex
 echo "Copied tests/reference/$DATAFILE → data.hex"
 
 
-echo "=== Building Verilator model with VBuddy ==="
+echo "Building Verilator model with VBuddy"
 
 # Collect all RTL files recursively
 RTL_FILES=$(find ../rtl -type f -name "*.sv")
