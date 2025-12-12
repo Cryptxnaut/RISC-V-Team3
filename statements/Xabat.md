@@ -223,9 +223,14 @@ endmodule
 
 After all the pipeline stage tops were complete, I took the responsibility of writing the fully integrated top_top module to connect all the individual top submodules with each other and with the hazard unit. In this process, I truly realized the importance of working in proper steps, building up projects one concrete step at a time. Despite the final top_top taking long enough to integrate already, it would have been unimaginable how long it would have taken without having done the individual top submodules beforehand. In this process, I once again verified that the top submodules from the other members were implemented properly, then connected them together. 
 
+**Pipeline Top Testbenches**
+
+I wrote the relevant testbenches for the pipeline stage top submodules once they were complete. Vincent, our primary "verification" engineer, was busy so I decided to do this part. It was challenging at first to get the hang of how the testbenches were written, but Vincent's previous testbench programs helped a lot. There were various issues with the testing, which I believed to indicate that the cpu program had mistakes. Eventually, I came to realize that the code was actually correct and it was my testbenches that were inserting incorrect expected values. After I realized this, the rest of the restbenches became a lot more straightforward to write. 
+
 **Partial Contribution**
 
 Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+
 
 
 
