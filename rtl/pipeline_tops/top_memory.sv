@@ -1,7 +1,7 @@
 module top_memory #(
     parameter ADDRESS_WIDTH = 32,
     parameter DATA_WIDTH = 32,
-    parameter MEMORY_SIZE = 1024,
+    parameter MEMORY_SIZE = 131072,  //128KB for large datasets like gaussian.mem
     parameter BASE_ADDRESS = 32'h0000_0000,
     parameter WRITE_WIDTH = 5
 ) (

@@ -102,13 +102,11 @@ module top_execute #(
         .PCTarget(PCTargetNonJalrE)
     );
 
-    // JALR target: (rs1 + imm) & ~1
-    // ALUResultE already holds rs1 + imm for JALR
-    logic [DATA_WIDTH-1:0] JalrTargetE;
-    assign JalrTargetE = {ALUResultE[DATA_WIDTH-1:1], 1'b0};
-
-    // Final PC target mux
-    assign PCTargetE = JalrE ? JalrTargetE : PCTargetNonJalrE;
+    // PCTarget calculation: 
+    // For JALR (ALUSrcE=1 & JumpE=1): use ALU result (rs1 + imm) with LSB cleared
+    // For JAL (ALUSrcE=0 & JumpE=1): use PC + ImmExt  
+    // For branches: use PC + ImmExt
+    assign PCTargetE = (ALUSrcE & JumpE) ? (ALUResultE & ~32'h1) : PCTargetNonJalrE;
 
     logic ZeroE;
     logic [DATA_WIDTH-1:0] ALUResultE;

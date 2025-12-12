@@ -4,7 +4,7 @@ module top_top #(
 ) (
     input  logic                  clk,
     input  logic                  rst,
-    input  logic                  trigger,    // For testbench compatibility (unused)
+    input  logic                  trigger,    //For testbench compatibility (unused)
     output logic [DATA_WIDTH-1:0] a0
 );
 
@@ -191,8 +191,8 @@ module top_top #(
     top_memory #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH   (DATA_WIDTH),
-        .MEMORY_SIZE  (1024),
-        .BASE_ADDRESS (32'h0002_0000),
+        .MEMORY_SIZE  (131072),  //128KB for large datasets
+        .BASE_ADDRESS (32'h0001_0000),  //Match test expectations
         .WRITE_WIDTH  (5)
     ) u_memory (
         .clk         (clk),
