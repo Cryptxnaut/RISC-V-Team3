@@ -21,17 +21,13 @@ public:
 
     void setupTest(const std::string &name) {
     name_ = name;
-    
-    // Assemble the program - creates test_out/name/program.hex
+
     std::string cmd = "./assemble.sh asm/" + name_ + ".s";
     std::ignore = system(cmd.c_str());
     
-    // ====== CRITICAL: COPY TO CURRENT DIRECTORY ======
-    // Copy program.hex to where CPU expects it
     std::string copy_cmd = "cp test_out/" + name_ + "/program.hex .";
     std::ignore = system(copy_cmd.c_str());
     
-    // Create empty data.hex (or copy if exists)
     copy_cmd = "cp test_out/" + name_ + "/data.hex . 2>/dev/null || touch data.hex";
     std::ignore = system(copy_cmd.c_str());
 
@@ -43,8 +39,6 @@ public:
     
 }
 
-    // CPU instantiated outside of SetUp to allow for correct
-    // program to be assembled and loaded into instruction memory
     void initSimulation()
     {
         top_ = new Vdut(context_);
@@ -104,7 +98,6 @@ public:
     std::string cmd = "cp tests/" + data_file + " test_out/" + name_ + "/data.hex";
     std::ignore = system(cmd.c_str());
     
-    // Also copy to current directory for CPU
     cmd = "cp test_out/" + name_ + "/data.hex .";
     std::ignore = system(cmd.c_str());
     }

@@ -146,7 +146,6 @@ public:
 
 
     void WriteMultipleRegs() {
-        // Example: write multiple values sequentially
         initializeInputs();
 
         // Write 1 to rd=1

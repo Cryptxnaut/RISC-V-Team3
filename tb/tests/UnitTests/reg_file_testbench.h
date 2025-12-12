@@ -107,7 +107,6 @@ public:
         EXPECT_EQ(top->RD1, 123);
     }
 
-    // Optional: preload memory values check
     void CheckInitialRegs() {
         initializeInputs();
         for (int i = 0; i < 32; i++) {

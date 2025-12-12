@@ -15,8 +15,7 @@ ALU – performs arithmetic/logical operations.
 
 ALUsrc – chooses ALU second operand (register or immediate).
 
-So can execute instructions that only read/write registers or use immediate values.
-But cannot load from or store to memory, because there’s no data memory.
+Data memory
 */
 
 module top #(
@@ -89,13 +88,6 @@ module top #(
     //TESTING PURPOSES ONLY ---
     assign pc_out = PC;
     assign PCSrc_testing = PCSrc;
-        // assign reg6 = rf_inst.regFile[6]; 
-        // assign reg11 = rf_inst.regFile[11];
-
-    
-    //assign reg6 = rf_inst.t1;
-    //assign reg11 = rf_inst.a1;
-
     //PCIncrementation and Assigns for JALR/RET ---
     assign PC_plus_4 = PC +4;
     assign jalr_target = ((ALUop1+ImmExt)&~1);
@@ -105,7 +97,6 @@ module top #(
     assign ALUop1 = UsePC ? PC:
                     UseZero ? 32'b0:
                             ALUop1_raw;
-
     //RESULT MUX: ALU result, memory data, or PC+4 ---
 
     res_mux #(
@@ -132,12 +123,6 @@ module top #(
         end
     end
     */
-
-
-
-
-
-
 
     
     assign ALUResult = ALUOut; //connects ALUout to ALUresult for data mem adr
@@ -217,8 +202,6 @@ module top #(
         .RD1(ALUop1_raw),
         .RD2(regOp2),
         .a0(a0)
-        //.a1(regFile[11]),
-        //.a2(regFile[6])
     );
 
     //ALU SOURCE
@@ -241,7 +224,6 @@ module top #(
         .EQ(EQ)
     );
 
-    // AFTER your other signals, ADD THIS ALWAYS BLOCK:
     always_ff @(posedge clk or posedge rst) begin
         if (rst) begin
             PCSrc_reg <= 1'b0;

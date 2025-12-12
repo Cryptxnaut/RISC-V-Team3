@@ -48,9 +48,7 @@ public:
     }
 
 
-    // Helper function to test one case
     void test_ResetAndCorrectIncOfPC() {
-        // Initialize all inputs to known state
         initializeInputs();
         // clock_cycles(3) means: execute 3 clock cycles (of 4 bytes so PC = 12 at the end)
         simcycles(3);
@@ -59,11 +57,9 @@ public:
         //Trigger reset on posedge clk
         top->rst = 1;
         clock();  // This creates: posedge clk with rst=1
-        // Verify PC reset to 0 immediately
         EXPECT_EQ(top->PC, 0);
-        // Step 5: Deassert reset and continue normal operation
         top->rst = 0;
-        clock();  // Should continue from 0 → 4
+        clock();  
         EXPECT_EQ(top->PC, 4);
     }
 

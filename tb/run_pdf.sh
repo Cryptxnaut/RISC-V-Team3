@@ -5,7 +5,6 @@ echo "Assembling PDF Program"
 
 # Correct path: asm folder is INSIDE tb
 
-#to accept 1 argument in the request, must use datafile
 DATAFILE="$1" 
 
 #if user enters null input after the bash execute

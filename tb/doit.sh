@@ -1,8 +1,6 @@
 #!/bin/bash
 
-# =============================================================================
-# Script to run Verilator testbenches with GoogleTest
-# =============================================================================
+
 
 SCRIPT_DIR=$(dirname "$(realpath "$0")")
 TEST_FOLDER=$(realpath "$SCRIPT_DIR/tests")
@@ -17,10 +15,8 @@ fails=0
 
 # Determine test files to run
 if [[ $# -eq 0 ]]; then
-    # No arguments → run every test in tests/
     files=("$TEST_FOLDER"/*.cpp)
 else
-    # One argument → run only that test
     arg="$1"
 
     # If user passed full path

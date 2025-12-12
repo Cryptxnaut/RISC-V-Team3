@@ -9,9 +9,6 @@
 
 #define MAX_SIM_CYC 2000000   // enough cycles for the full PDF build
 
-//------------------------------------------------------------
-// Copy gaussian.mem to data.hex so data memory loads it
-//------------------------------------------------------------
 void loadDataFile(const std::string &file) {
     std::string cmd = "cp " + file + " data.hex";
     std::ignore = system(cmd.c_str());
@@ -21,53 +18,32 @@ void loadDataFile(const std::string &file) {
 int main(int argc, char **argv) {
 
     Verilated::commandArgs(argc, argv);
-
-    //--------------------------------------------------------
-    // Instantiate CPU
-    //--------------------------------------------------------
     Vtop *top = new Vtop;
 
-    //--------------------------------------------------------
-    // Enable waveform tracing
-    //--------------------------------------------------------
     Verilated::traceEverOn(true);
     VerilatedVcdC *tfp = new VerilatedVcdC;
     top->trace(tfp, 99);
     tfp->open("pdf_vbuddy.vcd");
 
-    //--------------------------------------------------------
-    // Load gaussian.mem into data.hex for the CPU
-    //--------------------------------------------------------
     loadDataFile("data.hex");   // <-- now we load whatever run_pdf.sh selects
 
-
-    //--------------------------------------------------------
-    // Open VBuddy
-    //--------------------------------------------------------
     if (!vbdOpen()) {
         std::cerr << "ERROR: Could not connect to VBuddy.\n";
         return -1;
     }
 
-    vbdHeader("Single PDF");  // Changed from "PDF Display" to match your TEST_F
+    vbdHeader("Single PDF"); 
     vbdSetMode(1);
     vbdBar(0);
 
     std::cout << "VBuddy connected. Starting simulation...\n";
 
     std::ofstream pdf_log("pdf_output.txt");
-
-    //--------------------------------------------------------
-    // Reset CPU
-    //--------------------------------------------------------
     top->clk = 1;
     top->rst = 1;
     top->eval();
     top->rst = 0;
 
-    //--------------------------------------------------------
-    // MAIN SIMULATION LOOP - Using your TEST_F logic
-    //--------------------------------------------------------
     const int MAX_FUNC_CYC = 1000650;   // this gives pdf.s enough time to build the PDF
     int  bins = 0;     // display-cycle counter
     bool display = false;
@@ -99,10 +75,8 @@ int main(int argc, char **argv) {
             }
         }
 
-        // Log to file (optional)
         pdf_log << top->a0 << "\n";
 
-        // Quit condition (optional - kept from original)
         if (vbdGetkey() == 'q')
             break;
     }

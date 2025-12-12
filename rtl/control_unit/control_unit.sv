@@ -150,17 +150,13 @@ module control_unit (
                 UseZero = 1'b1;
             end
 
-            //corrected
+            //fixed
             OP_AUIPC: begin
                 RegWrite  = 1'b1;
                 ALUSrc    = 1'b1;
                 ImmSrc    = 2'b11;   // U-type
                 ALUctrl   = 3'b000;  // PC + imm
                 UsePC = 1'b1;
-            end
-
-            default: begin
-                // NOP / illegal instruction → keep defaults
             end
         endcase
     end
