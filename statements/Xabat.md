@@ -6,8 +6,6 @@ CID: 02583557
 
 GitHub username: Xabat06
 
-## Contents
-
 ## Overview
 Due to the collaborative spirit in our group, I contributed to multiple modules in the full RISC-V CPU creation, where I ended up spending most of my time in the pipelining stage. 
 Starting with Lab4, I initially focused on the program counter and the sign extend modules, which were fairly straightforward. When we completed the single-cycle CPU, I did all the wiring in the top module as well. As we moved onto the pipelining stage of the CPU, that's where I put the majority of my effort into. I found this to be very engaging due to its ultimate effects which improved the CPU prerformance as a whole. Despite the idea of pipelining not being very advanced, the tangible effects it has on the CPU cannot be emphasized more.
@@ -304,3 +302,4 @@ Starting from the technical aspect of building a program, a big issue we had as 
 Next, we did not include enough comments nor did we agree on naming conventions at the start of the project. They both lie in the same problem of not having a fixed group-wide standard to follow. This ended up becoming inefficient as members had to understand code without the help of comments, and names had to be changed throughout the process and for integration. Though both of these points were mentioned in initial group meetings, they were not fully implemented. It would have been a lot more effective if we emphasized these points from the very beginning.
 
 Finally, the time management and communication in our team outside of team meetings wasn't ideal. Commonly, it would take extended periods of time for members to reply to text messages, and there were cases of members missing the notification of a group meeting due to not having checked the group chat. Ideally, we would have had meetings every single day or every other day from the very beginning of the project. Although we started doing so later on, the time left wasn't as sufficient as we expected, leading up to rushing the work and members working on different stages of the cpu simultaneously. Clearly, it would have been much better practice if we planned out the entire timeline for the project instead of only looking at small individual goals. 
+
