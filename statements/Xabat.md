@@ -2,7 +2,7 @@
 
 ## Overview
 Due to the collaborative spirit in our group, I contributed to multiple modules in the full RISC-V CPU creation, where I ended up spending most of my time in the pipelining stage. 
-Starting with Lab4, I initially focused on the program counter and the sign extend modules, which were fairly straightforward. As we moved onto the pipelining stage of the CPU, that's where I put most of my effor into. I found this to be very engaging due to its ultimate effects which improved the CPU prerformance as a whole. Despite the idea of pipelining not being very advanced, the tangible effects it has on the CPU cannot be emphasized more.
+Starting with Lab4, I initially focused on the program counter and the sign extend modules, which were fairly straightforward. As we moved onto the pipelining stage of the CPU, that's where I put the majority of my effort into. I found this to be very engaging due to its ultimate effects which improved the CPU prerformance as a whole. Despite the idea of pipelining not being very advanced, the tangible effects it has on the CPU cannot be emphasized more.
 
 Futher down the line, I also took on the role of writing testbenches, mainly for the integrated pipeline top modules, to guarantee that each staged worked properly. 
 I also tried to take on more of a leadership role in the team, setting up team meetings and assigning roles. 
@@ -46,4 +46,118 @@ module pc_target:
     end
 ```
 
+**Pipeline Registers**
+
+Pipelining allows the CPU to work on multiple instructions at the same time by dividing execution into stages, increasing throughput. Moving onto the pipeline stage of the CPU, a couple things had to be implemented, namely the pipeline registers, the rewiring between the modules, and the hazard unit. 
+
+Starting with the pipeline registers, I developed the Fetch-Decode and the Decode-Execute registers, while Jai was in charge of the Execute-Memory and the Memory-Writeback registers. Pipeline registers sit between each stage of the pipeline and store the data, control signals, and instruction fields required for the next stage. As a result, their logic mainly consists of passing on the values of the variables in the previous stage onto the next stage. Due to the Stall and Flush logic from the hazard unit being inputted into these registers, it is important to make sure that the order of their if statements are correct, with the global asynchronous reset being first, followed by Flush, and finally Stall. 
+
+Another thing worth noting is how when a reset or Flush is carried out, the value of the instruction goes to 32'h00000013. This is not a random instruction, but adds 0 to the to the value of the zero register, which is also zero, meaning nothing actually happens during the process. This makes it a good reset value. 
+
+All this can be seen in the code provided below.
+
+module F_D:
+```sv
+    always_ff @(posedge clk or posedge rst) begin
+        if (rst) begin
+            //asynchronous reset
+            InstrD <= 32'h00000013;  // ADDI x0, x0, 0
+            PCPlus4D <= 32'b0;
+            PCD <= 32'b0;
+        end
+        else if (clr) begin
+            //Flush
+            InstrD <= 32'h00000013;  // ADDI x0, x0, 0
+            PCPlus4D <= 32'b0;
+            PCD <= 32'b0;
+        end
+        else if (en) begin
+            InstrD <= InstrF;
+            PCD <= PCF;
+            PCPlus4D <= PCPlus4F;
+        end
+    end
+```
+
+module D_E:
+```sv
+    always_ff @(posedge clk or posedge rst) begin
+        if (rst) begin
+            //asynchronous reset
+            Rs1E <= 5'b0;
+            Rs2E <= 5'b0;
+            RD1E <= 32'b0;
+            RD2E <= 32'b0;
+            PCE <= 32'b0;
+            RdE <= 5'b0;
+            ImmExtE <= 32'b0;
+            PCPlus4E <= 32'b0;
+
+            RegWriteE <= 1'b0;
+            ResultSrcE <= 2'b00;
+            MemWriteE <= 1'b0;
+            JumpE <= 1'b0;
+            JalrE <= 1'b0;
+            BranchE <= 1'b0;
+            BranchIsNE_E <= 1'b0;
+            ALUControlE <= 3'b000;
+            ALUSrcE <= 1'b0;
+            ALUOp1SrcE <= 2'b00;
+            funct3E <= 3'b000;
+        end
+        else if (clr) begin
+            //Flush
+            Rs1E <= 5'b0;
+            Rs2E <= 5'b0;
+            RD1E <= 32'b0;
+            RD2E <= 32'b0;
+            PCE <= 32'b0;
+            RdE <= 5'b0;
+            ImmExtE <= 32'b0;
+            PCPlus4E <= 32'b0;
+
+            RegWriteE <= 1'b0;
+            ResultSrcE <= 2'b00;
+            MemWriteE <= 1'b0;
+            JumpE <= 1'b0;
+            JalrE <= 1'b0;
+            BranchE <= 1'b0;
+            BranchIsNE_E <= 1'b0;
+            ALUControlE <= 3'b000;
+            ALUSrcE <= 1'b0;
+            ALUOp1SrcE <= 2'b00;
+            funct3E <= 3'b000;
+        end
+        else begin
+            Rs1E <= Rs1D;
+            Rs2E <= Rs2D;
+            RD1E <= RD1D;
+            RD2E <= RD2D;
+            PCE <= PCD;
+            RdE <= RdD;
+            ImmExtE <= ImmExtD;
+            PCPlus4E <= PCPlus4D;
+
+            RegWriteE <= RegWriteD;
+            ResultSrcE <= ResultSrcD;
+            MemWriteE <= MemWriteD;
+            JumpE <= JumpD;
+            JalrE <= JalrD;
+            BranchE <= BranchD;
+            BranchIsNE_E <= BranchIsNE_D;
+            ALUControlE <= ALUControlD;
+            ALUSrcE <= ALUSrcD;
+            ALUOp1SrcE <= ALUOp1SrcD;
+            funct3E <= funct3D;
+        end
+    end
+```
+
+*Note the Decode_Execute register is significantly longer than the Fetch_Decode register as all the control signal values are computed in the Decode stage.*
+
+
+
+**Partial Contribution**
+
+Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
 
