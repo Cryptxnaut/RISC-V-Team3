@@ -1,0 +1,144 @@
+## Contents
+
+## Overview
+Due to the collaborative spirit in our group, I contributed to multiple modules in the full RISC-V CPU creation, where I ended up spending most of my time in the pipelining stage. 
+Starting with Lab4, I initially focused on the program counter and the sign extend modules, which were fairly straightforward. When we completed the single-cycle CPU, I did all the wiring in the top module as well. As we moved onto the pipelining stage of the CPU, that's where I put the majority of my effort into. I found this to be very engaging due to its ultimate effects which improved the CPU prerformance as a whole. Despite the idea of pipelining not being very advanced, the tangible effects it has on the CPU cannot be emphasized more.
+
+Futher down the line, I also took on the role of writing testbenches, mainly for the integrated pipeline top modules, to guarantee that each staged worked properly. 
+I also tried to take on more of a leadership role in the team, setting up team meetings and assigning roles. 
+
+I found this project to be extremely valuable experience for both learning the course content on a deeper level as well as developing important career skills.
+
+## Code
+Here, I will explain the key technical work that I did, with related code attached. 
+
+**Program Counter**
+
+The program counter was relatively straightforward to design, despite being an essential part of the CPU. Essentially, the key logic that had to be implemented here was a multiplexer that chooses to either increment regularly or jump to a certain value depending on the immediate coming from the intruction. This is controlled by the control units output. Strictly speaking, jumps in the program counter only occur when the instruction is B-type, JAL or JALR, with the rest producing a regular counter increment. 
+
+It is also worth noting that the program counter increments by 4 since every instruction in RV32I is 4 bytes, and the instruction memory is byte-addressed. Additionally, asynchronous reset was implemented.
+
+In the single-cycle CPU, I had the increment and branch logic under the same module for simplicty. However, this had to be changed due to the pipelining stage implementation, where the program counter register and regular increment happen in the Fetch stage, while branching happens in the Execute stage. The program counter logic didn't need to be changed, except the subtle addition of the enable variable (en) to use as a Stall from the hazard unit. As a result, this is how the final code ended up looking like. (note the naming is slightly different across the modules)
+
+module pc:
+```sv
+//PC + 4
+assign PCPlus4 = PC + 32'd4;
+
+//MUX selection
+assign PCNext = PCsrc ? PCBranch : PCPlus4;
+
+//PC Register
+always_ff @(posedge clk or posedge rst) begin
+    if (rst) begin
+        PC <= {DATA_WIDTH{1'b0}};  //asynchronous reset
+    end
+    else if (en) begin
+        PC <= PCNext;
+    end
+end
+```
+
+module pc_target:
+```sv
+    always_comb begin
+        PCTarget = PC + SignImm;
+    end
+```
+
+**Top**
+
+The top module is a crucial part of the full design, as it connects all the individual submodules together into one large integrated system. Personally, it was also extremely valuable for me to design it since it required me to look into every single module thoroughly. This led me to understand the entire CPU very well as I had to know what everything was reponsible for. Though this took some time, I gained a lot out of it. 
+
+**Pipeline Registers**
+
+Pipelining allows the CPU to work on multiple instructions at the same time by dividing execution into stages, increasing throughput. Moving onto the pipeline stage of the CPU, a couple things had to be implemented, namely the pipeline registers, the rewiring between the modules, and the hazard unit. 
+
+Starting with the pipeline registers, I developed the Fetch-Decode and the Decode-Execute registers, while Jai was in charge of the Execute-Memory and the Memory-Writeback registers. Pipeline registers sit between each stage of the pipeline and store the data, control signals, and instruction fields required for the next stage. As a result, their logic mainly consists of passing on the values of the variables in the previous stage onto the next stage. Due to the Stall and Flush logic from the hazard unit being inputted into these registers, it is important to make sure that the order of their if statements are correct, with the global asynchronous reset being first, followed by Flush, and finally Stall. 
+
+Another thing worth noting is how when a reset or Flush is carried out, the value of the instruction goes to 32'h00000013. This is not a random instruction, but adds 0 to the to the value of the zero register, which is also zero, meaning nothing actually happens during the process. This makes it a good reset value. 
+
+All this can be seen in the code provided below.
+
+module F_D:
+```sv
+    always_ff @(posedge clk or posedge rst) begin
+        if (rst) begin
+            //asynchronous reset
+            InstrD <= 32'h00000013;  // ADDI x0, x0, 0
+            PCPlus4D <= 32'b0;
+            PCD <= 32'b0;
+        end
+        else if (clr) begin
+            //Flush
+            InstrD <= 32'h00000013;  // ADDI x0, x0, 0
+            PCPlus4D <= 32'b0;
+            PCD <= 32'b0;
+        end
+        else if (en) begin  //~Stall
+            InstrD <= InstrF;
+            PCD <= PCF;
+            PCPlus4D <= PCPlus4F;
+        end
+    end
+```
+
+module D_E:
+```sv
+    always_ff @(posedge clk) begin //sync enable
+        if (clr) begin
+            //Flush
+            Rs1E <= 5'b0;
+            Rs2E <= 5'b0;
+            RD1E <= 32'b0;
+            RD2E <= 32'b0;
+            PCE <= 32'b0;
+            RdE <= 5'b0;
+            ImmExtE <= 32'b0;
+            PCPlus4E <= 32'b0;
+
+            RegWriteE <= 1'b0;
+            ResultSrcE <= 2'b00;
+            MemWriteE <= 1'b0;
+            JumpE <= 1'b0;
+            BranchE <= 1'b0;
+            BranchIsNE_E <= 1'b0;
+            ALUControlE <= 3'b000;
+            ALUSrcE <= 1'b0;
+            ByteEnE <= 4'b1111; //added for Cache
+        end
+        else if (en) begin //~Stall
+            Rs1E <= Rs1D;
+            Rs2E <= Rs2D;
+            RD1E <= RD1D;
+            RD2E <= RD2D;
+            PCE <= PCD;
+            RdE <= RdD;
+            ImmExtE <= ImmExtD;
+            PCPlus4E <= PCPlus4D;
+
+            RegWriteE <= RegWriteD;
+            ResultSrcE <= ResultSrcD;
+            MemWriteE <= MemWriteD;
+            JumpE <= JumpD;
+            BranchE <= BranchD;
+            BranchIsNE_E <= BranchIsNE_D;
+            ALUControlE <= ALUControlD;
+            ALUSrcE <= ALUSrcD;
+            ByteEnE <= ByteEnD; //added for Cache
+        end
+    end
+```
+
+*Note the Decode_Execute register is significantly longer than the Fetch_Decode register as all the control signal values are computed in the Decode stage.*
+
+**Pipeline Tops**
+
+After making all the pipeline registers, it was time to rewire everything. We decided to make a top module for each stage of pipelining for it to be more organized and easier to test than just a single top file with everything inside of it. These top files are essentially to just 
+
+**Partial Contribution**
+
+Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+
+
+

@@ -1,6 +1,6 @@
 .text
 .globl main
-.equ DELAY_COUNT, 10
+.equ DELAY_COUNT, 20
 
 # run F1 sequence forever
 main:
