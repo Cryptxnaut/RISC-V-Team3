@@ -106,7 +106,8 @@ We also implemented scrum sprints into our project management, which demanded di
 ## Major Stages
 
 Below is a directed acyclic graph (DAG) which shows the relationship between the different modules that make up the CPU, as well as how modules were improved and expanded in each stage. 
-<img width="1498" height="930" alt="4" src="https://github.com/user-attachments/assets/7606204a-005c-4e0a-9e4a-a064c3d22f2c" />
+<img width="1506" height="910" alt="yes" src="https://github.com/user-attachments/assets/89220e64-cb15-4d9a-b78a-c1ced88a51a4" />
+
 <p align="center">
   <i>Figure2: DAG graph</i>
 </p>
