@@ -46,9 +46,11 @@ module pc_target:
     end
 ```
 
+
 **Single-Cycle CPU Top**
 
 The top module is a crucial part of the full design, as it connects all the individual submodules together into one large integrated system. Personally, it was also extremely valuable for me to design it since it required me to look into every single module thoroughly. This led me to understand the entire CPU very well as I had to know what everything was reponsible for. Though it took some time to go through it all and match the variables, I gained a lot from it. 
+
 
 **Pipeline Registers**
 
@@ -131,6 +133,7 @@ module D_E:
 *Note the Decode_Execute register is significantly longer than the Fetch_Decode register as all the control signal values are computed in the Decode stage.*
 
 Further variables were later added to accomodate the cache and branch prediction stages.
+
 
 **Pipeline Tops**
 
@@ -223,6 +226,7 @@ After all the pipeline stage tops were complete, I took the responsibility of wr
 **Partial Contribution**
 
 Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+
 
 
 
