@@ -184,7 +184,7 @@ This script the following:
 - runs the Verilator simulation
 - captures the output values of a0 after the build stage completes
 
-###
+### 5. Running the verification tests
 
 ## Potential Future Improvements
 
