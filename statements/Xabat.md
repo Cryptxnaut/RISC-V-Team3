@@ -46,10 +46,16 @@ pc_target logic:
     end
 ```
 
+These commits show how the program counter developed from single-cycle to pipelined cpu: 
+[pc_commit1](https://github.com/Cryptxnaut/RISC-V-Team3/commit/7146b88e05fd9e066bc4268cebf8be53726300a5) 
+-> 
+[pc_commit2](https://github.com/Cryptxnaut/RISC-V-Team3/commit/74a647ed2fd69a8475e143c1f058794c9dd4f646)
 
 **Single-Cycle CPU Top**
 
-The top module is a crucial part of the full design, as it connects all the individual submodules together into one large integrated system. Personally, it was also extremely valuable for me to design it since it required me to look into every single module thoroughly. This led me to understand the entire CPU very well as I had to know what everything was reponsible for. Though it took some time to go through it all and match the variables, I gained a lot from it. 
+The top module is a crucial part of the full design, as it connects all the individual submodules together into one large integrated system. Personally, it was also extremely valuable to design since it required me to look into every single module thoroughly. This led me to understand the entire CPU very well as I had to know what everything was reponsible for. Though it took some time to go through it all and match the variables, I learned a lot from it. 
+
+[f5b0029](https://github.com/Cryptxnaut/RISC-V-Team3/commit/f5b00298cfec0dac91d728524852515446191e28)
 
 
 **Pipeline Registers**
@@ -60,7 +66,14 @@ Starting with the pipeline registers, I developed the Fetch-Decode and the Decod
 
 Another thing worth noting is how when a reset or Flush is carried out, the value of the instruction goes to 32'h00000013. This is not a random instruction, but adds 0 to the to the value of the zero register, which is also zero, meaning nothing actually happens during the process. This makes it a good reset value. 
 
-All this can be seen in the code provided below.
+All this can be seen in the code provided below, as well as the respective commits: 
+
+[594b7bf](https://github.com/Cryptxnaut/RISC-V-Team3/commit/594b7bfab474b8ba3f930d13a936c9ee23c29d11)
+
+[fe95ab3](https://github.com/Cryptxnaut/RISC-V-Team3/commit/fe95ab3d19eaab0db3a02778c3806d1eea48b53c)
+
+[4321491](https://github.com/Cryptxnaut/RISC-V-Team3/commit/4321491a372cff3e077c32123b97a61d10264aa2)
+
 
 F_D register logic:
 ```sv
@@ -221,22 +234,30 @@ endmodule
 
 ```
 
-After all the pipeline stage tops were complete, I took the responsibility of writing the fully integrated top_top module to connect all the individual top submodules with each other and with the hazard unit. In this process, I truly realized the importance of working in proper steps, building up projects one concrete step at a time. Despite the final top_top taking long enough to integrate already, it would have been unimaginable how long it would have taken without having done the individual top submodules beforehand. In this process, I once again verified that the top submodules from the other members were implemented properly, then connected them together. 
+After all the pipeline stage tops were complete, I took the responsibility of writing the fully integrated top_top module to connect all the individual top submodules with each other and with the hazard unit. In this process, I truly realized the importance of working in proper steps, building up projects one concrete step at a time. Despite the final top_top taking long enough to integrate already, it would have been unimaginable how long it would have taken without having done the individual top submodules beforehand. In this process, I once again verified that the top submodules from the other members were implemented properly, then connected them together. As can be seen in the 
+[commit1](https://github.com/Cryptxnaut/RISC-V-Team3/commit/ed6e634c089b81639e64999575580c8ed1bc34a8), 
+[commit2](https://github.com/Cryptxnaut/RISC-V-Team3/commit/1a7c6aa3875970fd5d29564d4464bb077e32e482)
+history, many issues across files had to be fixed along with building top_top. 
 
 **Pipeline Top Testbenches**
 
 I wrote the relevant testbenches for the pipeline stage top submodules once they were complete. Vincent, our primary "verification" engineer, was busy so I decided to do this part. It was challenging at first to get the hang of how the testbenches were written, but Vincent's previous testbench programs helped a lot. To guarantee correctness, I tried to implement various different test cases so that nothing would be left out. The testbenches can be seen in in these commit histories:
 
-[top_fetch testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/21888301b60caa3bb20a881b1dd8c1fc5ee2e977) ;
-[top_decode testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/8880ad7e380f037a06395d2185d893ba57c2d23a) ;
-[top_execute testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/a8c1df3084d77e18f99bd34c60b6b41dbebea569) ;
-[top_memory testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/75f6c913898d4d1a29ab9468fc5aeb41eeadb727) ;
+[top_fetch testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/21888301b60caa3bb20a881b1dd8c1fc5ee2e977)
+
+[top_decode testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/8880ad7e380f037a06395d2185d893ba57c2d23a)
+
+[top_execute testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/a8c1df3084d77e18f99bd34c60b6b41dbebea569)
+
+[top_memory testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/75f6c913898d4d1a29ab9468fc5aeb41eeadb727)
+
 [top_writeback testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/75f6c913898d4d1a29ab9468fc5aeb41eeadb727)
 
 There were various issues with the testing, which I initially believed to indicate that the cpu program had mistakes. Eventually, I came to realize that the code was in fact correct and that it was my testbenches that were inserting incorrect expected values. After I realized this, the rest of the testbenches became a lot more straightforward to write. This debugging process further consolidated my knowledge on the cpu modules, as well as testbench design. 
 
 **Partial Contribution**
 
-Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module [f7346a3](https://github.com/Cryptxnaut/RISC-V-Team3/commit/f7346a306ccc0e844f1a54ff8b4de344c04a355a). However, most of the further developments were done by Aarush and other teammates.
+
 
 
