@@ -227,16 +227,16 @@ After all the pipeline stage tops were complete, I took the responsibility of wr
 
 I wrote the relevant testbenches for the pipeline stage top submodules once they were complete. Vincent, our primary "verification" engineer, was busy so I decided to do this part. It was challenging at first to get the hang of how the testbenches were written, but Vincent's previous testbench programs helped a lot. To guarantee correctness, I tried to implement various different test cases so that nothing would be left out. The testbenches can be seen in in these commit histories:
 
-There were various issues with the testing, which I initially believed to indicate that the cpu program had mistakes. Eventually, I came to realize that the code was in fact correct and that it was my testbenches that were inserting incorrect expected values. After I realized this, the rest of the testbenches became a lot more straightforward to write. This debugging process further consolidated my knowledge on the cpu modules. 
+[top_fetch testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/21888301b60caa3bb20a881b1dd8c1fc5ee2e977) ;
+[top_decode testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/8880ad7e380f037a06395d2185d893ba57c2d23a) ;
+[top_execute testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/a8c1df3084d77e18f99bd34c60b6b41dbebea569) ;
+[top_memory testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/75f6c913898d4d1a29ab9468fc5aeb41eeadb727) ;
+[top_writeback testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/75f6c913898d4d1a29ab9468fc5aeb41eeadb727)
+
+There were various issues with the testing, which I initially believed to indicate that the cpu program had mistakes. Eventually, I came to realize that the code was in fact correct and that it was my testbenches that were inserting incorrect expected values. After I realized this, the rest of the testbenches became a lot more straightforward to write. This debugging process further consolidated my knowledge on the cpu modules, as well as testbench design. 
 
 **Partial Contribution**
 
 Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
-
-
-
-
-
-
 
 
