@@ -41,7 +41,7 @@ module cu_pipeline (
         Jalr       = 0;
         ALUOp1Src  = 2'b00;  // default: use RS1
 
-        unique case (opcode)
+        case (opcode)
 
             // LOAD
             OP_LOAD: begin
