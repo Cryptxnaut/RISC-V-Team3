@@ -25,6 +25,7 @@ module D_E #(
     input logic [2:0] ALUControlD,
     input logic ALUSrcD,
     input logic [3:0] ByteEnD, //added ByteEn
+    input logic predict_taken_D,
 
     output logic [4:0] Rs1E,
     output logic [4:0] Rs2E,
@@ -43,7 +44,8 @@ module D_E #(
     output logic BranchIsNE_E,
     output logic [2:0] ALUControlE,
     output logic ALUSrcE,
-    output logic [3:0] ByteEnE //added
+    output logic [3:0] ByteEnE, //added
+    output logic predict_taken_E
 );
 
     always_ff @(posedge clk) begin //sync enable
@@ -66,6 +68,7 @@ module D_E #(
             ALUControlE <= 3'b000;
             ALUSrcE <= 1'b0;
             ByteEnE <= 4'b1111; //
+            predict_taken_E <= 1'b0;
         end
         else if (en) begin //enable
             Rs1E <= Rs1D;
@@ -86,6 +89,7 @@ module D_E #(
             ALUControlE <= ALUControlD;
             ALUSrcE <= ALUSrcD;
             ByteEnE <= ByteEnD; //added 
+            predict_taken_E <= predict_taken_D;
         end
     end
 endmodule

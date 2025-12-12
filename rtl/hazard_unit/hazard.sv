@@ -21,6 +21,7 @@ module hazard #(
     input logic JumpD,  //jump in decode stage
     input logic ResultSrcE_isLoad,  //edited name
     input logic BranchD,  //branch in decode stage
+    input logic branch_mispredicted_E,  //misprediction signal from execute
 
     //cache stall input
     input logic MemEnableM, //mem access is activve
@@ -79,8 +80,11 @@ module hazard #(
     assign StallE = cacheStall;
     assign StallM = cacheStall;
 
-    //flush when a branch is taken or load creates a bubble (cache stalls don't flush)  
-    assign FlushD = PCSrcE;  
-    assign FlushE = (lwStall & ~cacheStall) | (PCSrcE & ~cacheStall);  // Flush jumps/branches but not during cache stalls
+    //flush logic
+    //always flush on misprediction (wrong direction predicted)
+    //also flush when PC actually changes (PCSrcE), even if predicted correctly
+    //don't flush during cache stalls
+    assign FlushD = PCSrcE & ~cacheStall;  
+    assign FlushE = (lwStall & ~cacheStall) | (PCSrcE & ~cacheStall);
     
 endmodule
