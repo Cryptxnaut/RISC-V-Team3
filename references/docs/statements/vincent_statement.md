@@ -94,7 +94,7 @@ Harris & Harris was of invaluable help throught. Be it through the textbook on c
 
 -Team diversity. Though we are all EIE students, it quickly became apparent how traits influenced performance. Those of us who insisted on understanding (Jai and I) where more efficient at debugging, but quite slow. In sharp contrast, Aarush and Xabat, more concerned about efficiency, were able to write system verilog modules fast and well, document code quickly, debug unit testing... ADD
 
-- The importance of **UNDERSTANDING**. Unfor
+- The importance of **UNDERSTANDING**. Unfortunately, it's something that seems to really be set aside in engineering in general. It's factual, in fact. Simple example could be learning about contour integrals without even knowing what is a polia vector filed in maths. As someone who like
 
 ### What I would've done differently / Mistakes I made
 - First and foremost- jumping the gun from Lab 4 to the single cycle CPU, and not paying enough attention to the format of the submission, unfortunately. After everyone had written their module for lab4, I proceeded to write the unit tests for every module, and then integration tests. At the time, I was unaware of all the necessary formatting. This is because the repo originated from a Lab4 clone. Hence the different testbench .h file for the unit tests (though most have been adapted), and many bugs with data_memory at the start. 
