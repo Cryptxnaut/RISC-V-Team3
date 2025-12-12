@@ -27,7 +27,7 @@ Our full CPU design was based upon the Harris and Harris RISC-V architecture. Be
 ## Group details:
 | Name           | CID      | GitHub   | Email                     | Link to Personal Statement|
 |----------------|----------|----------|---------------------------|--------------|
-| Jai Vanketa      | 02031260 | **Cryptxnaut**  | jai.kaza-venkata24@imperial.ac.uk | [Nik's Statement](statements/Jai.md)
+| Jai Vanketa      | 02564675 | **Cryptxnaut**  | jai.kaza-venkata24@imperial.ac.uk | [Jai's Statement](statements/Jai.md)
 | Xabat Eceiza Shen    | 02583557 | **Xabat06** | xabat.eceiza-shen24@imperial.ac.uk | [Xabat's Statement](statements/Xabat.md)
 | Vincent Bossard | 02628329 | **TheHappyLife321** | vincent.bossard24@imperial.ac.uk | [Vincent's Statement](statements/Vincent.md)
 | Aarush Leekha  | 01902185 | **Koolaroh**  | aarush.leekha24@imperial.ac.uk  | [Ahmed's Statement](statements/Aarush.md)
@@ -41,25 +41,25 @@ We also implemented scrum sprints into our project management, which demanded di
 
 | File Name     |  Jai  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  | Xabat &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;       | Vincent &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;       |  Aarush  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;        |
 |:-------------|:----------------:|:----------:|:------------:|:--------------:|
-| alu.sv |  |  | |
+| alu.sv | x |  | |
 | alu_tb.cpp & alu_testbench.h |  | | x |
-| alu_top.sv | | |  |
+| alu_top.sv |x | |  |
 | alu_top_tb.cpp & alu_top_testbench.h | | | x |
-| alusrc.sv | | | |
+| alusrc.sv | x| | |
 | alusrc_tb.cpp & alusrc_testbench.h | | | x |
-| data_mem.sv | | | |p
+| data_mem.sv |x | | |p
 | data_mem_tb.cpp & data_mem_testbench.h | | | x|
-| reg_file.sv | | | |
+| reg_file.sv | x| | |
 | reg_file_tb.cpp & reg_file_testbench.h | | | x|
-| res_mux.sv | | | |
+| res_mux.sv |x | | |
 | res_mux_tb.cpp & res_mux_testbench.h | | | x|
-| FwdA_mux.sv | | | |
+| FwdA_mux.sv | x| | |
 | FwdA_mux_tb.cpp & FwdA_mux_testbench.h | | |x |
-| FwdB_mux.sv | | | |
+| FwdB_mux.sv | x| | |
 | FwdB_mux_tb.cpp & FwdB_mux_testbench.h | | | x|
 | control_unit.sv | | | |x
 | control_unit_tb.cpp & control_unit_testbench.h | | |x |
-| cu_pipeline.sv | | | p|x
+| cu_pipeline.sv |p | | p|x
 | cu_pipeline_tb.cpp & cu_pipeline_testbench.h | | | |
 | instr_mem.sv | | | | x
 | pc.sv | | x | p|
@@ -68,30 +68,33 @@ We also implemented scrum sprints into our project management, which demanded di
 | pc_target_tb.cpp & pc_target_testbench.h | | | x|
 | sign_extend.sv | | p | p|x
 | sign_extend_tb.cpp & sign_extend_testbench.h | | p | x|
-| hazard.sv | | p | |
+| hazard.sv |x | p | |
 | hazard_unit_tb.cpp & hazard_unit_testbench.h | | | x|
-| F_D.sv | | x | |p
+| F_D.sv | p| x | |p
 | F_D_tb.cpp & F_D_testbench.h | | x |x |
-| D_E.sv | | x | |p
+| D_E.sv |p | x | |p
 | D_E_tb.cpp & D_E_testbench.h | | x | x|
-| E_M.sv | | | |p
+| E_M.sv |x | | |p
 | E_M_tb.cpp & E_M_testbench.h | | x |x |
-| M_W.sv | | | |p
+| M_W.sv |x | | |p
 | M_W_tb.cpp & M_W_testbench.h | | x | x|
-| top_fetch.sv | | x | |
-| top_fetch_tb.cpp & top_fetch_testbench.h | | x | |
-| top_decode.sv | | | |x
-| top_decode_tb.cpp & top_decode_testbench.h | | x | |
-| top_execute.sv | | | |p
+| top_fetch.sv | p| x | |
+| top_fetch_tb.cpp & top_fetch_testbench.h | p| x | |
+| top_decode.sv |p | | |x
+| top_decode_tb.cpp & top_decode_testbench.h |p | x | |
+| top_execute.sv |x | | |p
 | top_execute_tb.cpp & top_execute_testbench.h | | x | |
-| top_memory.sv | | x | |p
+| top_memory.sv |p | x | |p
 | top_memory_tb.cpp & top_memory_testbench.h | | x | |
 | top_writeback.sv | | | |x
 | top_writeback_tb.cpp & top_writeback_testbench.h | | x | |
 | top.sv (single_cycle cpu)| | x | |
 | top_tb.cpp & top_testbench.h| | | |
-| top_top.sv (pipelined cpu)| | p | |p
+| top_top.sv (pipelined cpu)|p | p | |p
 | F1Assembly.s | | | | x
+| data_cache.sv | x| | |
+| branch_predictor.sv | x| | |
+| cpu_testbench.h, verify.cpp | x| | |
 
 LEGEND :       `x` = full responsibility;  `p` = partial contribution; 
 
