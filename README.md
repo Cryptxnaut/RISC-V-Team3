@@ -121,7 +121,7 @@ Instruction Memory - The PC output selects a 32-bit instruction from the instruc
 
 The control unit interprets the instruction’s opcode (and funct3/funct7 fields when needed) and generates all control signals required for the datapath.
 
-The ALU performs arithmetic and logical operations such as: add/subtract , AND/OR, Set-Less-Than (SLT), and branch comparisons (via EQ flag). The result is used for arithmetic instructions, updating the PC, and calcultating memory addresses for loads and stores.
+The ALU performs arithmetic and logical operations such as: add/subtract , AND/OR, Set-Less-Than (SLT), and branch comparisons (via EQ flag). The result is used for arithmetic instructions, updating the PC, and calculating memory addresses for loads and stores.
 
 The register file provides two read ports and one write port. Register writes occur at the end of each instruction, allowing results to be stored for future use. It was designed so that it writes on the negative clock edge and reads combinationally for ideal functionality and timing. 
 
