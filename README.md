@@ -2,7 +2,7 @@
 
 ## Repository structure:
 The repository is comprised of 4 branches:
-- **main**
+- **main** (contains the single-cycle CPU)
 - **Pipeline** (contains the pipelined version of our CPU, with the hazard unit)
 - **Cache** (contains the version of the pipelined CPU with cache)
 - **BranchPrediction** - (contains the version of the pipelined CPU with cache and branch prediction)
