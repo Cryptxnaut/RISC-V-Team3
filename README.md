@@ -121,7 +121,7 @@ The register file was designed so that it writes on the negative clock edge and 
 
 Once we completed the single-cycle CPU, we were ready to implement pipelining into our CPU. This allows for multiple instructions to be run simultaneously, greatly increasing throughput and shortening the required clock cycle duration. The pipeline was split into 5 stages, namely Fetch, Decode, Execute, Memory, and Writeback, each split by a pipeline register to store values between them.
 
-A downside of pipelining is it introduces data and control hazards, which is why we further implemented a hazard unit to bypass these issues. Though this increases hardware complexity and slightly decreases performance, it is required to ensure correct program execution. The hazard unit consists of stall, forward, and flush logic to solve all hazards from pipelining.
+An issue with pipelining is it introduces data and control hazards, which is why we further implemented a hazard unit to bypass these issues. Though this increases hardware complexity and slightly decreases performance, it is required to ensure correct program execution. The hazard unit consists of stall, forward, and flush logic to solve all hazards from pipelining.
 
 **Cache:**
 
