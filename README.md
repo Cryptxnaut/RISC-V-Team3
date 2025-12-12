@@ -2,12 +2,12 @@
 
 ## Repository structure:
 The repository is comprised of 4 branches:
-- main (contains the original single cycle RISC V CPU FIX THIS SO MAIN CONTAINS PIPELINED CACHE)
-- Pipelined (contains the pipelined version of our CPU, with the hazard unit)
-- Cache (contains the version of the pipelined CPU with cache)
-- BranchPrediction - (contains the version of the pipelined CPU with cache and branch prediction)
+- **main**
+- **Pipeline** (contains the pipelined version of our CPU, with the hazard unit)
+- **Cache** (contains the version of the pipelined CPU with cache)
+- **BranchPrediction** - (contains the version of the pipelined CPU with cache and branch prediction)
 
-And branches where team members worked on their seperate work (though this was only used for the single cycle - merges and rebases were adopted after), which have since been deleted.
+And branches where team members worked on their seperate work (though this was only used for the single cycle - merges and rebases were adopted after)
 
 ## Summary:
 For this project, our group was able to produce a fully functioning 5-stage pipelined RISC-V CPU with hazard detection for pipelining, as well as an integrated level 1 2-way associative cache. It allows for full implementation of the base level RV32I instructions. We have thus developed 4 CPUs.
