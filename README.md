@@ -164,7 +164,7 @@ This script will:
 
 ### 4. Running the Reference PDF Program
 
-To run the reference program, you enter the command `./run_pdf.sh` followed by the desired `.mem` file.
+To run the reference program, you enter the command `./run_pdf.sh` followed by the desired `.mem` file (gaussian/noisy/triangle/sine).
 
 Example: testing with _gaussian.mem_:
 
