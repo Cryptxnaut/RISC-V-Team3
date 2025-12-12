@@ -32,6 +32,7 @@ module top_top #(
     logic                   BranchIsNE_E;
     logic [2:0]             ALUControlE;
     logic                   ALUSrcE;
+    logic [1:0]             ALUOp1SrcE;
 
     // Execute / Memory side + hazard
     logic [1:0]             ForwardAE, ForwardBE;
@@ -122,6 +123,7 @@ module top_top #(
         .BranchIsNE_E(BranchIsNE_E),
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
+        .ALUOp1SrcE (ALUOp1SrcE),
 
 
         .a0         (a0)           // if your decode exposes a0; else comment this
@@ -146,6 +148,7 @@ module top_top #(
         .BranchIsNE_E   (BranchIsNE_E),
         .ALUControlE    (ALUControlE),
         .ALUSrcE        (ALUSrcE),
+        .ALUOp1SrcE     (ALUOp1SrcE),
         .RD1E           (RD1E),
         .RD2E           (RD2E),
         .PCE            (PCE),

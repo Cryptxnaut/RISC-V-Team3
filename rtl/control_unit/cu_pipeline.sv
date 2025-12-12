@@ -12,7 +12,8 @@ module cu_pipeline (
     output logic       Branch,
     output logic       Jump,
     output logic       BranchIsNE, // output added to indicate BNE instruction
-    output logic       Jalr
+    output logic       Jalr,
+    output logic [1:0] ALUOp1Src    // 00=RS1, 01=PC, 10=0 (for LUI)
 );
 
     localparam OP_LUI      = 7'b0110111;
@@ -38,6 +39,7 @@ module cu_pipeline (
         Jump       = 0;
         BranchIsNE = 0;
         Jalr       = 0;
+        ALUOp1Src  = 2'b00;  // default: use RS1
 
         unique case (opcode)
 
@@ -136,6 +138,7 @@ module cu_pipeline (
                 ALUSrc   = 1;
                 ImmSrc   = 2'b11;
                 ALUctrl  = 3'b000;
+                ALUOp1Src = 2'b10;  // use 0 for SrcAE
             end
 
             // AUIPC
@@ -144,6 +147,7 @@ module cu_pipeline (
                 ALUSrc   = 1;
                 ImmSrc   = 2'b11;
                 ALUctrl  = 3'b000;
+                ALUOp1Src = 2'b01;  // use PC for SrcAE
             end
 
         endcase

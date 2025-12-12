@@ -1,10 +1,18 @@
 #!/bin/bash
 
-
 set -e  # Stop on any error
 
-# Delete 
-rm -rf test_out
+# Parse input argument
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <input.s>"
+    exit 1
+fi
+
+INPUT="$1"
+SCRIPT_DIR=$(dirname "$(realpath "$0")")
+BASE=$(basename "$INPUT" .s)
+OUT_HEX="$SCRIPT_DIR/program.hex"
+
 # Always create a test_out folder for disassembly + logs
 LOG_DIR="$SCRIPT_DIR/test_out/$BASE"
 mkdir -p "$LOG_DIR"

@@ -15,6 +15,7 @@ module top_execute #(
     input logic JalrE,
     input logic [2:0] ALUControlE,
     input logic ALUSrcE,
+    input logic [1:0] ALUOp1SrcE,
     input logic [DATA_WIDTH-1:0] RD1E,
     input logic [DATA_WIDTH-1:0] RD2E,
     input logic [DATA_WIDTH-1:0] PCE,
@@ -45,7 +46,7 @@ module top_execute #(
     output logic PCSrcE  //changed from ZeroE
 
 );
-    logic [DATA_WIDTH-1:0] SrcAE;
+    logic [DATA_WIDTH-1:0] SrcAE_fwd;
     FwdA_mux #(
         .DATA_WIDTH(DATA_WIDTH)
     ) FwdA_mux_inst(
@@ -53,8 +54,19 @@ module top_execute #(
         .ResultW(ResultW),
         .ALUResultM(ALUResultM_E),
         .ForwardAE(ForwardAE),
-        .SrcAE(SrcAE)
+        .SrcAE(SrcAE_fwd)
     );
+
+    //ALUOp1Src mux: 00=RS1 (forwarded), 01=PC, 10=0
+    logic [DATA_WIDTH-1:0] SrcAE;
+    always_comb begin
+        case(ALUOp1SrcE)
+            2'b00:   SrcAE = SrcAE_fwd;  // RS1 (normal, with forwarding)
+            2'b01:   SrcAE = PCE;        // PC (for AUIPC)
+            2'b10:   SrcAE = 32'b0;      // 0 (for LUI)
+            default: SrcAE = SrcAE_fwd;
+        endcase
+    end
 
     logic [DATA_WIDTH-1:0] WriteDataE;
     FwdB_mux #(
