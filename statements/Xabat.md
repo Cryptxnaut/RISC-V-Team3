@@ -18,7 +18,7 @@ The program counter was relatively straightforward to design, despite being an e
 
 It is also worth noting that the program counter increments by 4 since every instruction in RV32I is 4 bytes, and the instruction memory is byte-addressed. Additionally, asynchronous reset was implemented.
 
-In the single-cycle CPU, I had the increment and branch logic under the same module for simplicty. However, this had to be changed due to the pipelining stage implementation, where the program counter register and regular increment happen in the Fetch stage, while branching happens in the Execute stage. As a result, this is how the code ended up looking like. (note the naming is slightly different across the modules)
+In the single-cycle CPU, I had the increment and branch logic under the same module for simplicty. However, this had to be changed due to the pipelining stage implementation, where the program counter register and regular increment happen in the Fetch stage, while branching happens in the Execute stage. The program counter logic didn't need to be changed, except the subtle addition of the enable variable (en) to use as a Stall from the hazard unit. As a result, this is how the final code ended up looking like. (note the naming is slightly different across the modules)
 
 module pc:
 ```sv
@@ -45,4 +45,5 @@ module pc_target:
         PCTarget = PC + SignImm;
     end
 ```
+
 
