@@ -149,11 +149,6 @@ To reduce control hazard penalties, we implemented a 2-bit saturating counter br
 <https://private-user-images.githubusercontent.com/122975504/525649335-9d2a78a5-10fd-4407-b089-c8572a584584.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjU1MDc1ODgsIm5iZiI6MTc2NTUwNzI4OCwicGF0aCI6Ii8xMjI5NzU1MDQvNTI1NjQ5MzM1LTlkMmE3OGE1LTEwZmQtNDQwNy1iMDg5LWM4NTcyYTU4NDU4NC5tcDQ_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjEyJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIxMlQwMjQxMjhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT00Njg4ZjliNzc0ZDYwYjIxMjRkOTIxMjg0OTM1MWQxOGI5NDkyOTRiYjIzYmM2NDk2ODIwZDY1ZjAzYzI1MGNlJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.laxfpA0r52cKkJVej5Zc9KIbTm6_X6_7QFUPsFUDNZk>
 
 
-<<<<<<< HEAD
-
-**PDF function Gaussian:**
-https://github.com/user-attachments/assets/9d2a78a5-10fd-4407-b089-c8572a584584
-=======
 ## Testing Instructions
 >>>>>>> ee08eafcd3efef3432e3590895afc0c03d54c500
 
@@ -235,5 +230,3 @@ Although we successfully extended our CPU with pipelining, hazard handling, a da
       - Avoid unnecessary stalls caused by slow operations (e.g., cache misses)
 
     Achieving this requires structures such as a reorder buffer, reservation stations, and register renaming. It would significantly increase CPU utilisation and hide latency.
-
-
