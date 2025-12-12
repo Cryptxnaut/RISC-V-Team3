@@ -9,3 +9,14 @@ I also tried to take on more of a leadership role in the team, setting up team m
 
 I found this project to be extremely valuable experience for both learning the course content on a deeper level as well as developing important career skills.
 
+## Code
+Here, I will explain the key technical work that I did, with related code attached. 
+
+**Program Counter**
+The program counter was relatively straightforward to design, despite being an essential part of the CPU. Essentially, the key logic that had to be implemented here was a multiplexer that chooses to either increment regularly or jump to a certain value depending on the immediate coming from the intruction. This is controlled by the control units output. Strictly speaking, jumps in the program counter only occur when the instruction is B-type, JAL or JALR, with the rest producing a regular counter increment. 
+
+It is also worth noting that the program counter increments by 4 since every instruction in RV32I is 4 bytes, and the instruction memory is byte-addressed. Additionally, asynchronous reset was implemented.
+
+In the single-cycle CPU, I had the increment and branch logic under the same module for simplicty. However, this had to be changed due to the pipelining stage implementation, where the program counter register and regular increment happen in the Fetch stage, while branching happens in the Execute stage. As a result, this is how the code ended up looking like:
+
+
