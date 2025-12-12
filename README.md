@@ -27,10 +27,10 @@ Our full CPU design was based upon the Harris and Harris RISC-V architecture. Be
 ## Group details:
 | Name           | CID      | GitHub   | Email                     | Link to Personal Statement|
 |----------------|----------|----------|---------------------------|--------------|
-| Jai Vanketa      | 02031260 | **nlewxxs**  | nl621@imperial.ac.uk   &nbsp; &nbsp; &nbsp; &nbsp;   | [Nik's Statement](statements/Nik.md)
-| Xabat Eceiza Shen    | 02583557 | **Xabat06** | xe24@imperial.ac.uk     | [Xabat's Statement](statements/Xabat.md)
-| Vincent Bossard | 02628329 | **TheHappyLife321!** | bossardv@gmail.com | [Vincent's Statement](statements/Vincent.md)
-| Aarush Leekha  | 01902185 | **Koolaroh**  | ahmedelkouny@hotmail.com  | [Ahmed's Statement](statements/Aarush.md)
+| Jai Vanketa      | 02031260 | **Cryptxnaut**  | jai.kaza-venkata24@imperial.ac.uk | [Nik's Statement](statements/Jai.md)
+| Xabat Eceiza Shen    | 02583557 | **Xabat06** | xabat.eceiza-shen24@imperial.ac.uk | [Xabat's Statement](statements/Xabat.md)
+| Vincent Bossard | 02628329 | **TheHappyLife321** | vincent.bossard24@imperial.ac.uk | [Vincent's Statement](statements/Vincent.md)
+| Aarush Leekha  | 01902185 | **Koolaroh**  | aarush.leekha24@imperial.ac.uk  | [Ahmed's Statement](statements/Aarush.md)
 
 
 ## Work Split 
