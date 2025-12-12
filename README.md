@@ -13,7 +13,7 @@ And branches where team members worked on their seperate work (though this was o
 - Aarush
 
 ## Summary:
-For this project, our group was able to produce a fully functioning 5-stage pipelined RISC-V CPU with hazard detection for pipelining, as well as an integrated 2-way level 1 and 2 cache. It allows for full implementation of the base level RV32I instructions.
+For this project, our group was able to produce a fully functioning 5-stage pipelined RISC-V CPU with hazard detection for pipelining, as well as an integrated level 1 2-way associative cache. It allows for full implementation of the base level RV32I instructions.
 
 The CPU has been tested with meticuolous module by module testing followed by integration testing mostly with the use of Google Test (gtest). For each repo key branch (pipelined, single cycle and cache) the folder tb contains the tests relevant to all seperate .sv files.
 We decided to be extremely thourough with testing and verification for predicatibility of outputs in each and every stage. Although some modules were modified after the test was written, testing was still confirmed with GTKWave in the latter case (more on this in LINK).
@@ -101,19 +101,21 @@ LEGEND :       `x` = full responsibility;  `p` = partial contribution;
 
 ## Major Stages
 
-Below is a directed acyclic graph (DAG) which shows the relationship between the different modules that make up the CPU, as well as how modules are improved and expanded in each stage. 
+Below is a directed acyclic graph (DAG) which shows the relationship between the different modules that make up the CPU, as well as how modules were improved and expanded in each stage. 
 <img width="1500" height="906" alt="1" src="https://github.com/user-attachments/assets/e2ccdccc-1cb1-44a2-a66e-79c22efc71b3" />
 
 
 **Single-Cycle CPU:**
 
-As per the guidelines, we started with Lab4, which was enhanced and built into a complete single-cycle CPU consisting of major stages including the arithmetic logic unit (ALU), control unit, and program counter. 
+As per the guidelines, we started with Lab4, which was enhanced and built into a complete single-cycle CPU consisting of major stages including the arithmetic logic unit (ALU), control unit, program counter, register file, and more. 
 
 The program counter stage is pretty standard, where regularly it is incremented by 4, but jumps to a certain value when a jump instruction is carried out. 
 
 The control unit
 
-The ALU
+The ALU 
+
+The register file was designed so that it writes on the negative clock edge and reads combinationally for ideal functionality and timing. 
 
 **Pipelining and Hazard Handling:**
 
