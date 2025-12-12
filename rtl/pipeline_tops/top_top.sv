@@ -30,6 +30,7 @@ module top_top #(
     logic                   MemWriteE;
     logic                   JumpE, BranchE;
     logic                   BranchIsNE_E;
+    logic                   JumpD, BranchD;  // Decode stage signals for hazard unit
     logic [2:0]             ALUControlE;
     logic                   ALUSrcE;
     logic [3:0]             ByteEnE;

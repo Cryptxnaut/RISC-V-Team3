@@ -85,7 +85,8 @@ module top_decode #(
         .Branch    (BranchD),
         .BranchIsNE(BranchIsNE_D), 
         .Jump      (JumpD),
-        .ByteEn    (ByteEnD)
+        .Jalr      (),  // Unused in this design
+        .ALUOp1Src ()   // Unused in this design
     );
 
     reg_file #(
@@ -93,6 +94,7 @@ module top_decode #(
         .DATA_WIDTH    (DATA_WIDTH)
     ) RF (
         .clk  (clk),
+        .rst  (rst),
         .WE3  (RegWriteW),
         .AD1  (Rs1D),
         .AD2  (Rs2D),
@@ -111,6 +113,19 @@ module top_decode #(
         .ImmSrc (ImmSrcD),
         .ImmOp  (ImmExtD)
     );
+    
+    // Generate ByteEn from funct3 for load/store instructions
+    // funct3[1:0] determines size: 00=byte, 01=halfword, 10=word
+    always_comb begin
+        case(InstrD[14:12])  // funct3
+            3'b000: ByteEnD = 4'b0001;  // LB/SB - byte
+            3'b001: ByteEnD = 4'b0011;  // LH/SH - halfword
+            3'b010: ByteEnD = 4'b1111;  // LW/SW - word
+            3'b100: ByteEnD = 4'b0001;  // LBU - byte unsigned
+            3'b101: ByteEnD = 4'b0011;  // LHU - halfword unsigned
+            default: ByteEnD = 4'b1111; // Default to word
+        endcase
+    end
     
     D_E #(
         .ADDRESS_WIDTH (ADDRESS_WIDTH),
