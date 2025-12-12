@@ -2,7 +2,7 @@
 
 ## Overview
 Due to the collaborative spirit in our group, I contributed to multiple modules in the full RISC-V CPU creation, where I ended up spending most of my time in the pipelining stage. 
-Starting with Lab4, I initially focused on the program counter and the sign extend modules, which were fairly straightforward. As we moved onto the pipelining stage of the CPU, that's where I put the majority of my effort into. I found this to be very engaging due to its ultimate effects which improved the CPU prerformance as a whole. Despite the idea of pipelining not being very advanced, the tangible effects it has on the CPU cannot be emphasized more.
+Starting with Lab4, I initially focused on the program counter and the sign extend modules, which were fairly straightforward. When we completed the single-cycle CPU, I did all the wiring in the top module as well. As we moved onto the pipelining stage of the CPU, that's where I put the majority of my effort into. I found this to be very engaging due to its ultimate effects which improved the CPU prerformance as a whole. Despite the idea of pipelining not being very advanced, the tangible effects it has on the CPU cannot be emphasized more.
 
 Futher down the line, I also took on the role of writing testbenches, mainly for the integrated pipeline top modules, to guarantee that each staged worked properly. 
 I also tried to take on more of a leadership role in the team, setting up team meetings and assigning roles. 
@@ -45,6 +45,10 @@ module pc_target:
         PCTarget = PC + SignImm;
     end
 ```
+
+**Top**
+
+The top module is a crucial part of the full design, as it connects all the individual submodules together into one large integrated system. Personally, it was also extremely valuable for me to design it since it required me to look into every single module thoroughly. This led me to understand the entire CPU very well as I had to know what everything was reponsible for. Though this took some time, I gained a lot out of it. 
 
 **Pipeline Registers**
 
@@ -128,10 +132,13 @@ module D_E:
 
 *Note the Decode_Execute register is significantly longer than the Fetch_Decode register as all the control signal values are computed in the Decode stage.*
 
+**Pipeline Tops**
 
+After making all the pipeline registers, it was time to rewire everything. We decided to make a top module for each stage of pipelining for it to be more organized and easier to test than just a single top file with everything inside of it. These top files are essentially to just 
 
 **Partial Contribution**
 
 Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+
 
 
