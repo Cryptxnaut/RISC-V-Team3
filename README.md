@@ -111,9 +111,9 @@ As per the guidelines, we started with Lab4, which was enhanced and built into a
 
 The program counter stage is pretty standard, where regularly it is incremented by 4, but jumps to a certain value when a jump instruction is carried out. 
 
-The control unit
+The control unit  **Add in summary**
 
-The ALU 
+The ALU   **Add in summary** 
 
 The register file was designed so that it writes on the negative clock edge and reads combinationally for ideal functionality and timing. 
 
@@ -124,6 +124,8 @@ Once we completed the single-cycle CPU, we were ready to implement pipelining in
 An issue with pipelining is it introduces data and control hazards, which is why we further implemented a hazard unit to bypass these issues. Though this increases hardware complexity and slightly decreases performance, it is required to ensure correct program execution. The hazard unit consists of stall, forward, and flush logic to solve all hazards from pipelining.
 
 **Cache:**
+
+**Add in summary**
 
 ## Evidence
 
