@@ -181,38 +181,5 @@ module top_execute #(
     assign branch_mispredicted_E = (BranchE && (branchTakenE != predict_taken_E)) ||
                                    (JumpE && !predict_taken_E);
 
-    // Track iteration count and detailed logging
-    logic [31:0] bne_count;
-    initial bne_count = 0;
-    
-    always @(posedge clk) begin
-        // Count every BNE execution
-        if (BranchE && BranchIsNE_E && PCE == 32'h50) begin
-            bne_count <= bne_count + 1;
-            
-            // Log when approaching the critical value
-            if (SrcAE >= 32'd195 && SrcAE <= 32'd205) begin
-                $display("[BNE #%0d] SrcA=%0d SrcB=%0d ZeroE=%b branchTaken=%b PCSrcE=%b", 
-                         bne_count, SrcAE, SrcBE, ZeroE, branchTakenE, PCSrcE);
-            end
-            
-            // Detailed logging when we hit the exit condition
-            if (SrcAE == 32'd200 && SrcBE == 32'd200) begin
-                $display("\n========== BNE EXIT #%0d at PC=0x%h ==========", bne_count, PCE);
-                $display("SrcA (t1) = %0d", SrcAE);
-                $display("SrcB (a4) = %0d", SrcBE);
-                $display("ZeroE = %b (should be 1)", ZeroE);
-                $display("branchTakenE = %b (should be 0)", branchTakenE);
-                $display("PCSrcE = %b (should be 0)", PCSrcE);
-                $display("=====================================\n");
-            end
-        end
-        
-        // Log what happens right after a BNE exit
-        if (bne_count > 0 && JumpE && PCE == 32'h54) begin
-            $display("[RET] Executing return from build, target=%h", PCTargetE);
-        end
-    end
-
 endmodule
 

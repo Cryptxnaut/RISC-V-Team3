@@ -160,7 +160,7 @@ module top_top #(
         .predict_taken_E(predict_taken_E),
 
 
-        .a0         (a0)           // if your decode exposes a0; else comment this
+        .a0         (a0)           
     );
 
 

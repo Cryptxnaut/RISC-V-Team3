@@ -22,7 +22,7 @@ module top_decode #(
     output logic [REG_ADDR_W-1:0]    Rs1D,
     output logic [REG_ADDR_W-1:0]    Rs2D,
     output logic [REG_ADDR_W-1:0]    RdD,
-    output logic                     ResultSrcD_isLoad,  //don't think this is needed?
+    output logic                     ResultSrcD_isLoad, 
 
     // Outputs to Execute stage
     output logic [REG_ADDR_W-1:0]    Rs1E,
@@ -71,7 +71,7 @@ module top_decode #(
     logic [DATA_WIDTH-1:0] ImmExtD;
 
     // Single-bit flag for hazard
-    assign ResultSrcD_isLoad = ResultSrcD_full[0];  //don't think this is needed?
+    assign ResultSrcD_isLoad = ResultSrcD_full[0]; 
 
     cu_pipeline CU_D (
         .opcode    (InstrD[6:0]),
@@ -87,8 +87,8 @@ module top_decode #(
         .Branch    (BranchD),
         .BranchIsNE(BranchIsNE_D), 
         .Jump      (JumpD),
-        .Jalr      (),  // Unused in this design
-        .ALUOp1Src ()   // Unused in this design
+        .Jalr      (),  
+        .ALUOp1Src () 
     );
 
     reg_file #(

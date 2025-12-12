@@ -37,7 +37,6 @@ module branch_predictor #(
     //make prediction based on MSB of 2bit counter
     assign predict_taken_F = prediction_table[fetch_index][1];
     
-    //initialize prediction table to weakly not taken (01)
     integer i;
     always_ff @(posedge clk) begin
         if (rst) begin
