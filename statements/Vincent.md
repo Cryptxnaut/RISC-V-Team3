@@ -509,6 +509,7 @@ I remember, not less than 3 weeks ago, when researching "RISC V CPU from scratch
 And now, we are here. At that same point, the top of the mountain- a fully functional RISC V CPU, to which we have added pipelining, cache, and branch prediction for ultimate instruction efficiency. 
 
 ### Acknowledgments
-I would like to express my deepest gratitude to my co debugger / Vbuddy tester [@Cryptxnaut], with whom I spent hours trying to understanding how to print PDF on the CPU and debug the single cycle CPU and pipelined CPU.  
+I would like to express my deepest gratitude to my co debugger / Vbuddy tester [Jai](https://github.com/Cryptxnaut), with whom I spent hours trying to understanding how to print PDF on the CPU and debug the single cycle CPU and pipelined CPU.  
+
 
 [Jump to top](#vincent-bossards-personal-statement)
