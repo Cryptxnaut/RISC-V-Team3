@@ -50,11 +50,11 @@ module top_memory #(
         .BASE_ADDRESS(BASE_ADDRESS)
     ) data_mem_inst (
         .clk(clk),
-        .MemWriteM(MemWriteM), //direct write, no cache
-        .ALUResultM(ALUResultM_M),
-        .WriteDataM(WriteDataM_aligned),
-        .byte_en(ByteEnM_shifted),
-        .ReadDataM(ReadDataM)
+        .MemWriteM(mem_we & mem_req), //write only when cache req
+        .ALUResultM(mem_addr),
+        .WriteDataM(mem_wdata),
+        .byte_en(mem_byte_en),
+        .ReadDataM(mem_rdata)
     );
 
 
@@ -92,11 +92,6 @@ module top_memory #(
     end
 
     
-    // Cache disabled for testing - using direct memory access
-    assign MemReadyM = 1'b1; //instant memory, no cache
-    assign CacheHitM = 1'b0; //no cache
-
-    /*
     data_cache #(
         .CACHE_BYTES(4096), // 4KB cache
         .LINE_BYTES(4),     // 4 bytes
@@ -129,7 +124,6 @@ module top_memory #(
 
     );
     assign mem_ready = 1'b1; //instant memory
-    */
 
     //byte extraction logic for loads
     //ByteEnM encoding: 0001=byte, 0011=halfword, 1111=word

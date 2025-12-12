@@ -81,6 +81,6 @@ module hazard #(
 
     //flush when a branch is taken or load creates a bubble (cache stalls don't flush)  
     assign FlushD = PCSrcE;  
-    assign FlushE = (lwStall & ~cacheStall) | (PCSrcE & ~JumpE);
+    assign FlushE = (lwStall & ~cacheStall) | (PCSrcE & ~cacheStall);  // Flush jumps/branches but not during cache stalls
     
 endmodule
