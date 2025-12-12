@@ -135,6 +135,10 @@ An issue with pipelining is it introduces data and control hazards, which is why
 
 **Add in summary**
 
+**Branch Prediction**
+
+**Add in summary**
+
 ## Evidence
 
 ### F1 Lights
@@ -199,8 +203,21 @@ This script the following:
 
 ## Potential Future Improvements
 
-We intended to go above and beyond by implementing branch prediction and superscalar processing, but unfortunately did not have enough time to complete them. 
+Although we successfully extended our CPU with pipelining, hazard handling, a data cache, and branch prediction, there are several ambitious improvements we would pursue with more time.
+
+- Superscalar Processor 
+  - A superscalar processor would allow us to run multiple independent instructions through multiple pipelines at a time, increasing number of instructions per cycle (IPC) and overall CPU performance. Implementing superscalar execution would require additional ALUs and load/store units, more complex dependency checking, multi-issue hazard and forwarding logic, and wider register file ports. While complex, this would dramatically improve performance by leveraging instruction-level parallelism (ILP) that already exists in many programs.
+
+ - Out-of-Order Processor
+    - Building on superscalar ideas, an even more advanced improvement would be adding out-of-order execution. This allows the CPU to:
+      - Dynamically reorder instructions
+      - Execute independent instructions as soon as their operands are ready
+      - Avoid unnecessary stalls caused by slow operations (e.g., cache misses)
+
+  Achieving this requires structures such as a reorder buffer (ROB), reservation stations, and register renaming. It would significantly increase CPU utilization and hide latency.
+
 
 Essentially, branch prediction would allow us to guess the direction of a branch before the actual condition is known, keeping the pipeline full instead of stalling to see which path will be taken. Since delays and mispredicted branchs can be expensive, this would further improve throughput and reduce wasted work.
 
-A superscalar processor would allow us to run multiple independent instructions through multiple pipelines at a time, increasing number of instructions per cycle (IPC) and overall CPU performance.
+
+
