@@ -95,6 +95,11 @@ LEGEND :       `x` = full responsibility;  `p` = partial contribution;
 
 
 ## Major Stages
+
+Below is a directed acyclic graph (DAG) which shows the relationship between the different modules that make up the CPU, as well as how modules are improved and expanded in each stage. 
+<img width="1500" height="906" alt="1" src="https://github.com/user-attachments/assets/e2ccdccc-1cb1-44a2-a66e-79c22efc71b3" />
+
+
 **Single-Cycle CPU:**
 
 As per the guidelines, we started with Lab4, which was enhanced and built into a complete single-cycle CPU consisting of major stages including the arithmetic logic unit (ALU), control unit, and program counter. 
