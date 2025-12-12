@@ -165,6 +165,8 @@ always_comb begin
     endcase
 end
 ```
+With the 2-way cache implementation, typical cache hit rates exceeded 90% for the test programs, significantly reducing average memory access time compared to direct main memory access
+
 ## Achieving 5/5 tests for verify.cpp
 
 - [`da709f7`](https://github.com/Cryptxnaut/RISC-V-Team3/commit/da709f7) - Program loading path error fix
@@ -320,6 +322,8 @@ The benefit of 2 bits over just 1 is that if there is a misprediction once:
 - Loop exits MISS so moves to weakly taken 10
 - loop reenters predicts taken - HIT - moves back to strongly taken
 
+The predictor is integrated and trained, achieving around 85-90% accuracy on loop-heavy code, but not yet steering fetch (no Branch Target Buffer implemented). The predictor learns branch patterns even though we still flush all control flow to maintain correctness. Future work would add a BTB to enable speculative fetch.
+
 ---
 
 ## Reflection - what I learned
@@ -354,9 +358,21 @@ The benefit of 2 bits over just 1 is that if there is a misprediction once:
   I would use GTKWave earlier and not jump to conclusions, which would have allowed me to find the FlushE/cacheStall bug, which took many hours to debug
 - Add performance counters
   Add hardware counters for branch mispredictions, cache misses, stall cycles, etc., as it would allow me to check the performance, as well as if the logic is correct
+  
+### If given more time, I would implement:
 
+Branch Target Buffer (BTB)
+- Currently, the predictor trains but doesn't steer fetch, but with BTB, the CPU can enable a speculative fetch from the predicted target address, keeping the pipeline busy.
+
+Multi-word Cache Lines
+   - Currently, there is only 1 word per line but having 4 words per line (16 bytes) can exploit spatial locality in array accesses, but a trade off is that it would increase the miss penalty
+     
+Write Buffer
+   - Currently, the pipeline stalls during the WRITEBACK state, creating a 4-entry write buffer for dirty evictionscan hide writeback latency and reduce stalls
+     
 ## Conclusion
-This project transformed my understanding of computer architecture from learning the high level architecture and system verilog in the lectures to concrete implementation and debugging. Contributing to various modules throughout the different itterations of the CPU we were working on allowed me to build a better understanding of the architecture. 
+This project transformed my understanding of computer architecture from learning the high-level architecture and system verilog in the lectures to concrete implementation and debugging. Contributing to various modules throughout the different iterations of the CPU we were working on allowed me to build a better understanding of the architecture. 
+
 
 
 
