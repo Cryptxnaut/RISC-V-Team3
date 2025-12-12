@@ -26,6 +26,7 @@ module D_E #(
     input logic [2:0] ALUControlD,
     input logic ALUSrcD,
     input logic [1:0] ALUOp1SrcD,
+    input logic [2:0] funct3D,
 
 
     output logic [4:0] Rs1E,
@@ -46,7 +47,8 @@ module D_E #(
     output logic BranchIsNE_E,
     output logic [2:0] ALUControlE,
     output logic ALUSrcE,
-    output logic [1:0] ALUOp1SrcE
+    output logic [1:0] ALUOp1SrcE,
+    output logic [2:0] funct3E
 );
 
     always_ff @(posedge clk or posedge rst) begin
@@ -70,6 +72,7 @@ module D_E #(
             ALUControlE <= 3'b000;
             ALUSrcE <= 1'b0;
             ALUOp1SrcE <= 2'b00;
+            funct3E <= 3'b000;
         end
         else if (clr) begin
             Rs1E <= 5'b0;
@@ -91,6 +94,7 @@ module D_E #(
             ALUControlE <= 3'b000;
             ALUSrcE <= 1'b0;
             ALUOp1SrcE <= 2'b00;
+            funct3E <= 3'b000;
         end
         else begin
             Rs1E <= Rs1D;
@@ -112,6 +116,7 @@ module D_E #(
             ALUControlE <= ALUControlD;
             ALUSrcE <= ALUSrcD;
             ALUOp1SrcE <= ALUOp1SrcD;
+            funct3E <= funct3D;
         end
     end
 endmodule

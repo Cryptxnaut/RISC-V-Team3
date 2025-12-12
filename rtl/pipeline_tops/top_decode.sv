@@ -42,12 +42,16 @@ module top_decode #(
     output logic                     ALUSrcE,
     output logic                     JalrE,
     output logic [1:0]               ALUOp1SrcE,
+    output logic [2:0]               funct3E,
     output logic [DATA_WIDTH-1:0] a0
 );
 
     assign Rs1D = InstrD[19:15];
     assign Rs2D = InstrD[24:20];
     assign RdD  = InstrD[11:7];
+    
+    logic [2:0] funct3D;
+    assign funct3D = InstrD[14:12];
 
     // Control signals
     logic        RegWriteD;
@@ -139,6 +143,7 @@ module top_decode #(
         .ALUControlD(ALUControlD),
         .ALUSrcD    (ALUSrcD),
         .ALUOp1SrcD (ALUOp1SrcD),
+        .funct3D    (funct3D),
 
         .Rs1E       (Rs1E),
         .Rs2E       (Rs2E),
@@ -158,7 +163,8 @@ module top_decode #(
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
         .ALUOp1SrcE (ALUOp1SrcE),
-        .JalrE      (JalrE)
+        .JalrE      (JalrE),
+        .funct3E    (funct3E)
     );
 
 endmodule

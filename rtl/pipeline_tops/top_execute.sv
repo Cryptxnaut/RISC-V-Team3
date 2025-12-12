@@ -16,6 +16,7 @@ module top_execute #(
     input logic [2:0] ALUControlE,
     input logic ALUSrcE,
     input logic [1:0] ALUOp1SrcE,
+    input logic [2:0] funct3E,
     input logic [DATA_WIDTH-1:0] RD1E,
     input logic [DATA_WIDTH-1:0] RD2E,
     input logic [DATA_WIDTH-1:0] PCE,
@@ -41,6 +42,7 @@ module top_execute #(
     output logic [DATA_WIDTH-1:0] WriteDataM,
     output logic [WRITE_WIDTH-1:0] RdM,
     output logic [DATA_WIDTH-1:0] PCPlus4M,
+    output logic [2:0] funct3M,
     output logic [DATA_WIDTH-1:0] PCTargetE,
     output logic ResultSrcE_isLoad,  //added in as input to hazard unit
     output logic PCSrcE  //changed from ZeroE
@@ -135,6 +137,7 @@ module top_execute #(
         .WriteDataE(WriteDataE),
         .RdE(RdE),
         .PCPlus4E(PCPlus4E),
+        .funct3E(funct3E),
 
         .RegWriteM(RegWriteM),
         .ResultSrcM(ResultSrcM),
@@ -142,7 +145,8 @@ module top_execute #(
         .ALUResultM(ALUResultM_M),
         .WriteDataM(WriteDataM),
         .RdM(RdM),
-        .PCPlus4M(PCPlus4M)
+        .PCPlus4M(PCPlus4M),
+        .funct3M(funct3M)
     );
 
     assign Rs1E_hu = Rs1E;

@@ -7,6 +7,7 @@ module data_mem #(
 )(
     input logic clk,
     input logic MemWriteM,
+    input logic [2:0] funct3M, //determines byte/half/word access
     input logic [ADDRESS_WIDTH-1:0] ALUResultM,
     input logic [DATA_WIDTH-1:0] WriteDataM,
     output logic [DATA_WIDTH-1:0] ReadDataM
@@ -22,20 +23,78 @@ module data_mem #(
 
     //converts byte offset to word index (32 bit so remove 2 LSBs)
     wire [MEM_ADDR_WIDTH-1:0] mem_index = offset[MEM_ADDR_WIDTH+1:2]; //word aligned
+    
+    // Byte offset within the word (bits [1:0] of address)
+    wire [1:0] byte_offset = offset[1:0];
 
-    always_ff @(posedge clk) begin
-        if(MemWriteM) begin
-            mem[mem_index] <= WriteDataM; // write data to memory
+    // Load the init file if provided
+    initial begin
+        if (INIT_FILE != "") begin
+            $readmemh(INIT_FILE, mem);
         end
     end
 
-    // read data from memory
+    //Write logic handle byte, halfword, and word writes
+    always_ff @(posedge clk) begin
+        if(MemWriteM) begin
+            case(funct3M)
+                3'b000: begin //SB - store byte
+                    case(byte_offset)
+                        2'b00: mem[mem_index][7:0]   <= WriteDataM[7:0];
+                        2'b01: mem[mem_index][15:8]  <= WriteDataM[7:0];
+                        2'b10: mem[mem_index][23:16] <= WriteDataM[7:0];
+                        2'b11: mem[mem_index][31:24] <= WriteDataM[7:0];
+                    endcase
+                end
+                3'b001: begin //SH - store halfword
+                    case(byte_offset[1])
+                        1'b0: mem[mem_index][15:0]  <= WriteDataM[15:0];
+                        1'b1: mem[mem_index][31:16] <= WriteDataM[15:0];
+                    endcase
+                end
+                3'b010: begin //W - store word
+                    mem[mem_index] <= WriteDataM;
+                end
+                default: mem[mem_index] <= WriteDataM; //Default to word
+            endcase
+        end
+    end
+
+    //Read logic: hanndles byte, halfword, and word reads with sign extension
     always_comb begin
-        ReadDataM = mem[mem_index];
+        case(funct3M)
+            3'b000: begin //LB - load byte (sign-extended)
+                case(byte_offset)
+                    2'b00: ReadDataM = {{24{mem[mem_index][7]}},  mem[mem_index][7:0]};
+                    2'b01: ReadDataM = {{24{mem[mem_index][15]}}, mem[mem_index][15:8]};
+                    2'b10: ReadDataM = {{24{mem[mem_index][23]}}, mem[mem_index][23:16]};
+                    2'b11: ReadDataM = {{24{mem[mem_index][31]}}, mem[mem_index][31:24]};
+                endcase
+            end
+            3'b001: begin //LH - load halfword (sign-extended)
+                case(byte_offset[1])
+                    1'b0: ReadDataM = {{16{mem[mem_index][15]}}, mem[mem_index][15:0]};
+                    1'b1: ReadDataM = {{16{mem[mem_index][31]}}, mem[mem_index][31:16]};
+                endcase
+            end
+            3'b010: begin //LW - load word
+                ReadDataM = mem[mem_index];
+            end
+            3'b100: begin //LBU - load byte unsigned (zero-extended)
+                case(byte_offset)
+                    2'b00: ReadDataM = {24'b0, mem[mem_index][7:0]};
+                    2'b01: ReadDataM = {24'b0, mem[mem_index][15:8]};
+                    2'b10: ReadDataM = {24'b0, mem[mem_index][23:16]};
+                    2'b11: ReadDataM = {24'b0, mem[mem_index][31:24]};
+                endcase
+            end
+            3'b101: begin //LHU - load halfword unsigned (zero-extended)
+                case(byte_offset[1])
+                    1'b0: ReadDataM = {16'b0, mem[mem_index][15:0]};
+                    1'b1: ReadDataM = {16'b0, mem[mem_index][31:16]};
+                endcase
+            end
+            default: ReadDataM = mem[mem_index]; // Default to word
+        endcase
     end
 endmodule
-
-
-
-
-    

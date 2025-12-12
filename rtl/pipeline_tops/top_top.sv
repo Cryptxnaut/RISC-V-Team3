@@ -33,6 +33,7 @@ module top_top #(
     logic [2:0]             ALUControlE;
     logic                   ALUSrcE;
     logic [1:0]             ALUOp1SrcE;
+    logic [2:0]             funct3E;
 
     // Execute / Memory side + hazard
     logic [1:0]             ForwardAE, ForwardBE;
@@ -45,6 +46,7 @@ module top_top #(
     logic [DATA_WIDTH-1:0]  WriteDataM;
     logic [4:0]             RdM;
     logic [DATA_WIDTH-1:0]  PCPlus4M;
+    logic [2:0]             funct3M;
     logic                   ResultSrcE_isLoad;
     logic                   PCSrcE;
 
@@ -124,6 +126,7 @@ module top_top #(
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
         .ALUOp1SrcE (ALUOp1SrcE),
+        .funct3E    (funct3E),
 
 
         .a0         (a0)           // if your decode exposes a0; else comment this
@@ -149,6 +152,7 @@ module top_top #(
         .ALUControlE    (ALUControlE),
         .ALUSrcE        (ALUSrcE),
         .ALUOp1SrcE     (ALUOp1SrcE),
+        .funct3E        (funct3E),
         .RD1E           (RD1E),
         .RD2E           (RD2E),
         .PCE            (PCE),
@@ -175,6 +179,7 @@ module top_top #(
         .WriteDataM     (WriteDataM),
         .RdM            (RdM),
         .PCPlus4M       (PCPlus4M),
+        .funct3M        (funct3M),
         .PCTargetE      (PCTargetE),
         .ResultSrcE_isLoad(ResultSrcE_isLoad),
         .PCSrcE         (PCSrcE)
@@ -199,6 +204,7 @@ module top_top #(
         .RegWriteM   (RegWriteM),
         .ResultSrcM  (ResultSrcM),
         .MemWriteM   (MemWriteM),
+        .funct3M     (funct3M),
 
 
         .ALUResultM_E(ALUResultM_E),
