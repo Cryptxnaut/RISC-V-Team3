@@ -138,6 +138,7 @@ module top_decode #(
         .ResultSrcD (ResultSrcD_full), //changed from ResultSrcD_isLoad
         .MemWriteD  (MemWriteD),
         .JumpD      (JumpD),
+        .JalrD      (JalrD),
         .BranchD    (BranchD),
         .BranchIsNE_D(BranchIsNE_D),
         .ALUControlD(ALUControlD),
