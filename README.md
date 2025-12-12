@@ -1,20 +1,16 @@
 # Group 3 RISC-V CPU
 
 ## Repository structure:
-The repository is comprised of 8 branches:
+The repository is comprised of 4 branches:
 - main (contains the original single cycle RISC V CPU FIX THIS SO MAIN CONTAINS PIPELINED CACHE)
 - Pipelined (contains the pipelined version of our CPU, with the hazard unit)
 - Cache (contains the version of the pipelined CPU with cache)
 - BranchPrediction - (contains the version of the pipelined CPU with cache and branch prediction)
 
-And branches where team members worked on their seperate work (though this was only used for the single cycle - merges and rebases were adopted after)
-- Jai 
-- Xabat 
-- Vincent
-- Aarush
+And branches where team members worked on their seperate work (though this was only used for the single cycle - merges and rebases were adopted after), which have since been deleted.
 
 ## Summary:
-For this project, our group was able to produce a fully functioning 5-stage pipelined RISC-V CPU with hazard detection for pipelining, as well as an integrated level 1 2-way associative cache. It allows for full implementation of the base level RV32I instructions.
+For this project, our group was able to produce a fully functioning 5-stage pipelined RISC-V CPU with hazard detection for pipelining, as well as an integrated level 1 2-way associative cache. It allows for full implementation of the base level RV32I instructions. We have thus developed 4 CPUs.
 
 The CPU has been tested with meticuolous module by module testing followed by integration testing mostly with the use of Google Test (gtest). For each repo key branch (pipelined, single cycle and cache) the folder tb contains the tests relevant to all seperate .sv files.
 We decided to be extremely thourough with testing and verification for predicatibility of outputs in each and every stage. Although some modules were modified after the test was written, testing was still confirmed with GTKWave in the latter case (more on this in LINK).
