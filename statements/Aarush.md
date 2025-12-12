@@ -375,7 +375,7 @@ This creates a variable delay between 50 and 113 cycles.
 - **Understanding pipelining at the architectural level**  
   Working mostly on the pipelined CPU helped me understand how a single-cycle design maps onto a multi-stage pipeline. I learned how responsibilities are split across stages, how control signals must be generated early and carried forward, and how architectural decisions (branches, jumps, loads, stores) impact multiple stages at once. This made the content of pipelining that was taught in lectures much easier to understand.
 
-- **Improved understanding of RISC-V assembly** 
+- **Improved understanding of RISC-V assembly**     
   Writing the F1 lights assembly program significantly improved my confidence with RISC-V assembly. Implementing loops, control flow, and delays forced me to reason carefully about register usage, calling conventions, and instruction semantics.
 
 - **Learning Git**  
