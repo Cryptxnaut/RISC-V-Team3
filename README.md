@@ -217,7 +217,3 @@ Although we successfully extended our CPU with pipelining, hazard handling, a da
     Achieving this requires structures such as a reorder buffer, reservation stations, and register renaming. It would significantly increase CPU utilisation and hide latency.
 
 
-Essentially, branch prediction would allow us to guess the direction of a branch before the actual condition is known, keeping the pipeline full instead of stalling to see which path will be taken. Since delays and mispredicted branchs can be expensive, this would further improve throughput and reduce wasted work.
-
-
-
