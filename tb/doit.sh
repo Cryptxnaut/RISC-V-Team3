@@ -59,7 +59,7 @@ for file in "${files[@]}"; do
 
     # Special handling for verify.cpp
     if [ "$test_name" == "verify.cpp" ]; then
-        test_name="top_top"
+        test_name="top"
     fi
 
     echo "==== Running test: $file ===="
