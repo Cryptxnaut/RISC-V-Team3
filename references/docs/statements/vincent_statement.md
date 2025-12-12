@@ -36,7 +36,9 @@ What I found amazing with google test was the expected vs true value at the end-
 - (b) I adapted our single cycle CPU to the verification.cpp format Professor Cheung imposed, which proved to be quite **the** challenge (see self reflection LINK). 
 
 ### (3) Pipeline and Hazard Unit
-- (a) I debugged and wrote all testbenches for the modules in the Pipeline branch (LINK) apart from the top modules, which were handled by Xabat
+- (a) I debugged and wrote all testbenches for the modules in the Pipeline branch (LINK) apart from the top modules, which were handled by Xabat. It was much easier to write testbenches this time, because I had an extremely good grasp at how they work given I wrote 10+ for the single cycle version. The main difference was the negedge/ NGT for the pipeline register saves, but other than that quite smooth sailing.
 
 ### (4) Vbuddy and Software Interactions
-- ()
+- (a) Probably the **hardest** bit all things considered. Updating our code to the verify.cpp format took a long time already, but didn't prepare us for this. I had to learn bash in a couple days on my own, as well as Verilator command writing, which isn't very detailed online nor in the onlectures...
+The main problem I faced (more on this in personal reflection LINK) is that there is _so much under the hood_ for compilation. In lectures or labs, we take for granted the ./doit.sh that miraculeously works everytime... but this was a whole different story - so many files to manage, not in the same folder, and barely ANY guidance from verilator on if it managed to read the file or not. Understanding the directory structure/hierarchy and how it related to Verilator compilation took a day alone- when everything just _works_ in labs, you don't try to understand from where the .sh is executing!
+Then came making it all work with vbuddy. Hours had to be spent understanding in the vbuddy.cpp file 
