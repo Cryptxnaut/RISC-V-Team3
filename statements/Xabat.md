@@ -225,7 +225,9 @@ After all the pipeline stage tops were complete, I took the responsibility of wr
 
 **Pipeline Top Testbenches**
 
-I wrote the relevant testbenches for the pipeline stage top submodules once they were complete. Vincent, our primary "verification" engineer, was busy so I decided to do this part. It was challenging at first to get the hang of how the testbenches were written, but Vincent's previous testbench programs helped a lot. There were various issues with the testing, which I believed to indicate that the cpu program had mistakes. Eventually, I came to realize that the code was actually correct and it was my testbenches that were inserting incorrect expected values. After I realized this, the rest of the restbenches became a lot more straightforward to write. 
+I wrote the relevant testbenches for the pipeline stage top submodules once they were complete. Vincent, our primary "verification" engineer, was busy so I decided to do this part. It was challenging at first to get the hang of how the testbenches were written, but Vincent's previous testbench programs helped a lot. To guarantee correctness, I tried to implement various different test cases so that nothing would be left out. The testbenches can be seen in in these commit histories:
+
+There were various issues with the testing, which I initially believed to indicate that the cpu program had mistakes. Eventually, I came to realize that the code was in fact correct and that it was my testbenches that were inserting incorrect expected values. After I realized this, the rest of the testbenches became a lot more straightforward to write. This debugging process further consolidated my knowledge on the cpu modules. 
 
 **Partial Contribution**
 
