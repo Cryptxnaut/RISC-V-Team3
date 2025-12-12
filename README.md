@@ -214,7 +214,7 @@ Although we successfully extended our CPU with pipelining, hazard handling, a da
       - Execute independent instructions as soon as their operands are ready
       - Avoid unnecessary stalls caused by slow operations (e.g., cache misses)
 
-    Achieving this requires structures such as a reorder buffer (ROB), reservation stations, and register renaming. It would significantly increase CPU utilization and hide latency.
+    Achieving this requires structures such as a reorder buffer, reservation stations, and register renaming. It would significantly increase CPU utilisation and hide latency.
 
 
 Essentially, branch prediction would allow us to guess the direction of a branch before the actual condition is known, keeping the pipeline full instead of stalling to see which path will be taken. Since delays and mispredicted branchs can be expensive, this would further improve throughput and reduce wasted work.
