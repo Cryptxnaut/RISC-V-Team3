@@ -113,15 +113,17 @@ Below is a directed acyclic graph (DAG) which shows the relationship between the
 
 **Single-Cycle CPU:**
 
-As per the guidelines, we started with Lab4, which was enhanced and built into a complete single-cycle CPU consisting of major stages including the arithmetic logic unit (ALU), control unit, program counter, register file, and more. 
+As per the guidelines, we started with Lab4, which was enhanced and built into a complete single-cycle CPU consisting of major stages including the instructionm memory, arithmetic logic unit (ALU), control unit, program counter, register file, and more. 
 
-The program counter stage is pretty standard, where regularly it is incremented by 4, but jumps to a certain value when a jump instruction is carried out. 
+The program counter stage is pretty standard, where regularly it is incremented by 4, but jumps to a target address when a jump instruction is carried out. 
 
-The control unit  **Add in summary**
+Instruction Memory - The PC output selects a 32-bit instruction from the instruction ROM. This instruction is then decoded to determine which operation the CPU must perform.
 
-The ALU   **Add in summary** 
+The control unit interprets the instruction’s opcode (and funct3/funct7 fields when needed) and generates all control signals required for the datapath.
 
-The register file was designed so that it writes on the negative clock edge and reads combinationally for ideal functionality and timing. 
+The ALU performs arithmetic and logical operations such as: add/subtract , AND/OR, Set-Less-Than (SLT), and branch comparisons (via EQ flag). The result is used for arithmetic instructions, updating the PC, and calcultating memory addresses for loads and stores.
+
+The register file provides two read ports and one write port. Register writes occur at the end of each instruction, allowing results to be stored for future use. It was designed so that it writes on the negative clock edge and reads combinationally for ideal functionality and timing. 
 
 **Pipelining and Hazard Handling:**
 
