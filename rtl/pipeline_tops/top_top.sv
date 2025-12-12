@@ -201,7 +201,7 @@ module top_top #(
         .ADDRESS_WIDTH(ADDRESS_WIDTH),
         .DATA_WIDTH   (DATA_WIDTH),
         .MEMORY_SIZE  (131072),
-        .BASE_ADDRESS (32'h00000000),
+        .BASE_ADDRESS (32'h00010000),  // Data memory starts at 0x10000
         .WRITE_WIDTH  (5)
     ) u_memory (
         .clk         (clk),
