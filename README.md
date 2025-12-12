@@ -13,7 +13,7 @@ And branches where team members worked on their seperate work (though this was o
 For this project, our group was able to produce a fully functioning 5-stage pipelined RISC-V CPU with hazard detection for pipelining, as well as an integrated level 1 2-way associative cache. It allows for full implementation of the base level RV32I instructions. We have thus developed 4 CPUs.
 
 The CPU has been tested with meticuolous module by module testing followed by integration testing mostly with the use of Google Test (gtest). For each repo key branch (pipelined, single cycle and cache) the folder tb contains the tests relevant to all seperate .sv files.
-We decided to be extremely thourough with testing and verification for predicatibility of outputs in each and every stage. Although some modules were modified after the test was written, testing was still confirmed with GTKWave in the latter case (more on this in LINK).
+We decided to be extremely thourough with testing and verification for predicatibility of outputs in each and every stage. Although some modules were modified after the test was written, testing was still confirmed with GTKWave in the latter case.
 
 ## CPU Schematic:
 Our full CPU design was based upon the Harris and Harris RISC-V architecture. Below is the diagram that was used as reference for our full design.
@@ -41,6 +41,12 @@ We also implemented scrum sprints into our project management, which demanded di
 
 | File Name     |  Jai  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  | Xabat &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;       | Vincent &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;       |  Aarush  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;        |
 |:-------------|:----------------:|:----------:|:------------:|:--------------:|
+| All unit tests in single cycle CPU (Folder UnitTests) |  |  | x|
+| All unit tests in pipelined cycle CPU (Folder UnitTests) |  |  | x|
+| All top tests in single cycle CPU (Folder UnitTests) |  |  | x |
+| All top tests in pipelined cycle CPU (Folder UnitTests) |  | x | |
+| All tests in cache CPU (Folder UnitTests) | x |  | |
+| All tests in pipelined cache branch prediction CPU (Folder UnitTests) | x |  | |
 | alu.sv | x |  | |
 | alu_tb.cpp & alu_testbench.h |  | | x |
 | alu_top.sv |x | |  |
@@ -94,7 +100,11 @@ We also implemented scrum sprints into our project management, which demanded di
 | F1Assembly.s | | | | x
 | data_cache.sv | x| | |
 | branch_predictor.sv | x| | |
-| cpu_testbench.h, verify.cpp | x| | |
+| cpu_testbench.h, verify.cpp | x| | x|
+| f1_vbuddy.cpp | | | x|
+| pdf_vbuddy.cpp | | | x|
+
+
 
 <i>LEGEND :       `x` = full responsibility;  `p` = partial contribution; </i>
 
