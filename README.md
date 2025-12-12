@@ -134,11 +134,11 @@ An issue with pipelining is it introduces data and control hazards, which is why
 
 **Cache:**
 
-**Add in summary**
+To improve memory performance, we implemented a 2-way set-associative cache with 8 sets (16 total cache lines) and 4-word blocks. The cache uses a write-back policy with dirty bit tracking, meaning writes update the cache first and only write to main memory when a dirty line is evicted. We implemented Least Recently Used (LRU) replacement to determine which way to evict on a cache miss. The cache operates with a multi-cycle state machine to handle misses and evictions. A critical challenge was ensuring proper cache stall propagation, where all pipeline stages must freeze during multi-cycle cache operations to prevent instruction loss. This required careful timing coordination between the cache's MemReadyM signal and the hazard unit's stall logic, particularly protecting the FlushE signal with ~cacheStall to avoid flushing instructions during ongoing cache operations.
 
 **Branch Prediction**
 
-**Add in summary**
+To reduce control hazard penalties, we implemented a 2-bit saturating counter branch predictor with 256 entries. The predictor uses PC[9:2] for indexing and implements four states: Strongly Not Taken (00), Weakly Not Taken (01), Weakly Taken (10), and Strongly Taken (11). The prediction is made in the Fetch stage and propagated through the pipeline registers (F_D and D_E) to the Execute stage, where the actual branch outcome is compared against the prediction. The 2-bit counter approach is much better than 1-bit predictors because it doesn't change state on a single misprediction, making it more robust for loop exits. Currently, the predictor trains and learns branch patterns but doesn't  steer fetch. Future enhancement would add a Branch Target Buffer (BTB) to cache target addresses, enabling speculative fetch and achieving estimated 40% performance improvement.
 
 ## Evidence
 
@@ -200,7 +200,20 @@ This script the following:
 
 ### 5. Running the verification tests
 
-**Please add explanation**
+```
+cd tb
+./doit.sh tests/verify.cpp
+```
+This will:
+- Build the CPU testbench using Verilator with verify.cpp
+- Run all 5 assembly test programs sequentially:
+- 1_addi_bne - Tests ADDI and BNE instructions
+- 2_li_add - Tests LI pseudo-instruction and ADD
+- 3_lbu_sb - Tests load byte unsigned (LBU) and store byte (SB)
+- 4_jal_ret - Tests JAL (jump and link) and RET (return)
+- 5_pdf - Tests the complete PDF program with Gaussian data
+- Compare the final register state (a0 value) against expected outputs
+- Display PASS or FAIL for each test
 
 ## Potential Future Improvements
 
