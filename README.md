@@ -170,14 +170,21 @@ This script will:
 
 ### 4. Running the Reference PDF Program
 
-To assemble and run it:
+To run the reference program, you enter the command `./run_pdf.sh` followed by the desired `.mem` file.
+
+Example: testing with _gaussian.mem_:
 
 ```bash
-./run_f1.sh
+./run_pdf.sh gaussian
 ```
+This script the following:
 
-#### Reference Program
-To test the Reference Program
+- loads the selected .mem file into data memory
+- assembles PDFAssembly.s into program.hex
+- runs the Verilator simulation
+- captures the output values of a0 after the build stage completes
+
+###
 
 ## Potential Future Improvements
 
