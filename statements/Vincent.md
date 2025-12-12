@@ -445,11 +445,11 @@ Seeing as the Harris & Harris implementation was different, mainly due to non by
 Initially, we had the simple Harris & Harris design in mind, which I wrote by hand to understand all the connection:
 | **Initial Single Cycle** | **Prototype Single Cycle** |
 |--------------------------|----------------------------|
-| ![](../images/initialsinglecycle.jpeg)<br>_Early simplified conceptual layout_ | ![](../images/prototypesinglecycle.jpeg)<br>_Refined implementation diagram_ |
+| ![](../references/docs/images/initialsinglecycle.jpeg)<br>_Early simplified conceptual layout_ | ![](../docs/references/images/prototypesinglecycle.jpeg)<br>_Refined implementation diagram_ |
 We ended up by implementing the above (some wires are not represented for readability). This was extremely helpful to understand the single cycle CPU!
 
  For pipelined (and cache) though, strict following of Harris & Harris's implementation worked fine so we followed this diagram:
-![Prototype Pipeline Cycle](../images/pipelineddesign.png).
+![Prototype Pipeline Cycle](../references/docs/images/pipelineddesign.png).
 
 ## Self-reflection 
 
