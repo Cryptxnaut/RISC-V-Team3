@@ -8,10 +8,18 @@
 |-|
 | [Summary](#summary) |
 | [Contributions](#contributions) |
+| &nbsp;&nbsp;&nbsp;• [Lab 4](#1-lab-4) |
+| &nbsp;&nbsp;&nbsp;• [Single Cycle](#2-single-cycle) |
+| &nbsp;&nbsp;&nbsp;• [Pipeline and Hazard Unit](#3-pipeline-and-hazard-unit) |
+| &nbsp;&nbsp;&nbsp;• [Vbuddy and Software Interactions](#4-vbuddy-and-software-interactions) |
+| &nbsp;&nbsp;&nbsp;• [Testbenching as a whole](#testbenching-as-a-whole) |
+| &nbsp;&nbsp;&nbsp;• [What are we looking at?](#what-are-we-looking-at) |
 | [Self-reflection](#self-reflection) |
-| [Extra notes](#extra-notes) |
+| &nbsp;&nbsp;&nbsp;• [What I learnt](#what-i-learnt) |
+| &nbsp;&nbsp;&nbsp;• [Mistakes & What I would’ve done differently](#what-i-wouldve-done-differently--mistakes-i-made) |
 | [Why building a CPU mattered](#why-building-a-cpu-mattered) |
 | [Acknowledgments](#acknowledgments) |
+| [Jump to top](#vincent-bossards-personal-statement) |
 
 ## Summary
 
@@ -121,7 +129,8 @@ case (MemOp)
 - (g) I helped fixed issues/ debug/ rewrote (more on this in the [contributions](#pipeline_and_hazard_unit)) in the pipelined version of the CPU with Jai (see commit [40a259](https://github.com/Cryptxnaut/RISC-V-Team3/commit/40ae2599c0f7e97263164874d067327d60d112fe)), notably with hazard unit logic and the pipelined control unit. As for the single cycle, this version involved adding signal `MemOp`, but also `BranchIsNE` and other signals ([c8051fa]https://github.com/Cryptxnaut/RISC-V-Team3/commit/c8051fa0020a68a519b14fb26244faccb13f6eed).
 
 ### (3) Pipeline and Hazard Unit
-- (a) I debugged and wrote all testbenches for the modules in the Pipeline branch apart from the top modules (commits in [Summary](#summary)), which were handled by Xabat. It was much easier to write testbenches this time, because I had an extremely good grasp at how they work given I wrote 10+ for the single cycle version. The main difference was the negedge/ NGT for the pipeline register saves, but other than that quite smooth sailing.
+- (a) I debugged and wrote all testbenches for the modules in the Pipeline branch apart from the top modules (commits in [Summary](#summary)), which were handled by Xabat. It was much easier to write testbenches this time, because I had an extremely good grasp at how they work given I wrote 10+ for the single cycle version. The main difference was the negedge/ NGT for the pipeline register saves, but other than that quite smooth sailing. <br>
+Generally, the pipelined version exhited the same bugs as the single cycle version so changes from the basic CPU were propagated through to pipeline (and cache as well).
 
 ### (4) Vbuddy and Software Interactions
 - (a) Probably the **hardest** bit all things considered. Updating our code to the verify.cpp format took a long time already, but didn't prepare us for this. I had to learn bash in a couple days on my own, as well as Verilator command writing, which isn't very detailed online nor in the onlectures...
@@ -431,6 +440,16 @@ RegFileTestbench() {
 }
 ```
 
+### What are we looking at?
+Seeing as the Harris & Harris implementation was different, mainly due to non byte addressing, it was decided to make a schematic of what was to be implemented:
+Initially, we had the simple Harris & Harris design in mind, which I wrote by hand to understand all the connection:
+| **Initial Single Cycle** | **Prototype Single Cycle** |
+|--------------------------|----------------------------|
+| ![](../images/initialsinglecycle.jpeg)<br>_Early simplified conceptual layout_ | ![](../images/prototypesinglecycle.jpeg)<br>_Refined implementation diagram_ |
+We ended up by implementing the above (some wires are not represented for readability). This was extremely helpful to understand the single cycle CPU!
+
+ For pipelined (and cache) though, strict following of Harris & Harris's implementation worked fine so we followed this diagram:
+![Prototype Pipeline Cycle](../images/pipelineddesign.png).
 
 ## Self-reflection 
 
@@ -455,7 +474,7 @@ Nights of toughest struggles, spent understanding how to run the pdf file... (mo
 Jai and I tend to prioritise deep understanding, which made us particularly effective at debugging and diagnosing subtle architectural issues, even if this approach was sometimes slower. <br>In contrast, Aarush and Xabat work with a strong focus on speed and implementation efficiency - they were able to produce SystemVerilog modules rapidly, document them clearly, and link them together in top files.<br>
 This diversity of approaches proved valuable: rapid implementation paired with thorough verification allowed the team to progress steadily while maintaining reliability.
 
-- The importance of **UNDERSTANDING**. Unfortunately, it's something that seems to really be set aside in engineering in general... IT's a fact. A simple example could be learning about contour integrals in maths without even knowing what a polya vector field is. Or, assuming a system is unstables if it's transfer functions has poles outside the unit circle in the s plane... So much is studied for applications, but never comprehension. Simple replication. <br><br>
+- The importance of **UNDERSTANDING**. Unfortunately, it's something that seems to really be set aside in engineering in general... It's a fact. A simple example could be learning about contour integrals in maths without even knowing what a polya vector field is. Or, assuming a system is unstables if it's transfer functions has poles outside the unit circle in the s plane... So much is studied for applications, but never comprehension. Simple replication. <br><br>
 As someone who likes understanding, this project provided me with a complete opposite experience in terms of learning. Indeed, you can only get so far by copying the Harris & Harris design. The Vbuddy PDF program is really a testament to understanding, and byte addressing isn't included in Harris & Harris. It requires deep comprehension of how memory works, how the C++ program should execute... things that cannot be done by simple copying. Even the file hierarchy requires profound understanding! <br><br>
 It was extremely pleasing to see this dimension to the project. It is clear that Professor Cheung was intentional in the complexity, making it extremely rewarding when success comes around. Getting PDF to run on Vbuddy was like solving a puzzle with an unkown piece, trying to uncover the truth when it is so far yet so close...
 
