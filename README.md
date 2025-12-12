@@ -79,9 +79,9 @@ We also implemented scrum sprints into our project management, which demanded di
 | M_W.sv |x | | |p
 | M_W_tb.cpp & M_W_testbench.h | | x | x|
 | top_fetch.sv | p| x | |
-| top_fetch_tb.cpp & top_fetch_testbench.h | p| x | |
+| top_fetch_tb.cpp & top_fetch_testbench.h | | x | |
 | top_decode.sv |p | | |x
-| top_decode_tb.cpp & top_decode_testbench.h |p | x | |
+| top_decode_tb.cpp & top_decode_testbench.h | | x | |
 | top_execute.sv |x | | |p
 | top_execute_tb.cpp & top_execute_testbench.h | | x | |
 | top_memory.sv |p | x | |p
