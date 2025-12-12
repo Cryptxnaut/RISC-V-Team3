@@ -1,3 +1,11 @@
+# Xabat's Personal Statemeent
+
+Name: Xabat Eceiza Shen
+
+CID: 02583557
+
+GitHub username: Xabat06
+
 ## Contents
 
 ## Overview
@@ -12,7 +20,7 @@ I found this project to be extremely valuable experience for both learning the c
 ## Code
 Here, I will explain the key technical work that I did, with relevant code attached. 
 
-**Program Counter**
+### Program Counter
 
 The program counter was relatively straightforward to design, despite being an essential part of the CPU. Essentially, the key logic that had to be implemented here was a multiplexer that chooses to either increment regularly or jump to a certain value depending on the immediate coming from the intruction. This is controlled by the control units output. Strictly speaking, jumps in the program counter only occur when the instruction is B-type, JAL or JALR, with the rest producing a regular counter increment. 
 
@@ -51,14 +59,14 @@ These commits show how the program counter developed from single-cycle to pipeli
 -> 
 [pc_commit2](https://github.com/Cryptxnaut/RISC-V-Team3/commit/74a647ed2fd69a8475e143c1f058794c9dd4f646)
 
-**Single-Cycle CPU Top**
+### Single-Cycle CPU Top
 
 The top module is a crucial part of the full design, as it connects all the individual submodules together into one large integrated system. Personally, it was also extremely valuable to design since it required me to look into every single module thoroughly. This led me to understand the entire CPU very well as I had to know what everything was reponsible for. Though it took some time to go through it all and match the variables, I learned a lot from it. 
 
 [f5b0029](https://github.com/Cryptxnaut/RISC-V-Team3/commit/f5b00298cfec0dac91d728524852515446191e28)
 
 
-**Pipeline Registers**
+### Pipeline Registers
 
 Pipelining allows the CPU to work on multiple instructions at the same time by dividing execution into stages, increasing throughput. Moving onto the pipeline stage of the CPU, a couple things had to be implemented, namely the pipeline registers, the rewiring between the modules, and the hazard unit. 
 
@@ -148,9 +156,11 @@ D_E register logic:
 Further variables were later added to accomodate the cache and branch prediction stages.
 
 
-**Pipeline Tops**
+### Pipeline Tops
 
 After making all the pipeline registers, it was time to rewire everything. We decided to make a top module for each stage of pipelining for it to be more organized. This also made it easier to test and debug than having just a single top file with everything inside of it. These top modules are essentially just to connect the variables properly across related modules. 
+
+**top_fetch & top_memory**
 
 I was reponsible for the fetch and memory stage tops, while Jai and Aarush wrote the other three. Having the experience from the single-cycle cpu top, this went a lot more smoothly since I already understood all the modules. However, due to modules having constant updates such as the control unit, I had to learn them in real time and add them into the top modules. Furthermore, there were mistakes that I found while going through other members' code, which I fixed and informed them about in a timely manner to make sure they were fixed correctly. 
 
@@ -234,14 +244,22 @@ endmodule
 
 ```
 
+Here are the commit histories for the other top submodules written by me: 
+
+[5dbcf82](https://github.com/Cryptxnaut/RISC-V-Team3/commit/5dbcf8246d4adebfe3ff8ef560a5a29ac34accdf)
+
+[17e9d88](https://github.com/Cryptxnaut/RISC-V-Team3/commit/17e9d88d84cf4e711e3cbcea0e22640b74ac787b)
+
+**top_top**
+
 After all the pipeline stage tops were complete, I took the responsibility of writing the fully integrated top_top module to connect all the individual top submodules with each other and with the hazard unit. In this process, I truly realized the importance of working in proper steps, building up projects one concrete step at a time. Despite the final top_top taking long enough to integrate already, it would have been unimaginable how long it would have taken without having done the individual top submodules beforehand. In this process, I once again verified that the top submodules from the other members were implemented properly, then connected them together. As can be seen in the 
 [commit1](https://github.com/Cryptxnaut/RISC-V-Team3/commit/ed6e634c089b81639e64999575580c8ed1bc34a8), 
 [commit2](https://github.com/Cryptxnaut/RISC-V-Team3/commit/1a7c6aa3875970fd5d29564d4464bb077e32e482)
 history, many issues across files had to be fixed along with building top_top. 
 
-**Pipeline Top Testbenches**
+### Pipeline Top Testbenches
 
-I wrote the relevant testbenches for the pipeline stage top submodules once they were complete. Vincent, our primary "verification" engineer, was busy so I decided to do this part. It was challenging at first to get the hang of how the testbenches were written, but Vincent's previous testbench programs helped a lot. To guarantee correctness, I tried to implement various different test cases so that nothing would be left out. The testbenches can be seen in in these commit histories:
+I wrote the relevant testbenches for the pipeline stage top submodules once they were complete. Vincent, our primary "verification" engineer, was busy so I decided to do this part. It was challenging at first to get the hang of how the testbenches were written as well as learning to use Google Test as GTKwave and Vbuddy were used on all my past testbenches. However, Vincent's testbench programs helped significantly to learn gtest and its testbench formats. To guarantee correctness, I tried to implement various different test cases so that nothing would be left out. The testbenches can be seen in in these commit histories:
 
 [top_fetch testbench commit](https://github.com/Cryptxnaut/RISC-V-Team3/commit/21888301b60caa3bb20a881b1dd8c1fc5ee2e977)
 
@@ -255,9 +273,17 @@ I wrote the relevant testbenches for the pipeline stage top submodules once they
 
 There were various issues with the testing, which I initially believed to indicate that the cpu program had mistakes. Eventually, I came to realize that the code was in fact correct and that it was my testbenches that were inserting incorrect expected values. After I realized this, the rest of the testbenches became a lot more straightforward to write. This debugging process further consolidated my knowledge on the cpu modules, as well as testbench design. 
 
-**Partial Contribution**
+### Partial Contribution
 
-Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module [f7346a3](https://github.com/Cryptxnaut/RISC-V-Team3/commit/f7346a306ccc0e844f1a54ff8b4de344c04a355a). However, most of the further developments were done by Aarush and other teammates.
+Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module 
+[f7346a3](https://github.com/Cryptxnaut/RISC-V-Team3/commit/f7346a306ccc0e844f1a54ff8b4de344c04a355a). 
+However, most of the further developments were done by Aarush and other teammates.
 
+In addition, as the hazard unit is a crucial part of the pipelined cpu, I discovered some of its logic along with Jai, though it was Jai who wrote the code and implemented it. 
 
+## Self-Reflection
+
+# What I learned
+
+# Mistakes and Potential Improvements
 
