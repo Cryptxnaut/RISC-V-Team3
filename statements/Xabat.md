@@ -71,7 +71,7 @@ module F_D:
             PCPlus4D <= 32'b0;
             PCD <= 32'b0;
         end
-        else if (en) begin
+        else if (en) begin  //~Stall
             InstrD <= InstrF;
             PCD <= PCF;
             PCPlus4D <= PCPlus4F;
@@ -81,31 +81,8 @@ module F_D:
 
 module D_E:
 ```sv
-    always_ff @(posedge clk or posedge rst) begin
-        if (rst) begin
-            //asynchronous reset
-            Rs1E <= 5'b0;
-            Rs2E <= 5'b0;
-            RD1E <= 32'b0;
-            RD2E <= 32'b0;
-            PCE <= 32'b0;
-            RdE <= 5'b0;
-            ImmExtE <= 32'b0;
-            PCPlus4E <= 32'b0;
-
-            RegWriteE <= 1'b0;
-            ResultSrcE <= 2'b00;
-            MemWriteE <= 1'b0;
-            JumpE <= 1'b0;
-            JalrE <= 1'b0;
-            BranchE <= 1'b0;
-            BranchIsNE_E <= 1'b0;
-            ALUControlE <= 3'b000;
-            ALUSrcE <= 1'b0;
-            ALUOp1SrcE <= 2'b00;
-            funct3E <= 3'b000;
-        end
-        else if (clr) begin
+    always_ff @(posedge clk) begin //sync enable
+        if (clr) begin
             //Flush
             Rs1E <= 5'b0;
             Rs2E <= 5'b0;
@@ -120,15 +97,13 @@ module D_E:
             ResultSrcE <= 2'b00;
             MemWriteE <= 1'b0;
             JumpE <= 1'b0;
-            JalrE <= 1'b0;
             BranchE <= 1'b0;
             BranchIsNE_E <= 1'b0;
             ALUControlE <= 3'b000;
             ALUSrcE <= 1'b0;
-            ALUOp1SrcE <= 2'b00;
-            funct3E <= 3'b000;
+            ByteEnE <= 4'b1111; //added for Cache
         end
-        else begin
+        else if (en) begin //~Stall
             Rs1E <= Rs1D;
             Rs2E <= Rs2D;
             RD1E <= RD1D;
@@ -142,13 +117,11 @@ module D_E:
             ResultSrcE <= ResultSrcD;
             MemWriteE <= MemWriteD;
             JumpE <= JumpD;
-            JalrE <= JalrD;
             BranchE <= BranchD;
             BranchIsNE_E <= BranchIsNE_D;
             ALUControlE <= ALUControlD;
             ALUSrcE <= ALUSrcD;
-            ALUOp1SrcE <= ALUOp1SrcD;
-            funct3E <= funct3D;
+            ByteEnE <= ByteEnD; //added for Cache
         end
     end
 ```
@@ -160,4 +133,5 @@ module D_E:
 **Partial Contribution**
 
 Since I completed the program counter early and the sign extend block feeds directly into the program counter, I helped generate the initial logic for sign extension and made the testbench for the module. However, most of the further developments were done by Aarush and other teammates.
+
 
