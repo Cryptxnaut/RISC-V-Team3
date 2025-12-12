@@ -99,7 +99,7 @@ We also implemented scrum sprints into our project management, which demanded di
 | branch_predictor.sv | x| | |
 | cpu_testbench.h, verify.cpp | x| | |
 
-LEGEND :       `x` = full responsibility;  `p` = partial contribution; 
+<i>LEGEND :       `x` = full responsibility;  `p` = partial contribution; </i>
 
 
 ## Major Stages
