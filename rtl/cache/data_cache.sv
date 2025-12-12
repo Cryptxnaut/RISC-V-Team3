@@ -135,67 +135,7 @@ module data_cache #(
         cpu_ready = (current_state == S_RESPOND);
     end
 
-    //update datapath on clk
-    // always_ff @(posedge clk) begin
-    //     case(current_state)
-    //         S_HIT: begin
-    //             //read hit
-    //             cpu_rdata <= cache_data[index][hit_way_id];
-
-    //             //write hit
-    //             if(cpu_we) begin
-    //                 for(int i = 0; i < 4; i++)
-    //                     if(cpu_byte_en[i])
-    //                         cache_data[index][hit_way_id][i*8 +: 8] <= cpu_wdata[i*8 +: 8];
-    //                 cache_dirty[index][hit_way_id] <= 1'b1;
-    //             end
-
-    //             //update lru 
-    //             if(hit_way_id == 0)
-    //                 lru_bit[index] <= 1;
-    //             else
-    //                 lru_bit[index] <= 0;
-    //         end
-
-    //         S_WRITEBACK: begin
-    //             if(mem_ready) cache_dirty[index][victim_way] <= 1'b0;
-    //         end
-
-    //         S_ALLOCATE: begin
-    //             if(mem_ready) begin
-    //                 cache_data[index][victim_way] <= mem_rdata;
-    //                 cache_tag[index][victim_way] <= tag;
-    //                 cache_valid[index][victim_way] <= 1'b1;#
-
-    //                 //full word
-    //                 cache_data[index][victim_way] <= mem_rdata;
-
-    //                 //store after allocate
-    //                 if(cpu_we) begin
-    //                     for(int i = 0; i < 4; i++)
-    //                         if(cpu_byte_en[i])
-    //                             cache_data[index][victim_way][i*8 +: 8] <= cpu_wdata[i*8 +: 8];
-    //                 end
-
-    //                 //update lru
-    //                 if(victim_way == 0)
-    //                     lru_bit[index] <= 1;
-    //                 else
-    //                     lru_bit[index] <= 0;
-    //             end
-    //         end
-
-
-    //         S_RESPOND: begin
-    //             if(hit_any)
-    //                 cpu_rdata <= cache_data[index][hit_way_id];
-    //             else
-    //                 cpu_rdata <= cache_data[index][victim_way];
-    //         end
-    //     endcase
-    // end
-
-    //separate initial block for array initialization (Verilator-friendly)
+    //separate initial block for array initialization
     integer i, j;
     initial begin
         for(i = 0; i < NUM_SETS; i = i + 1) begin

@@ -15,6 +15,11 @@ module top_top #(
     logic [ADDRESS_WIDTH-1:0] InstrD;
     logic [DATA_WIDTH-1:0]    PCD;
     logic [DATA_WIDTH-1:0]    PCPlus4D;
+    
+    //branch prediction signals
+    logic                   predict_taken_F;   //prediction from predictor
+    logic                   predict_taken_D;   //prediction passed to decode
+    logic                   predict_taken_E;   //prediction in execute for comparison
 
 
     // Decode / Execute side
@@ -34,6 +39,7 @@ module top_top #(
     logic [2:0]             ALUControlE;
     logic                   ALUSrcE;
     logic [3:0]             ByteEnE;
+    logic                   branch_mispredicted_E;  //misprediction detected
 
 
     // Execute / Memory side + hazard
@@ -50,6 +56,12 @@ module top_top #(
     logic [3:0]             ByteEnM;
     logic                   ResultSrcE_isLoad;
     logic                   PCSrcE;
+    
+    //branch prediction signals between stages
+    logic                   is_branch_E;
+    logic                   branch_taken_E;
+    logic                   branch_resolved_E;
+    logic [DATA_WIDTH-1:0]  PC_E_out;
 
     //Cache/mem status signals
     logic MemEnableM;
@@ -89,7 +101,14 @@ module top_top #(
         .StallF    (StallF),
         .StallD    (StallD),
         .FlushD    (FlushD),
-
+        
+        //branch prediction
+        .is_branch_E(BranchE),
+        .PC_E(PCE),
+        .branch_taken_E(branch_taken_E),
+        .branch_resolved_E(branch_resolved_E),
+        .predict_taken_F(predict_taken_F),
+        .predict_taken_D(predict_taken_D),
 
         .InstrD    (InstrD),
         .PCD       (PCD),
@@ -109,6 +128,7 @@ module top_top #(
         .InstrD     (InstrD),
         .PCD        (PCD),
         .PCPlus4D   (PCPlus4D),
+        .predict_taken_D(predict_taken_D),
         .RegWriteW  (RegWriteW_out),
         .RdW        (RdW_out),
         .ResultW    (ResultW),
@@ -137,6 +157,7 @@ module top_top #(
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
         .ByteEnE    (ByteEnE),
+        .predict_taken_E(predict_taken_E),
 
 
         .a0         (a0)           // if your decode exposes a0; else comment this
@@ -171,6 +192,7 @@ module top_top #(
         .RdE            (RdE),
         .ImmExtE        (ImmExtE),
         .PCPlus4E       (PCPlus4E),
+        .predict_taken_E(predict_taken_E),
 
 
         .ForwardAE      (ForwardAE),
@@ -192,7 +214,14 @@ module top_top #(
         .ByteEnM        (ByteEnM),
         .PCTargetE      (PCTargetE),
         .ResultSrcE_isLoad(ResultSrcE_isLoad),
-        .PCSrcE         (PCSrcE)
+        .PCSrcE         (PCSrcE),
+        
+        //branch prediction outputs
+        .branch_mispredicted_E(branch_mispredicted_E),
+        .is_branch_E(is_branch_E),
+        .branch_taken_E(branch_taken_E),
+        .branch_resolved_E(branch_resolved_E),
+        .PC_E_out(PC_E_out)
     );
 
 
@@ -277,6 +306,7 @@ module top_top #(
         .JumpD             (JumpD),
         .ResultSrcE_isLoad (ResultSrcE_isLoad),
         .BranchD           (BranchD),
+        .branch_mispredicted_E(branch_mispredicted_E),
 
         .MemEnableM        (MemEnableM),
         .MemReadyM         (MemReadyM),

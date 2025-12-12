@@ -9,6 +9,16 @@ module top_fetch #(
     input logic StallF,
     input logic StallD,
     input logic FlushD,
+    
+    //branch prediction inputs (from execute stage for updates)
+    input logic is_branch_E,
+    input logic [DATA_WIDTH-1:0] PC_E,
+    input logic branch_taken_E,
+    input logic branch_resolved_E,
+    
+    //branch prediction outputs
+    output logic predict_taken_F,
+    output logic predict_taken_D,
 
     output logic [ADDRESS_WIDTH-1:0] InstrD,
     output logic [DATA_WIDTH-1:0] PCD,
@@ -18,6 +28,21 @@ module top_fetch #(
     logic [DATA_WIDTH - 1:0] InstrF;
     logic [DATA_WIDTH - 1:0] PCF;
     logic [DATA_WIDTH - 1:0] PCPlus4F;
+    
+    //Branch predictor
+    branch_predictor #(
+        .BUFFER_SIZE(256),
+        .INDEX_BITS(8)
+    ) branch_pred_inst (
+        .clk(clk),
+        .rst(rst),
+        .PC_F(PCF),
+        .predict_taken_F(predict_taken_F),
+        .is_branch_E(is_branch_E),
+        .PC_E(PC_E),
+        .branch_taken_E(branch_taken_E),
+        .branch_resolved_E(branch_resolved_E)
+    );
 
     pc #(
         .DATA_WIDTH(DATA_WIDTH)
@@ -46,9 +71,11 @@ module top_fetch #(
         .InstrF(InstrF),
         .PCF(PCF),
         .PCPlus4F(PCPlus4F),
+        .predict_taken_F(predict_taken_F),
         .InstrD(InstrD),
         .PCD(PCD),
-        .PCPlus4D(PCPlus4D)
+        .PCPlus4D(PCPlus4D),
+        .predict_taken_D(predict_taken_D)
     );
 
 endmodule

@@ -11,6 +11,7 @@ module top_decode #(
     input  logic [ADDRESS_WIDTH-1:0]    InstrD, //fixed typo in bit length
     input  logic [DATA_WIDTH-1:0]    PCD,
     input  logic [DATA_WIDTH-1:0]    PCPlus4D,
+    input  logic                     predict_taken_D,
 
     // Writeback stage inputs to register file
     input  logic                     RegWriteW,
@@ -44,6 +45,7 @@ module top_decode #(
     output logic [2:0]               ALUControlE,
     output logic                     ALUSrcE,
     output logic [3:0]               ByteEnE, //added
+    output logic                     predict_taken_E,
     output logic [DATA_WIDTH-1:0] a0
 );
 
@@ -153,6 +155,7 @@ module top_decode #(
         .ALUControlD(ALUControlD),
         .ALUSrcD    (ALUSrcD),
         .ByteEnD    (ByteEnD),
+        .predict_taken_D(predict_taken_D),
 
         .Rs1E       (Rs1E),
         .Rs2E       (Rs2E),
@@ -171,7 +174,8 @@ module top_decode #(
         .BranchIsNE_E(BranchIsNE_E),
         .ALUControlE(ALUControlE),
         .ALUSrcE    (ALUSrcE),
-        .ByteEnE    (ByteEnE)
+        .ByteEnE    (ByteEnE),
+        .predict_taken_E(predict_taken_E)
     );
 
 endmodule

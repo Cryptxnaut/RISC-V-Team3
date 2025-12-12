@@ -25,6 +25,7 @@ module top_execute #(
     input logic [4:0] RdE,  //fixed name typo
     input logic [DATA_WIDTH-1:0] ImmExtE,
     input logic [DATA_WIDTH-1:0] PCPlus4E,
+    input logic predict_taken_E,
 
     input logic [1:0] ForwardAE,
     input logic [1:0] ForwardBE,
@@ -45,7 +46,14 @@ module top_execute #(
     output logic [3:0] ByteEnM,
     output logic [DATA_WIDTH-1:0] PCTargetE,
     output logic ResultSrcE_isLoad,  //added in as input to hazard unit
-    output logic PCSrcE  //changed from ZeroE
+    output logic PCSrcE,  //changed from ZeroE
+    
+    //branch prediction outputs
+    output logic branch_mispredicted_E,
+    output logic is_branch_E,
+    output logic branch_taken_E,
+    output logic branch_resolved_E,
+    output logic [DATA_WIDTH-1:0] PC_E_out
 
 );
     logic [DATA_WIDTH-1:0] SrcAE;
@@ -160,6 +168,18 @@ module top_execute #(
     assign branchTakenE = BranchIsNE_E ? ~ZeroE : ZeroE;
 
     assign PCSrcE = JumpE || (branchTakenE && BranchE);
+    
+    // Branch prediction signals for predictor update
+    assign is_branch_E = BranchE;
+    assign branch_taken_E = branchTakenE;
+    assign branch_resolved_E = BranchE || JumpE;  //update on branches and jumps
+    assign PC_E_out = PCE;
+    
+    //misprediction detection: actual outcome differs from prediction
+    //for branches: check if we predicted correctly
+    //for jumps: always considered taken so check against prediction
+    assign branch_mispredicted_E = (BranchE && (branchTakenE != predict_taken_E)) ||
+                                   (JumpE && !predict_taken_E);
 
     // Track iteration count and detailed logging
     logic [31:0] bne_count;
